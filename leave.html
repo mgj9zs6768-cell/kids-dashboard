@@ -541,12 +541,16 @@
     </div>
     <div class="field">
       <label for="inputPay">일당 / 수령액 (원, 세전)</label>
-      <input id="inputPay" type="number" step="1000" min="0" placeholder="예: 80000">
+      <input id="inputPay" type="number" step="100" min="0" placeholder="예: 100000 (또는 실수령액 입력 후 아래 버튼)">
       <div class="chips">
         <button type="button" class="chip" data-addpay="10000">+1만</button>
         <button type="button" class="chip" data-addpay="50000">+5만</button>
         <button type="button" class="chip" data-addpay="100000">+10만</button>
         <button type="button" class="chip" data-setpay="0">초기화</button>
+      </div>
+      <div class="chips" style="margin-top:6px;">
+        <button type="button" class="chip" id="conv09Btn" style="border-color:var(--accent);color:var(--accent);">실수령→세전 (0.9%)</button>
+        <button type="button" class="chip" id="conv33Btn" style="border-color:var(--accent);color:var(--accent);">실수령→세전 (3.3%)</button>
       </div>
     </div>
     <div class="field">
@@ -841,6 +845,14 @@
     btn.addEventListener('click', () => {
       inputPay.value = btn.dataset.setpay;
     });
+  });
+  document.getElementById('conv09Btn').addEventListener('click', () => {
+    const net = Number(inputPay.value || 0);
+    if (net > 0) inputPay.value = Math.round(net / 0.991);
+  });
+  document.getElementById('conv33Btn').addEventListener('click', () => {
+    const net = Number(inputPay.value || 0);
+    if (net > 0) inputPay.value = Math.round(net / 0.967);
   });
 
   document.getElementById('saveBtn').addEventListener('click', () => {
