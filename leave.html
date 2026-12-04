@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>육아휴직 근무 기록</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --card-soft: #f0f3f9;
+    --text: #18202c;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #3b82f6;
+    --accent-soft: #eff6ff;
+    --ok: #10b981;
+    --ok-soft: #ecfdf5;
+    --warn: #f59e0b;
+    --warn-soft: #fffbeb;
+    --danger: #ef4444;
+    --danger-soft: #fef2f2;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .title-wrap .sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .period-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+  }
+  .period-nav button {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .period-nav button:active { background: var(--card-soft); }
+  .period-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 820px) {
+    .layout {
+      grid-template-columns: 340px 1fr;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 820px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .stat-box {
+    background: var(--card-soft);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+  .stat-val {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .stat-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .bar-track {
+    height: 7px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .bar-fill.ok { background: var(--ok); }
+  .bar-fill.warn { background: var(--warn); }
+  .bar-fill.danger { background: var(--danger); }
+
+  .rule-note {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 9px 11px;
+    line-height: 1.45;
+  }
+  .rule-note strong { color: var(--text); }
+
+  .cal-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .cal-title {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .cal-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr) 54px;
+    gap: 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .week-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr) 54px;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .day-cell {
+    min-height: 62px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.08s ease, border-color 0.15s ease;
+  }
+  .day-cell:active { transform: scale(0.97); }
+  .day-cell.out {
+    opacity: 0.32;
+    background: var(--card-soft);
+    cursor: default;
+  }
+  .day-cell.out:active { transform: none; }
+  .day-cell.today {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .day-cell.has-work {
+    background: var(--accent-soft);
+    border-color: rgba(59, 130, 246, 0.4);
+  }
+  .day-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .day-num.sun { color: var(--danger); }
+  .day-num.sat { color: var(--accent); }
+  .day-work {
+    text-align: center;
+    width: 100%;
+  }
+  .day-hrs {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.15;
+  }
+  .day-pay {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .week-sum {
+    border-radius: 10px;
+    background: var(--card-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .week-sum.ok { background: var(--ok-soft); color: var(--ok); }
+  .week-sum.warn { background: var(--warn-soft); color: var(--warn); }
+  .week-sum.danger { background: var(--danger-soft); color: var(--danger); }
+  .week-sum .w-sub {
+    font-size: 9.5px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .list-card {
+    margin-top: 14px;
+  }
+  .list-empty {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    padding: 18px 8px;
+  }
+  .entry-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .entry-item:last-child { border-bottom: none; }
+  .entry-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .entry-date { font-size: 13.5px; font-weight: 700; }
+  .entry-memo { font-size: 12px; color: var(--muted); }
+  .entry-right { text-align: right; }
+  .entry-pay { font-size: 14px; font-weight: 800; }
+  .entry-hrs { font-size: 12px; color: var(--accent); font-weight: 700; }
+
+  /* Modal / Bottom Sheet */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  .backdrop.open { display: flex; }
+  @media (min-width: 640px) {
+    .backdrop { align-items: center; padding: 16px; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 30px rgba(0,0,0,0.22);
+  }
+  @media (min-width: 640px) {
+    .sheet { border-radius: 20px; padding-bottom: 20px; }
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sheet-title {
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .close-btn {
+    border: none;
+    background: var(--card-soft);
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .sheet-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .btn-save {
+    flex: 1;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .btn-del {
+    border: none;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-wrap">
+      <h1>📅 육아휴직 근무 기록</h1>
+      <div class="sub">매월 20일 ~ 다음달 19일 단위기간 관리</div>
+    </div>
+    <div class="period-nav">
+      <button id="prevPeriod" aria-label="이전 단위기간">◀</button>
+      <div class="period-label" id="periodLabel">1개월차</div>
+      <button id="nextPeriod" aria-label="다음 단위기간">▶</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-top">
+              <span class="stat-label">단위기간 총 수입 (150만 미만)</span>
+              <span class="badge ok" id="payBadge">안전</span>
+            </div>
+            <div class="stat-val" id="totalPay">0원</div>
+            <div class="stat-sub" id="paySub">150만 원까지 1,500,000원 남음</div>
+            <div class="bar-track"><div class="bar-fill ok" id="payBar" style="width:0%"></div></div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-top">
+              <span class="stat-label">주간 최대 근무시간 (주 15h 미만)</span>
+              <span class="badge ok" id="hrsBadge">안전</span>
+            </div>
+            <div class="stat-val" id="maxWeekHrs">0시간</div>
+            <div class="stat-sub" id="hrsSub">총 근무 0일 · 0시간</div>
+            <div class="bar-track"><div class="bar-fill ok" id="hrsBar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="rule-note">
+          <strong>체크 기준</strong><br>
+          • <strong>월 소득</strong>: 단위기간(20일~다음달 19일) 합계 <strong>150만 원 미만</strong><br>
+          • <strong>주간 시간</strong>: 1주(월~일) 합계 <strong>15시간 미만</strong><br>
+          ※ 둘 중 하나라도 넘으면 취업 신고 대상이에요.
+        </div>
+      </div>
+
+      <div class="card list-card">
+        <div class="cal-header-row" style="margin-bottom:6px;">
+          <div class="cal-title">근무 내역</div>
+          <a id="csvBtn" class="btn-ghost" download="육아휴직_근무기록.csv" href="#">CSV 저장</a>
+        </div>
+        <div id="entryList"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cal-header-row">
+        <div class="cal-title" id="calRangeTitle">2026.11.20 ~ 2026.12.19</div>
+        <button class="btn-ghost" id="todayBtn">오늘</button>
+      </div>
+      <div class="weekdays">
+        <div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div><div>주 합계</div>
+      </div>
+      <div id="calendarGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="modalBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div class="sheet-title" id="modalDateTitle">2026-12-04</div>
+      <button class="close-btn" id="closeModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="field">
+      <label for="inputHours">근무 시간 (시간)</label>
+      <input id="inputHours" type="number" step="0.5" min="0" max="24" placeholder="예: 4">
+      <div class="chips">
+        <button type="button" class="chip" data-hrs="3">3시간</button>
+        <button type="button" class="chip" data-hrs="4">4시간</button>
+        <button type="button" class="chip" data-hrs="5">5시간</button>
+        <button type="button" class="chip" data-hrs="6">6시간</button>
+        <button type="button" class="chip" data-hrs="8">8시간</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="inputPay">일당 / 수령액 (원, 세전)</label>
+      <input id="inputPay" type="number" step="1000" min="0" placeholder="예: 80000">
+      <div class="chips">
+        <button type="button" class="chip" data-addpay="10000">+1만</button>
+        <button type="button" class="chip" data-addpay="50000">+5만</button>
+        <button type="button" class="chip" data-addpay="100000">+10만</button>
+        <button type="button" class="chip" data-setpay="0">초기화</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="inputMemo">메모 (선택)</label>
+      <input id="inputMemo" type="text" placeholder="예: 단기알바, 물류 등">
+    </div>
+    <div class="sheet-btns">
+      <button type="button" class="btn-del" id="deleteBtn">삭제</button>
+      <button type="button" class="btn-save" id="saveBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const BASE_START_YEAR = 2026;
+  const BASE_START_MONTH = 11; // 1-based: November 2026
+  const START_DAY = 20;
+  const KEY_PREFIX = 'work_';
+
+  const pad = n => String(n).padStart(2, '0');
+  const fmtDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseDate = s => {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+  // Determine initial period index from today
+  const today = new Date();
+  const todayStr = fmtDate(today);
+
+  function getPeriodBounds(idx) {
+    // idx = 0 -> 2026-11-20 ~ 2026-12-19
+    const start = new Date(BASE_START_YEAR, BASE_START_MONTH - 1 + idx, START_DAY);
+    const nextStart = new Date(BASE_START_YEAR, BASE_START_MONTH - 1 + idx + 1, START_DAY);
+    const end = addDays(nextStart, -1);
+    return { start, end };
+  }
+
+  function findPeriodIndexForDate(d) {
+    for (let i = -6; i <= 24; i++) {
+      const { start, end } = getPeriodBounds(i);
+      if (d >= start && d <= end) return i;
+    }
+    return 0;
+  }
+
+  let currentIdx = Math.max(0, findPeriodIndexForDate(today));
+  let editingDateStr = null;
+
+  function loadEntry(dateStr) {
+    try {
+      const raw = localStorage.getItem(KEY_PREFIX + dateStr);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveEntry(dateStr, data) {
+    localStorage.setItem(KEY_PREFIX + dateStr, JSON.stringify(data));
+  }
+
+  function removeEntry(dateStr) {
+    localStorage.removeItem(KEY_PREFIX + dateStr);
+  }
+
+  function getMonday(d) {
+    const day = d.getDay(); // 0=Sun..6=Sat
+    const diff = day === 0 ? -6 : 1 - day;
+    return addDays(d, diff);
+  }
+
+  function formatMan(won) {
+    if (!won) return '0';
+    if (won >= 10000) {
+      const man = won / 10000;
+      return Number.isInteger(man) ? `${man}만` : `${man.toFixed(1)}만`;
+    }
+    return won.toLocaleString('ko-KR');
+  }
+
+  function render() {
+    const { start, end } = getPeriodBounds(currentIdx);
+    const startStr = fmtDate(start);
+    const endStr = fmtDate(end);
+
+    document.getElementById('periodLabel').textContent = `${currentIdx + 1}개월차`;
+    document.getElementById('calRangeTitle').textContent =
+      `${start.getFullYear()}.${pad(start.getMonth()+1)}.${pad(start.getDate())} ~ ${end.getFullYear()}.${pad(end.getMonth()+1)}.${pad(end.getDate())}`;
+
+    const calStart = getMonday(start);
+    const endDay = end.getDay();
+    const calEnd = endDay === 0 ? end : addDays(end, 7 - endDay);
+
+    const grid = document.getElementById('calendarGrid');
+    grid.innerHTML = '';
+
+    let totalPay = 0;
+    let totalHrs = 0;
+    let workDays = 0;
+    let maxWeekHrs = 0;
+    const entries = [];
+
+    let cursor = new Date(calStart);
+    while (cursor <= calEnd) {
+      const row = document.createElement('div');
+      row.className = 'week-row';
+
+      let weekHrs = 0;
+      let weekPay = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(cursor);
+        const dStr = fmtDate(d);
+        const inPeriod = d >= start && d <= end;
+        const entry = loadEntry(dStr);
+
+        // Weekly hours include any recorded work in that calendar week (Mon-Sun)
+        if (entry && Number(entry.hours) > 0) {
+          weekHrs += Number(entry.hours);
+          weekPay += Number(entry.pay || 0);
+        }
+
+        if (inPeriod && entry && (Number(entry.hours) > 0 || Number(entry.pay) > 0)) {
+          totalPay += Number(entry.pay || 0);
+          totalHrs += Number(entry.hours || 0);
+          workDays += 1;
+          entries.push({ dateStr: dStr, date: d, ...entry });
+        }
+
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        if (!inPeriod) cell.classList.add('out');
+        if (dStr === todayStr) cell.classList.add('today');
+        if (inPeriod && entry) cell.classList.add('has-work');
+
+        const numEl = document.createElement('div');
+        numEl.className = 'day-num';
+        if (i === 5) numEl.classList.add('sat');
+        if (i === 6) numEl.classList.add('sun');
+        numEl.textContent = d.getDate() === 1 || dStr === startStr
+          ? `${d.getMonth() + 1}/${d.getDate()}`
+          : String(d.getDate());
+        cell.appendChild(numEl);
+
+        if (entry && (Number(entry.hours) > 0 || Number(entry.pay) > 0)) {
+          const wEl = document.createElement('div');
+          wEl.className = 'day-work';
+          wEl.innerHTML = `<div class="day-hrs">${entry.hours || 0}h</div><div class="day-pay">${formatMan(Number(entry.pay || 0))}</div>`;
+          cell.appendChild(wEl);
+        }
+
+        if (inPeriod) {
+          cell.addEventListener('click', () => openModal(dStr));
+        }
+
+        row.appendChild(cell);
+        cursor = addDays(cursor, 1);
+      }
+
+      if (weekHrs > maxWeekHrs) maxWeekHrs = weekHrs;
+
+      const wCell = document.createElement('div');
+      wCell.className = 'week-sum';
+      if (weekHrs >= 15) wCell.classList.add('danger');
+      else if (weekHrs >= 12) wCell.classList.add('warn');
+      else if (weekHrs > 0) wCell.classList.add('ok');
+      wCell.innerHTML = `<div>${Number(weekHrs.toFixed(1))}h</div><div class="w-sub">/ 15h</div>`;
+      row.appendChild(wCell);
+
+      grid.appendChild(row);
+    }
+
+    // Update Pay Stat
+    const payPct = Math.min(100, (totalPay / 1500000) * 100);
+    const payStatus = totalPay >= 1500000 ? 'danger' : totalPay >= 1200000 ? 'warn' : 'ok';
+    const payBadgeText = totalPay >= 1500000 ? '초과!' : totalPay >= 1200000 ? '주의' : '안전';
+    document.getElementById('totalPay').textContent = `${totalPay.toLocaleString('ko-KR')}원`;
+    const remainPay = 1500000 - totalPay;
+    document.getElementById('paySub').textContent = remainPay > 0
+      ? `150만 원까지 ${remainPay.toLocaleString('ko-KR')}원 남음`
+      : `${Math.abs(remainPay).toLocaleString('ko-KR')}원 초과 (취업 기준 해당)`;
+    const payBadge = document.getElementById('payBadge');
+    payBadge.className = `badge ${payStatus}`;
+    payBadge.textContent = payBadgeText;
+    const payBar = document.getElementById('payBar');
+    payBar.className = `bar-fill ${payStatus}`;
+    payBar.style.width = `${payPct}%`;
+
+    // Update Weekly Hours Stat
+    const hrsPct = Math.min(100, (maxWeekHrs / 15) * 100);
+    const hrsStatus = maxWeekHrs >= 15 ? 'danger' : maxWeekHrs >= 12 ? 'warn' : 'ok';
+    const hrsBadgeText = maxWeekHrs >= 15 ? '초과!' : maxWeekHrs >= 12 ? '주의' : '안전';
+    document.getElementById('maxWeekHrs').textContent = `${Number(maxWeekHrs.toFixed(1))}시간`;
+    document.getElementById('hrsSub').textContent = `이번 기간 총 ${workDays}일 · ${Number(totalHrs.toFixed(1))}시간`;
+    const hrsBadge = document.getElementById('hrsBadge');
+    hrsBadge.className = `badge ${hrsStatus}`;
+    hrsBadge.textContent = hrsBadgeText;
+    const hrsBar = document.getElementById('hrsBar');
+    hrsBar.className = `bar-fill ${hrsStatus}`;
+    hrsBar.style.width = `${hrsPct}%`;
+
+    // Update Entry List
+    const listEl = document.getElementById('entryList');
+    if (entries.length === 0) {
+      listEl.innerHTML = '<div class="list-empty">달력에서 날짜를 눌러 근무 시간과 일당을 기록해 보세요.</div>';
+    } else {
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      listEl.innerHTML = entries
+        .sort((a, b) => a.dateStr.localeCompare(b.dateStr))
+        .map(e => {
+          const dn = dayNames[e.date.getDay()];
+          return `<div class="entry-item" data-date="${e.dateStr}">
+            <div class="entry-left">
+              <div class="entry-date">${e.dateStr} (${dn})</div>
+              ${e.memo ? `<div class="entry-memo">${escapeHtml(e.memo)}</div>` : ''}
+            </div>
+            <div class="entry-right">
+              <div class="entry-pay">${Number(e.pay || 0).toLocaleString('ko-KR')}원</div>
+              <div class="entry-hrs">${e.hours || 0}시간</div>
+            </div>
+          </div>`;
+        }).join('');
+      listEl.querySelectorAll('.entry-item').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.date));
+      });
+    }
+
+    // Update CSV download link
+    const csvRows = [['날짜', '근무시간', '일당(원)', '메모']];
+    entries.forEach(e => {
+      csvRows.push([e.dateStr, e.hours || 0, e.pay || 0, (e.memo || '').replace(/"/g, '""')]);
+    });
+    const csvContent = '\uFEFF' + csvRows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const csvBtn = document.getElementById('csvBtn');
+    if (csvBtn.dataset.url) URL.revokeObjectURL(csvBtn.dataset.url);
+    const url = URL.createObjectURL(blob);
+    csvBtn.dataset.url = url;
+    csvBtn.href = url;
+    csvBtn.download = `육아휴직_근무기록_${currentIdx + 1}개월차.csv`;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  const backdrop = document.getElementById('modalBackdrop');
+  const inputHours = document.getElementById('inputHours');
+  const inputPay = document.getElementById('inputPay');
+  const inputMemo = document.getElementById('inputMemo');
+  const deleteBtn = document.getElementById('deleteBtn');
+
+  function openModal(dateStr) {
+    editingDateStr = dateStr;
+    const d = parseDate(dateStr);
+    const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+    document.getElementById('modalDateTitle').textContent = `${dateStr} (${dayNames[d.getDay()]})`;
+
+    const existing = loadEntry(dateStr);
+    inputHours.value = existing?.hours ?? '';
+    inputPay.value = existing?.pay ?? '';
+    inputMemo.value = existing?.memo ?? '';
+    deleteBtn.style.display = existing ? 'block' : 'none';
+    backdrop.classList.add('open');
+  }
+
+  function closeModal() {
+    backdrop.classList.remove('open');
+    editingDateStr = null;
+  }
+
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', e => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  document.querySelectorAll('[data-hrs]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      inputHours.value = btn.dataset.hrs;
+    });
+  });
+  document.querySelectorAll('[data-addpay]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cur = Number(inputPay.value || 0);
+      inputPay.value = cur + Number(btn.dataset.addpay);
+    });
+  });
+  document.querySelectorAll('[data-setpay]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      inputPay.value = btn.dataset.setpay;
+    });
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    if (!editingDateStr) return;
+    const hours = Number(inputHours.value || 0);
+    const pay = Number(inputPay.value || 0);
+    const memo = inputMemo.value.trim();
+    if (hours <= 0 && pay <= 0 && !memo) {
+      removeEntry(editingDateStr);
+    } else {
+      saveEntry(editingDateStr, { hours, pay, memo });
+    }
+    closeModal();
+    render();
+  });
+
+  deleteBtn.addEventListener('click', () => {
+    if (!editingDateStr) return;
+    removeEntry(editingDateStr);
+    closeModal();
+    render();
+  });
+
+  document.getElementById('prevPeriod').addEventListener('click', () => {
+    if (currentIdx > 0) {
+      currentIdx--;
+      render();
+    }
+  });
+  document.getElementById('nextPeriod').addEventListener('click', () => {
+    currentIdx++;
+    render();
+  });
+  document.getElementById('todayBtn').addEventListener('click', () => {
+    currentIdx = Math.max(0, findPeriodIndexForDate(today));
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
