@@ -137,7 +137,7 @@ button{
 .star-label{ font-family:var(--font-en); font-size:19px; color:var(--ink); }
 .star-count{ font-family:var(--font-en); font-size:19px; color:var(--ink-soft); }
 .star-count b{ font-family:var(--font-en); font-weight:400; font-size:26px; color:#C67C00; }
-.star-slots{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:3px; }
+.star-slots{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:4px 3px; }
 .slot{ display:block; }
 .slot svg{ width:100%; height:auto; display:block; }
 .slot path{ fill:#EFE1BE; stroke:#E0CDA0; stroke-width:2; }
@@ -162,6 +162,10 @@ button{
 .topic-card.t2{ --card-bg:#FFE3EC; --card-edge:#F2BACC; }
 .topic-card.t3{ --card-bg:#FFEFB2; --card-edge:#E6CA6C; }
 .topic-card.t4{ --card-bg:#E2F5D7; --card-edge:#BDDFA8; }
+.topic-card.t5{ --card-bg:#FFE0CB; --card-edge:#F2B48E; }
+.topic-card.t6{ --card-bg:#D4EEF5; --card-edge:#A1D1DF; }
+.topic-card.t7{ --card-bg:#EAE2FF; --card-edge:#C5B4EF; }
+.topic-card.t8{ --card-bg:#FFD9D2; --card-edge:#F2A99E; }
 .topic-card:active{ transform:translateY(4px) scale(.985); box-shadow:0 2px 0 var(--card-edge); }
 .topic-art{ width:74px; height:74px; }
 .topic-art svg{ width:100%; height:100%; display:block; }
@@ -214,6 +218,8 @@ button{
 }
 .q-en{ margin:0; font-family:var(--font-en); font-size:clamp(25px, 6.5vw, 40px); line-height:1.14; color:var(--ink); overflow-wrap:anywhere; }
 .q-ko{ margin:8px 0 0; font-size:16px; font-weight:700; color:var(--ink-soft); line-height:1.4; }
+.q-pic{ display:flex; justify-content:center; margin-top:10px; }
+.q-pic svg{ width:min(100%, 340px); height:auto; display:block; }
 
 .controls{ display:flex; gap:9px; margin-top:12px; }
 .listen-btn{
@@ -326,6 +332,7 @@ button{
   .choice.span-all{ grid-column:1 / -1; }
   .c-art{ width:52px; height:52px; }
   .choice.swatch .c-art{ width:60px; height:60px; }
+  .q-pic svg{ width:min(100%, 380px); }
   .c-en{ font-size:25px; }
   .c-ko{ font-size:14px; }
   .praise{ margin-top:16px; padding:12px 18px; }
@@ -382,7 +389,7 @@ button{
         <div class="star-strip">
           <div class="star-strip-top">
             <span class="star-label">모은 별</span>
-            <span class="star-count"><b id="totalStars">0</b> / 12</span>
+            <span class="star-count"><b id="totalStars">0</b> / 24</span>
           </div>
           <div class="star-slots" id="starSlots"></div>
         </div>
@@ -391,7 +398,7 @@ button{
       <div class="home-right">
         <h2 class="section-title">오늘은 어떤 놀이 할까?</h2>
         <div class="topic-grid" id="topicGrid"></div>
-        <p class="home-note">카드를 누르면 선생님이 영어로 말해 줘요!<br>별을 12개 모아 보아요.</p>
+        <p class="home-note">카드를 누르면 선생님이 영어로 말해 줘요!<br>별을 24개 모아 보아요.</p>
       </div>
     </div>
   </section>
@@ -415,6 +422,8 @@ button{
             <p class="q-ko" id="qKo" hidden></p>
           </div>
         </div>
+
+        <div class="q-pic" id="qPic" aria-hidden="true" hidden></div>
 
         <div class="controls">
           <button id="listenBtn" class="listen-btn" type="button">
@@ -461,7 +470,7 @@ button{
     hint: "eng_hint_on"
   };
   var MAX_STARS = 3;
-  var TOTAL_STARS = 12;
+  var TOTAL_STARS = 24;
 
   function clampInt(n, lo, hi){ n = parseInt(n, 10); if (isNaN(n)) n = lo; return Math.max(lo, Math.min(hi, n)); }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -482,6 +491,23 @@ button{
     return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
       '<rect x="4" y="4" width="40" height="40" rx="13" fill="' + c + '" stroke="' + edge + '" stroke-width="2.6"/>' +
       '<path d="M12 16 q3 -6 10 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".7"/>' +
+      '</svg>';
+  }
+  function appleAt(cx, cy, s){
+    function sw(w){ return (w / s).toFixed(2); }
+    var x = (cx - 24 * s).toFixed(2), y = (cy - 25 * s).toFixed(2);
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+      '<path d="M24 14 C18 8 7 10 7 22 C7 33 15 43 24 43 C33 43 41 33 41 22 C41 10 30 8 24 14 Z" fill="#E5484D" stroke="#B83236" stroke-width="' + sw(2.9) + '" stroke-linejoin="round"/>' +
+      '<path d="M24 14 q0 -6 2 -9" fill="none" stroke="#8A5A2B" stroke-width="' + sw(2.9) + '" stroke-linecap="round"/>' +
+      '<path d="M26 9 q7 -6 12 -1 q-6 6 -12 1 z" fill="#8ED47F" stroke="#5FA650" stroke-width="' + sw(2.1) + '"/>' +
+      '<path d="M14 19 q2 -5 6 -6" fill="none" stroke="#fff" stroke-width="' + sw(2.9) + '" stroke-linecap="round" opacity=".7"/>' +
+      '</g>';
+  }
+  function numTile(n, fill, edge){
+    return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="5" y="5" width="38" height="38" rx="12" fill="' + fill + '" stroke="' + edge + '" stroke-width="2.8"/>' +
+      '<path d="M12 16 q3 -6 10 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".6"/>' +
+      '<text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="26" fill="#fff">' + n + '</text>' +
       '</svg>';
   }
 
@@ -618,10 +644,204 @@ button{
       '<path d="M30 6 A18 18 0 1 0 42 30 A14 14 0 0 1 30 6 Z" fill="#FFE27A" stroke="#E0A100" stroke-width="2.6" stroke-linejoin="round"/>' +
       '<path d="M36 8 l1.7 4 4 1.7 -4 1.7 -1.7 4 -1.7 -4 -4 -1.7 4 -1.7 z" fill="#FFC531" stroke="#E0A100" stroke-width="1.4" stroke-linejoin="round"/>' +
       '<circle cx="41" cy="25" r="2.2" fill="#FFC531"/><circle cx="28" cy="42" r="1.8" fill="#FFC531"/>' +
+      '</svg>',
+
+    /* ---------- Topic 5 — Pizza & Snacks ---------- */
+    pizza: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<path d="M60 112 L20 44 Q60 20 100 44 Z" fill="#FFD45E" stroke="#D99A2B" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M20 44 Q60 18 100 44 L94 54 Q60 34 26 54 Z" fill="#E8A24B" stroke="#C97F28" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="60" cy="62" r="8" fill="#E5484D" stroke="#B83236" stroke-width="2.4"/>' +
+      '<circle cx="45" cy="72" r="6" fill="#E5484D" stroke="#B83236" stroke-width="2.4"/>' +
+      '<circle cx="75" cy="72" r="6" fill="#E5484D" stroke="#B83236" stroke-width="2.4"/>' +
+      '<circle cx="60" cy="88" r="4.6" fill="#E5484D" stroke="#B83236" stroke-width="2.2"/>' +
+      '<path d="M51 50 q5 -4 10 -2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>' +
+      '</svg>',
+
+    slice: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 45 L6 16 Q24 6 42 16 Z" fill="#FFD45E" stroke="#D99A2B" stroke-width="2.8" stroke-linejoin="round"/>' +
+      '<path d="M6 16 Q24 5 42 16 L39 20 Q24 11 9 20 Z" fill="#E8A24B" stroke="#C97F28" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="24" cy="26" r="4" fill="#E5484D" stroke="#B83236" stroke-width="1.8"/>' +
+      '<circle cx="16" cy="30" r="3" fill="#E5484D" stroke="#B83236" stroke-width="1.6"/>' +
+      '<circle cx="32" cy="30" r="3" fill="#E5484D" stroke="#B83236" stroke-width="1.6"/>' +
+      '</svg>',
+
+    apple: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 14 C18 8 7 10 7 22 C7 33 15 43 24 43 C33 43 41 33 41 22 C41 10 30 8 24 14 Z" fill="#E5484D" stroke="#B83236" stroke-width="2.8" stroke-linejoin="round"/>' +
+      '<path d="M24 14 q0 -6 2 -9" fill="none" stroke="#8A5A2B" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path d="M26 9 q7 -6 12 -1 q-6 6 -12 1 z" fill="#8ED47F" stroke="#5FA650" stroke-width="2"/>' +
+      '<path d="M14 19 q2 -5 6 -6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>' +
+      '</svg>',
+
+    cake: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="22" width="32" height="19" rx="5" fill="#FFE0AE" stroke="#C88E38" stroke-width="2.8"/>' +
+      '<path d="M40 22 V26 q-4 8 -8 0 q-4 8 -8 0 q-4 8 -8 0 q-4 8 -8 0 V22 Z" fill="#FF9FBE" stroke="#E77DA1" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M14 32 h20 M14 36.5 h20" stroke="#E3B274" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="11" r="4.4" fill="#E5484D" stroke="#B83236" stroke-width="1.8"/>' +
+      '<path d="M24 7 q1 -4 4 -5" fill="none" stroke="#5FA650" stroke-width="2.2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    yummy: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="20" fill="#FFD9A0" stroke="#D99A2B" stroke-width="2.4"/>' +
+      '<path d="M12 20 q5 -6 10 0 M26 20 q5 -6 10 0" fill="none" stroke="#4A3616" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M14 28 Q24 39 34 28" fill="none" stroke="#4A3616" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M20 33 q4 5 8 0 q-4 -3 -8 0 z" fill="#FF8FA8" stroke="#E0608A" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<circle cx="11" cy="27" r="2.6" fill="#FFB3C4" opacity=".85"/><circle cx="37" cy="27" r="2.6" fill="#FFB3C4" opacity=".85"/>' +
+      '</svg>',
+
+    full: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="20" fill="#FFE0AE" stroke="#D99A2B" stroke-width="2.4"/>' +
+      '<path d="M11 22 q4 4 8 0 M29 22 q4 4 8 0" fill="none" stroke="#4A3616" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<circle cx="11.5" cy="30" r="4.4" fill="#FF9FBE" opacity=".85"/><circle cx="36.5" cy="30" r="4.4" fill="#FF9FBE" opacity=".85"/>' +
+      '<ellipse cx="24" cy="32" rx="3.2" ry="3.8" fill="#4A3616"/>' +
+      '</svg>',
+
+    soGood: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="5" y="21" width="9" height="19" rx="3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+      '<path d="M14 22 L20 8 q5 -1 5.4 3 l-1.4 9 H38 q4.4 0 3.8 4.6 l-1.6 10.2 q-.8 4.2 -4.8 4.2 H14 Z" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M25 21 v18 M30.5 21 v18 M35.5 21 v18" stroke="#D9A566" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>' +
+      '</svg>',
+
+    /* ---------- Topic 6 — Weather & Clothes ---------- */
+    weather: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<g stroke="#F2A900" stroke-width="5" stroke-linecap="round">' +
+      '<path d="M78 8 v8 M52 18 l6 6 M104 20 l-6 6 M108 46 h-8 M48 46 h-8"/></g>' +
+      '<circle cx="78" cy="48" r="23" fill="#FFD23F" stroke="#E5A100" stroke-width="3"/>' +
+      '<path d="M30 96 q-14 0 -14 -12 q0 -12 14 -12 q2 -14 17 -14 q12 0 16 10 q14 -4 19 8 q14 0 14 10 q0 10 -14 10 z" fill="#fff" stroke="#9FC3DE" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="44" cy="80" r="2.6" fill="#3B2C17"/><circle cx="60" cy="80" r="2.6" fill="#3B2C17"/>' +
+      '<path d="M46 86 q6 6 12 0" fill="none" stroke="#3B2C17" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<circle cx="34" cy="86" r="3" fill="#FFB3C4" opacity=".8"/><circle cx="70" cy="86" r="3" fill="#FFB3C4" opacity=".8"/>' +
+      '</svg>',
+
+    cold: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g stroke="#4E9BC8" stroke-width="3.2" stroke-linecap="round" fill="none">' +
+      '<path d="M24 4 v40 M7 14 l34 20 M41 14 L7 34"/>' +
+      '<path d="M24 11 l-5 -3.6 M24 11 l5 -3.6 M24 37 l-5 3.6 M24 37 l5 3.6"/>' +
+      '<path d="M13 21 l-3.4 -4.8 M13 21 l-5.6 .4 M35 27 l3.4 4.8 M35 27 l5.6 -.4"/>' +
+      '<path d="M35 21 l3.4 -4.8 M35 21 l5.6 .4 M13 27 l-3.4 4.8 M13 27 l-5.6 -.4"/>' +
+      '</g></svg>',
+
+    snowy: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="32" r="12" fill="#fff" stroke="#9FC3DE" stroke-width="2.6"/>' +
+      '<circle cx="24" cy="16" r="8.5" fill="#fff" stroke="#9FC3DE" stroke-width="2.6"/>' +
+      '<circle cx="21" cy="15" r="1.7" fill="#3B2C17"/><circle cx="27" cy="15" r="1.7" fill="#3B2C17"/>' +
+      '<path d="M24 17 l5 2.5 l-5 2.5 z" fill="#F08A24"/>' +
+      '<circle cx="24" cy="28" r="1.6" fill="#3B2C17"/><circle cx="24" cy="33.5" r="1.6" fill="#3B2C17"/>' +
+      '<circle cx="10" cy="10" r="1.8" fill="#7CC4EC"/><circle cx="38" cy="8" r="1.8" fill="#7CC4EC"/><circle cx="40" cy="22" r="1.5" fill="#7CC4EC"/>' +
+      '</svg>',
+
+    coat: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M15 10 L21 7 q3 4 6 0 L33 10 L42 17 L37 24 L33 21 V42 H15 V21 L11 24 L6 17 Z" fill="#FF9F6B" stroke="#D4703C" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M24 12 V42" stroke="#D4703C" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="20" r="1.8" fill="#FFF1CC"/><circle cx="24" cy="27" r="1.8" fill="#FFF1CC"/><circle cx="24" cy="34" r="1.8" fill="#FFF1CC"/>' +
+      '<path d="M14 15 q2 -3 4 -2 M34 15 q-2 -3 -4 -2" stroke="#fff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>' +
+      '</svg>',
+
+    mom: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="9" r="5.5" fill="#8A5A33" stroke="#6B4121" stroke-width="2.2"/>' +
+      '<circle cx="24" cy="27" r="15" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.6"/>' +
+      '<path d="M9 27 q1 -16 15 -16 q14 0 15 16 q-6 -8 -15 -8 q-9 0 -15 8 z" fill="#8A5A33" stroke="#6B4121" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="18.5" cy="28" r="2" fill="#3B2C17"/><circle cx="29.5" cy="28" r="2" fill="#3B2C17"/>' +
+      '<path d="M18.5 34 q5.5 5 11 0" fill="none" stroke="#3B2C17" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="14" cy="32" r="2.6" fill="#FFB3C4"/><circle cx="34" cy="32" r="2.6" fill="#FFB3C4"/>' +
+      '</svg>',
+
+    dad: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="27" r="15" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.6"/>' +
+      '<path d="M9 26 q1 -15 15 -15 q14 0 15 15 q-5 -7 -15 -7 q-10 0 -15 7 z" fill="#4A3A2A" stroke="#32261A" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="18.5" cy="28" r="2" fill="#3B2C17"/><circle cx="29.5" cy="28" r="2" fill="#3B2C17"/>' +
+      '<path d="M18 34 q6 5 12 0" fill="none" stroke="#3B2C17" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>',
+
+    ready: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M17 13 q0 -7 7 -7 q7 0 7 7" fill="none" stroke="#C88E38" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="9" y="12" width="30" height="31" rx="10" fill="#8ED47F" stroke="#5FA650" stroke-width="2.8"/>' +
+      '<path d="M15 22 q9 5 18 0" fill="none" stroke="#5FA650" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<rect x="15" y="28" width="18" height="10" rx="4" fill="#BDE8AE" stroke="#5FA650" stroke-width="2.2"/>' +
+      '<circle cx="24" cy="33" r="1.8" fill="#5FA650"/>' +
+      '</svg>',
+
+    letsGo: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="19" fill="#8ED47F" stroke="#5FA650" stroke-width="2.6"/>' +
+      '<path d="M14 24 h18 M25 15 l9 9 l-9 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>',
+
+    home: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 6 L43 21 H39 V41 H9 V21 H5 Z" fill="#FFD9A0" stroke="#C88E38" stroke-width="2.8" stroke-linejoin="round"/>' +
+      '<path d="M24 36.5 C18.5 33 17.5 28.5 20.5 26.7 C22.4 25.5 24 27.5 24 28.7 C24 27.5 25.6 25.5 27.5 26.7 C30.5 28.5 29.5 33 24 36.5 Z" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '</svg>',
+
+    /* ---------- Topic 7 — Numbers ---------- */
+    numbers: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="38" width="32" height="32" rx="10" fill="#FF9FBE" stroke="#E0608A" stroke-width="3"/>' +
+      '<rect x="44" y="22" width="32" height="32" rx="10" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="3"/>' +
+      '<rect x="80" y="38" width="32" height="32" rx="10" fill="#FFD23F" stroke="#E0A800" stroke-width="3"/>' +
+      '<text x="24" y="55" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="22" fill="#fff">1</text>' +
+      '<text x="60" y="39" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="22" fill="#fff">2</text>' +
+      '<text x="96" y="55" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="22" fill="#fff">3</text>' +
+      '<circle cx="48" cy="94" r="4.2" fill="#FF9FBE"/><circle cx="60" cy="94" r="4.2" fill="#7CC4EC"/><circle cx="72" cy="94" r="4.2" fill="#FFD23F"/>' +
+      '</svg>',
+
+    applesPic: '<svg viewBox="0 0 240 100" aria-hidden="true" focusable="false">' +
+      appleAt(44, 50, 1.85) + appleAt(120, 50, 1.85) + appleAt(196, 50, 1.85) +
+      '</svg>',
+
+    apples3: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      appleAt(8.5, 24, 0.36) + appleAt(24, 24, 0.36) + appleAt(39.5, 24, 0.36) +
+      '</svg>',
+
+    apples2: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      appleAt(13, 24, 0.5) + appleAt(35, 24, 0.5) +
+      '</svg>',
+
+    numSix: numTile("6", "#B79CF0", "#8A6BD0"),
+    numSeven: numTile("7", "#B79CF0", "#8A6BD0"),
+    numFour: numTile("4", "#B79CF0", "#8A6BD0"),
+
+    oneTwoThree: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="8.5" cy="24" r="7.5" fill="#FF9FBE" stroke="#E0608A" stroke-width="2.4"/>' +
+      '<circle cx="24" cy="24" r="7.5" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="2.4"/>' +
+      '<circle cx="39.5" cy="24" r="7.5" fill="#FFD23F" stroke="#E0A800" stroke-width="2.4"/>' +
+      '<text x="8.5" y="25" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="12" fill="#fff">1</text>' +
+      '<text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="12" fill="#fff">2</text>' +
+      '<text x="39.5" y="25" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="12" fill="#fff">3</text>' +
+      '</svg>',
+
+    /* ---------- Topic 8 — My Family & Home ---------- */
+    family: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<circle cx="32" cy="52" r="20" fill="#FFD9A8" stroke="#C88E38" stroke-width="3"/>' +
+      '<path d="M12 49 q2 -21 20 -21 q18 0 20 21 q-8 -9 -20 -9 q-12 0 -20 9 z" fill="#4A3A2A" stroke="#32261A" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="25" cy="53" r="2.6" fill="#3B2C17"/><circle cx="39" cy="53" r="2.6" fill="#3B2C17"/>' +
+      '<path d="M25 61 q7 6 14 0" fill="none" stroke="#3B2C17" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="88" cy="20" r="9" fill="#8A5A33" stroke="#6B4121" stroke-width="3"/>' +
+      '<circle cx="88" cy="52" r="20" fill="#FFD9A8" stroke="#C88E38" stroke-width="3"/>' +
+      '<path d="M68 50 q2 -21 20 -21 q18 0 20 21 q-8 -9 -20 -9 q-12 0 -20 9 z" fill="#8A5A33" stroke="#6B4121" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="81" cy="53" r="2.6" fill="#3B2C17"/><circle cx="95" cy="53" r="2.6" fill="#3B2C17"/>' +
+      '<path d="M81 61 q7 6 14 0" fill="none" stroke="#3B2C17" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="74" cy="60" r="3.4" fill="#FFB3C4" opacity=".85"/><circle cx="102" cy="60" r="3.4" fill="#FFB3C4" opacity=".85"/>' +
+      '<circle cx="60" cy="82" r="17" fill="#FFE3BF" stroke="#C88E38" stroke-width="3"/>' +
+      '<path d="M45 79 q2 -15 15 -15 q13 0 15 15 q-6 -6 -15 -6 q-9 0 -15 6 z" fill="#6B4121" stroke="#4E2E17" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="54" cy="83" r="2.4" fill="#3B2C17"/><circle cx="66" cy="83" r="2.4" fill="#3B2C17"/>' +
+      '<path d="M55 90 q5 5 10 0" fill="none" stroke="#3B2C17" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path d="M60 36 C55.5 33 54.8 29.5 57 28.2 C58.4 27.4 59.6 28.8 60 29.8 C60.4 28.8 61.6 27.4 63 28.2 C65.2 29.5 64.5 33 60 36 Z" fill="#FF8FB5" stroke="#E0608A" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '</svg>',
+
+    room: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="18" width="6" height="24" rx="3" fill="#E8A24B" stroke="#C88E38" stroke-width="2.4"/>' +
+      '<rect x="38" y="24" width="6" height="18" rx="3" fill="#E8A24B" stroke="#C88E38" stroke-width="2.4"/>' +
+      '<rect x="8" y="29" width="34" height="12" rx="4" fill="#CDE9FF" stroke="#4A7FA5" stroke-width="2.6"/>' +
+      '<rect x="11" y="21" width="13" height="9" rx="3.5" fill="#fff" stroke="#9FC3DE" stroke-width="2.2"/>' +
+      '<path d="M24 30 q9 1 13 7" fill="none" stroke="#8FBFE0" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M14 42 v3 M30 42 v3" stroke="#C88E38" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>',
+
+    hug: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M18 39 C8.5 32 6.5 24.5 10.2 20 C13.3 16.4 17.3 18.2 18 21.6 C18.7 18.2 22.7 16.4 25.8 20 C29.5 24.5 27.5 32 18 39 Z" fill="#FFB3C4" stroke="#E0608A" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M31 35 C23.6 29.6 22.2 23.8 25.2 20.4 C27.6 17.7 30.6 19.1 31.4 21.7 C32.2 19.1 35.2 17.7 37.6 20.4 C40.6 23.8 39.2 29.6 31 35 Z" fill="#FF7EA3" stroke="#D9537A" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M12 24 q1.5 -3 4 -3.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>' +
       '</svg>'
   };
 
-  /* ---------- content : 4 topics x 3 turns ---------- */
+  /* ---------- content : 8 topics x 3 turns ---------- */
   var topics = [
     {
       name: "인사 & 놀기", en: "Hello & Play", cls: "t1", art: "dog",
@@ -694,6 +914,78 @@ button{
           { en: "Good night!", ko: "잘 자!", audio: "audio/a_goodnight.mp3", art: "moon" }
         ]}
       ]
+    },
+    {
+      name: "피자 & 간식 주문", en: "Pizza & Snacks", cls: "t5", art: "pizza",
+      qs: [
+        { en: "Are you hungry?", ko: "배고파?", audio: "audio/q5_1.mp3", choices: [
+          { en: "Yes, I'm hungry!", ko: "응, 배고파!", audio: "audio/a_yes_im_hungry.mp3", art: "hungry" },
+          { en: "No, I'm full.", ko: "아니, 배불러.", audio: "audio/a_no_im_full.mp3", art: "full" }
+        ]},
+        { en: "What do you want to eat?", ko: "뭐 먹고 싶어?", audio: "audio/q5_2.mp3", choices: [
+          { en: "Pizza, please!", ko: "피자 주세요!", audio: "audio/a_pizza_please.mp3", art: "slice" },
+          { en: "Apple, please!", ko: "사과 주세요!", audio: "audio/a_apple_please.mp3", art: "apple" },
+          { en: "Cake, please!", ko: "케이크 주세요!", audio: "audio/a_cake_please.mp3", art: "cake" }
+        ]},
+        { en: "Is it yummy?", ko: "맛있어?", audio: "audio/q5_3.mp3", choices: [
+          { en: "Yes, it's yummy!", ko: "응, 맛있어!", audio: "audio/a_yes_its_yummy.mp3", art: "yummy" },
+          { en: "So good!", ko: "진짜 맛있어!", audio: "audio/a_so_good.mp3", art: "soGood" }
+        ]}
+      ]
+    },
+    {
+      name: "오늘 날씨 & 옷", en: "Weather", cls: "t6", art: "weather",
+      qs: [
+        { en: "How's the weather today?", ko: "오늘 날씨 어때?", audio: "audio/q6_1.mp3", choices: [
+          { en: "It's cold!", ko: "추워!", audio: "audio/a_its_cold.mp3", art: "cold" },
+          { en: "It's sunny!", ko: "해가 쨍쨍해!", audio: "audio/a_its_sunny.mp3", art: "sunhappy" },
+          { en: "It's snowy!", ko: "눈이 와!", audio: "audio/a_its_snowy.mp3", art: "snowy" }
+        ]},
+        { en: "Put on your coat!", ko: "코트 입어!", audio: "audio/q6_2.mp3", choices: [
+          { en: "Okay, Mom!", ko: "알았어, 엄마!", audio: "audio/a_okay_mom.mp3", art: "mom" },
+          { en: "I'm ready!", ko: "준비 됐어!", audio: "audio/a_im_ready.mp3", art: "ready" }
+        ]},
+        { en: "Do you want to go outside?", ko: "밖에 나가고 싶어?", audio: "audio/q6_3.mp3", choices: [
+          { en: "Yes, let's go!", ko: "응, 가자!", audio: "audio/a_yes_lets_go.mp3", art: "letsGo" },
+          { en: "Let's stay home!", ko: "집에 있자!", audio: "audio/a_lets_stay_home.mp3", art: "home" }
+        ]}
+      ]
+    },
+    {
+      name: "숫자 세기", en: "Numbers", cls: "t7", art: "numbers",
+      qs: [
+        { en: "How many apples?", ko: "사과가 몇 개일까?", pic: "applesPic", audio: "audio/q7_1.mp3", choices: [
+          { en: "Three apples!", ko: "사과 세 개!", audio: "audio/a_three_apples.mp3", art: "apples3" },
+          { en: "Two apples!", ko: "사과 두 개!", audio: "audio/a_two_apples.mp3", art: "apples2" }
+        ]},
+        { en: "How old are you?", ko: "몇 살이야?", audio: "audio/q7_2.mp3", choices: [
+          { en: "I'm six!", ko: "난 여섯 살!", audio: "audio/a_im_six.mp3", art: "numSix" },
+          { en: "I'm seven!", ko: "난 일곱 살!", audio: "audio/a_im_seven.mp3", art: "numSeven" },
+          { en: "I'm four!", ko: "난 네 살!", audio: "audio/a_im_four.mp3", art: "numFour" }
+        ]},
+        { en: "Can you count to three?", ko: "셋까지 셀 수 있어?", audio: "audio/q7_3.mp3", choices: [
+          { en: "One, two, three!", ko: "하나, 둘, 셋!", audio: "audio/a_one_two_three.mp3", art: "oneTwoThree" },
+          { en: "Yes, I can!", ko: "응, 할 수 있어!", audio: "audio/a_yes_i_can.mp3", art: "yes" }
+        ]}
+      ]
+    },
+    {
+      name: "우리 가족 & 집", en: "My Family", cls: "t8", art: "family",
+      qs: [
+        { en: "Who do you love?", ko: "누구를 사랑해?", audio: "audio/q8_1.mp3", choices: [
+          { en: "I love Mom!", ko: "엄마가 좋아!", audio: "audio/a_i_love_mom.mp3", art: "mom" },
+          { en: "I love Dad!", ko: "아빠가 좋아!", audio: "audio/a_i_love_dad.mp3", art: "dad" },
+          { en: "I love my family!", ko: "우리 가족이 좋아!", audio: "audio/a_i_love_my_family.mp3", art: "family" }
+        ]},
+        { en: "Where are you?", ko: "어디 있어?", audio: "audio/q8_2.mp3", choices: [
+          { en: "I'm at home!", ko: "집에 있어!", audio: "audio/a_im_at_home.mp3", art: "home" },
+          { en: "In my room!", ko: "내 방에 있어!", audio: "audio/a_in_my_room.mp3", art: "room" }
+        ]},
+        { en: "Time for a big hug!", ko: "꼬옥 안아 줄 시간!", audio: "audio/q8_3.mp3", choices: [
+          { en: "Big hug!", ko: "꼬옥 안아!", audio: "audio/a_big_hug.mp3", art: "hug" },
+          { en: "I love you!", ko: "사랑해!", audio: "audio/a_i_love_you.mp3", art: "heart" }
+        ]}
+      ]
     }
   ];
 
@@ -704,8 +996,8 @@ button{
   ];
 
   /* ---------- state ---------- */
-  var stars = [0, 0, 0, 0];
-  for (var si = 0; si < 4; si++) {
+  var stars = [];
+  for (var si = 0; si < topics.length; si++) {
     stars[si] = clampInt(store.get(KEYS.topic(si)), 0, MAX_STARS);
   }
   var hintOn = store.get(KEYS.hint) === "1";
@@ -727,6 +1019,7 @@ button{
   var lessonTopicEl = document.getElementById("lessonTopic");
   var qEnEl = document.getElementById("qEn");
   var qKoEl = document.getElementById("qKo");
+  var qPicEl = document.getElementById("qPic");
   var listenBtn = document.getElementById("listenBtn");
   var hintBtn = document.getElementById("hintBtn");
   var choicesEl = document.getElementById("choices");
@@ -845,6 +1138,13 @@ button{
     qEnEl.textContent = Q.en;
     qKoEl.textContent = Q.ko;
     qKoEl.hidden = !hintOn;
+    if (Q.pic) {
+      qPicEl.innerHTML = ART[Q.pic] || "";
+      qPicEl.hidden = !ART[Q.pic];
+    } else {
+      qPicEl.innerHTML = "";
+      qPicEl.hidden = true;
+    }
 
     hintBtn.setAttribute("aria-pressed", hintOn ? "true" : "false");
     hintBtn.textContent = hintOn ? "한글 뜻 숨기기" : "한글 뜻 보기";
@@ -878,7 +1178,7 @@ button{
 
     praiseEl.hidden = true;
     nextBtn.hidden = true;
-    nextBtn.textContent = lesson.q === 2 ? "놀이터로! ★" : "다음 →";
+    nextBtn.textContent = lesson.q === T.qs.length - 1 ? "놀이터로! ★" : "다음 →";
 
     playAudio(Q.audio);
   }
@@ -916,7 +1216,7 @@ button{
     praiseEl.style.animation = "";
 
     nextBtn.hidden = false;
-    if (lesson.q === 2) nextBtn.textContent = "놀이터로! ★";
+    if (lesson.q === T.qs.length - 1) nextBtn.textContent = "놀이터로! ★";
     else nextBtn.textContent = "다음 →";
 
     if (first) burstStar(cards[ci]);
@@ -936,7 +1236,7 @@ button{
   }
 
   function nextQuestion(){
-    if (lesson.q < 2) {
+    if (lesson.q < topics[lesson.t].qs.length - 1) {
       lesson.q = lesson.q + 1;
       lesson.picked = -1;
       renderQuestion();
