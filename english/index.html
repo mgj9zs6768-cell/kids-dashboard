@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF3CF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="영어 놀이터">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>유주·유현 영어 놀이터</title>
+<!-- Safari (GitHub Pages) copy only: web fonts over CDN so Jua/Pretendard render on iPad Safari.
+     The mini-app copy in mini-apps/kids-english-talk/ stays offline (no external links). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 유주·유현 영어 놀이터 — a look of its own
+   Could be:
+   1) an open butter-cream picture-book spread with paper cutouts taped on it,
+   2) a glossy kindergarten sticker-reward board on a cork wall,
+   3) a sunny picture-book playground: sky glow up top, butter-sand ground with play corners.
+   Chosen: (3) the picture-book playground. The chick teacher is a paper sticker cutout
+   with a speech bubble, the four topics are big chunky play-corner tiles, and collected
+   stars sit in a paper sticker strip. Ground: butter cream #FFF3CF with a sky-blue glow
+   at the top-left and a butter glow at the top-right; everything sits straight on the
+   cream with thick cutout shadows (no card-on-card panels, no edge bars, no tinted
+   circles behind icons). */
+
+:root{
+  --font-en: "Jua", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-ko: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --ink: #3E2F15;
+  --ink-soft: #6B5634;
+  --ink-faint: #8C774E;
+  --paper: #FFFDF6;
+  --paper-line: #F2E3BC;
+  --paper-edge: #E8D7AE;
+  --butter: #FFC93F;
+  --butter-edge: #E2A100;
+  --sky: #7CC4EC;
+  --sky-edge: #4E9BC8;
+  --sky-ink: #0E3A57;
+  --gold: #FFC531;
+  --gold-edge: #D18C00;
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden]{ display:none !important; }
+html,body{ margin:0; padding:0; overflow-x:hidden; }
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  min-height:100dvh;
+  font-family:var(--font-ko);
+  color:var(--ink);
+  background:
+    radial-gradient(720px 360px at 6% -80px, #CFEBFF 0%, rgba(207,235,255,0) 72%),
+    radial-gradient(560px 320px at 102% -50px, #FFE7A2 0%, rgba(255,231,162,0) 72%),
+    linear-gradient(180deg, #FFF8E4 0%, #FFF2CB 52%, #FFEDBE 100%);
+  background-attachment:fixed;
+}
+
+button{
+  font-family:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0;
+  touch-action:manipulation; -webkit-user-select:none; user-select:none;
+}
+
+.app{
+  position:relative;
+  max-width:1060px;
+  margin:0 auto;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  padding-right:max(16px, env(safe-area-inset-right));
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  padding-left:max(16px, env(safe-area-inset-left));
+}
+.app::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:radial-gradient(rgba(126,96,40,.075) 1.2px, transparent 1.4px);
+  background-size:18px 18px;
+}
+.screen{ position:relative; z-index:1; }
+
+/* ---------- Home ---------- */
+.page-head{ text-align:center; padding:2px 0 10px; }
+.page-title{
+  margin:0; font-family:var(--font-en); font-weight:400;
+  font-size:clamp(27px, 6.6vw, 40px); line-height:1.1;
+  color:var(--ink); text-shadow:0 2px 0 #fff;
+}
+
+.home-layout{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+.home-left{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+.home-right{ min-width:0; }
+
+.hero-tap{
+  display:flex; align-items:center; gap:10px; width:100%;
+  text-align:left; font-family:inherit; color:inherit;
+}
+.teacher-img{
+  width:clamp(118px, 31vw, 158px); height:auto; aspect-ratio:1/1; object-fit:cover;
+  border-radius:30px; border:5px solid #fff;
+  box-shadow:0 8px 0 rgba(214,184,114,.55), 0 16px 26px rgba(140,105,40,.16);
+  transform:rotate(-2deg); flex:none; display:block;
+  transition:transform .1s ease;
+}
+.hero-tap:active .teacher-img{ transform:rotate(-2deg) scale(.95); }
+.teacher-img.talking{ animation:nod .5s ease-in-out infinite; }
+
+.bubble{
+  position:relative; flex:1; min-width:0;
+  background:var(--paper); border:3px solid var(--paper-line);
+  border-radius:26px; padding:12px 14px;
+  box-shadow:0 5px 0 var(--paper-edge);
+}
+.bubble::before{
+  content:""; position:absolute; left:-13px; top:50%; width:22px; height:22px;
+  background:var(--paper); border-left:3px solid var(--paper-line); border-bottom:3px solid var(--paper-line);
+  border-radius:0 0 0 6px; transform:translateY(-50%) rotate(45deg);
+}
+.b-en{ display:block; font-family:var(--font-en); font-size:clamp(23px, 5.8vw, 31px); line-height:1.12; color:var(--ink); }
+.b-en.b-line2{ font-size:clamp(19px, 4.7vw, 25px); color:#1F5D85; margin-top:2px; }
+.b-ko{
+  display:inline-flex; align-items:center; gap:5px; margin-top:8px;
+  font-size:13px; font-weight:700; color:var(--ink-soft);
+  background:#FFF1C6; border-radius:999px; padding:5px 11px;
+}
+.b-ko svg{ width:15px; height:15px; display:block; }
+
+.star-strip{
+  background:var(--paper); border:3px solid var(--paper-line); border-radius:24px;
+  padding:10px 14px 12px; box-shadow:0 5px 0 var(--paper-edge);
+}
+.star-strip-top{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:3px; }
+.star-label{ font-family:var(--font-en); font-size:19px; color:var(--ink); }
+.star-count{ font-family:var(--font-en); font-size:19px; color:var(--ink-soft); }
+.star-count b{ font-family:var(--font-en); font-weight:400; font-size:26px; color:#C67C00; }
+.star-slots{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:3px; }
+.slot{ display:block; }
+.slot svg{ width:100%; height:auto; display:block; }
+.slot path{ fill:#EFE1BE; stroke:#E0CDA0; stroke-width:2; }
+.slot.on path{ fill:var(--gold); stroke:var(--gold-edge); }
+.slot.just{ animation:slotpop .55s cubic-bezier(.3,1.6,.5,1) both; }
+
+.section-title{
+  margin:8px 2px 10px; font-family:var(--font-en); font-weight:400;
+  font-size:clamp(20px, 4.8vw, 25px); color:var(--ink);
+}
+
+.topic-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+.topic-card{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px; min-height:170px; padding:14px 10px 12px; text-align:center;
+  border:3px solid rgba(255,255,255,.9); border-radius:28px;
+  background:var(--card-bg);
+  box-shadow:0 6px 0 var(--card-edge), 0 12px 22px rgba(120,90,30,.10);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.topic-card.t1{ --card-bg:#DDF1FF; --card-edge:#B2D9F3; }
+.topic-card.t2{ --card-bg:#FFE3EC; --card-edge:#F2BACC; }
+.topic-card.t3{ --card-bg:#FFEFB2; --card-edge:#E6CA6C; }
+.topic-card.t4{ --card-bg:#E2F5D7; --card-edge:#BDDFA8; }
+.topic-card:active{ transform:translateY(4px) scale(.985); box-shadow:0 2px 0 var(--card-edge); }
+.topic-art{ width:74px; height:74px; }
+.topic-art svg{ width:100%; height:100%; display:block; }
+.topic-name{ font-family:var(--font-en); font-size:clamp(19px, 4.6vw, 23px); line-height:1.15; }
+.topic-en{ font-family:var(--font-ko); font-weight:700; font-size:12.5px; color:var(--ink-soft); letter-spacing:.01em; }
+.topic-stars{ display:flex; gap:3px; margin-top:3px; }
+.topic-stars .ts{ display:block; width:20px; height:20px; }
+.topic-stars .ts svg{ width:100%; height:100%; display:block; }
+.topic-stars .ts path{ fill:rgba(62,47,21,.16); stroke:rgba(62,47,21,.22); stroke-width:2; }
+.topic-stars .ts.on path{ fill:var(--gold); stroke:var(--gold-edge); }
+
+.home-note{ margin:14px 4px 0; text-align:center; font-size:13px; font-weight:600; color:var(--ink-faint); line-height:1.5; }
+
+/* ---------- Lesson ---------- */
+.lesson-spread{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.lesson-left{ min-width:0; }
+.lesson-right{ min-width:0; }
+
+.lesson-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.chip-btn{
+  min-height:44px; padding:8px 14px; border-radius:999px;
+  border:2.5px solid #E4D3A4; background:rgba(255,253,246,.9);
+  font-weight:800; font-size:14.5px; color:var(--ink-soft);
+  box-shadow:0 3px 0 #E2D0A0; white-space:nowrap;
+}
+.chip-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #E2D0A0; }
+.dots{ display:flex; gap:5px; }
+.dot{ display:block; width:26px; height:26px; }
+.dot svg{ width:100%; height:100%; display:block; }
+.dot path{ fill:#F1E3C0; stroke:#DECBA0; stroke-width:2; }
+.dot.on path{ fill:var(--gold); stroke:var(--gold-edge); }
+.lesson-topic{
+  display:block; margin:8px 2px 7px; font-family:var(--font-en);
+  font-size:20px; line-height:1.1; color:var(--ink-soft);
+}
+
+.teacher-row{ display:flex; align-items:flex-start; gap:10px; }
+.teacher-mini{
+  width:82px; height:82px; flex:none; object-fit:cover; display:block;
+  border-radius:22px; border:4px solid #fff;
+  box-shadow:0 5px 0 rgba(214,184,114,.55);
+  transform:rotate(-2deg);
+}
+.teacher-mini.talking{ animation:nod .5s ease-in-out infinite; }
+
+.q-bubble{
+  flex:1; min-width:0; padding:13px 16px;
+  background:var(--paper); border:3px solid var(--paper-line);
+  border-radius:26px; box-shadow:0 5px 0 var(--paper-edge);
+}
+.q-en{ margin:0; font-family:var(--font-en); font-size:clamp(25px, 6.5vw, 40px); line-height:1.14; color:var(--ink); overflow-wrap:anywhere; }
+.q-ko{ margin:8px 0 0; font-size:16px; font-weight:700; color:var(--ink-soft); line-height:1.4; }
+
+.controls{ display:flex; gap:9px; margin-top:12px; }
+.listen-btn{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:58px; padding:10px 16px; border-radius:22px;
+  background:var(--sky); color:var(--sky-ink);
+  font-family:var(--font-en); font-size:clamp(21px, 5vw, 27px);
+  box-shadow:0 5px 0 var(--sky-edge);
+}
+.listen-btn svg{ width:24px; height:24px; display:block; flex:none; }
+.listen-btn:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--sky-edge); }
+.hint-btn{
+  min-height:58px; padding:10px 14px; border-radius:22px;
+  border:2.5px dashed #D5BB80; background:rgba(255,253,246,.55);
+  font-weight:800; font-size:14.5px; color:var(--ink-soft); white-space:nowrap;
+}
+.hint-btn[aria-pressed="true"]{ background:#FFF0BF; border-style:solid; border-color:#E0A100; color:var(--ink); }
+.hint-btn:active{ transform:translateY(2px); }
+
+.choices{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:12px; }
+.choice{
+  position:relative; display:flex; align-items:center; gap:12px; text-align:left;
+  min-height:78px; padding:11px 14px;
+  background:var(--paper); border:3px solid #F0DFB6; border-radius:24px;
+  box-shadow:0 5px 0 #E6D2A2;
+  transition:transform .08s ease, box-shadow .08s ease, background .15s ease, border-color .15s ease;
+}
+.choice:active{ transform:translateY(3px); box-shadow:0 2px 0 #E6D2A2; }
+.choice.span-all{ grid-column:1 / -1; }
+.choice.picked{
+  border-color:#F2A300; background:#FFF6D8;
+  box-shadow:0 5px 0 #E3A100, 0 0 0 4px rgba(242,163,0,.18);
+}
+.c-art{ width:44px; height:44px; flex:none; }
+.choice.swatch .c-art{ width:52px; height:52px; }
+.c-art svg{ width:100%; height:100%; display:block; }
+.c-text{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+.c-en{ font-family:var(--font-en); font-size:clamp(20px, 5vw, 24px); line-height:1.14; overflow-wrap:anywhere; }
+.c-ko{ font-size:13px; font-weight:700; color:var(--ink-soft); line-height:1.3; }
+
+.pop-star{
+  position:absolute; left:50%; top:50%; z-index:3; pointer-events:none;
+  font-family:var(--font-en); font-size:56px; line-height:1; color:var(--gold);
+  text-shadow:0 3px 0 var(--gold-edge), 0 0 18px rgba(255,197,49,.7);
+  transform:translate(-50%,-50%);
+  animation:starpop .95s ease-out forwards;
+}
+
+.praise{
+  display:flex; align-items:center; gap:9px; margin-top:12px; padding:9px 14px;
+  background:#FFF5CE; border:3px solid #FFD466; border-radius:22px;
+  animation:poppick .3s ease-out;
+}
+.praise-ic{ width:30px; height:30px; flex:none; }
+.praise-ic svg{ width:100%; height:100%; display:block; }
+.praise-en{ font-family:var(--font-en); font-size:21px; color:var(--ink); }
+.praise-ko{ font-size:14px; font-weight:800; color:var(--ink-soft); margin-left:4px; }
+
+.lesson-foot{ margin-top:12px; }
+.next-btn{
+  width:100%; min-height:62px; border-radius:24px;
+  background:var(--butter); color:var(--ink);
+  font-family:var(--font-en); font-size:clamp(23px, 5.4vw, 29px);
+  box-shadow:0 6px 0 var(--butter-edge);
+  animation:poppick .28s ease-out;
+}
+.next-btn:active{ transform:translateY(3px); box-shadow:0 3px 0 var(--butter-edge); }
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); z-index:60;
+  max-width:min(92vw, 460px); transform:translateX(-50%);
+  background:#3E2F15; color:#FFF6DC; text-align:center;
+  font-family:var(--font-en); font-size:18px; line-height:1.3;
+  padding:12px 20px; border-radius:999px;
+  box-shadow:0 12px 26px rgba(40,26,6,.28);
+  animation:toastin .25s ease-out;
+}
+
+/* ---------- Wide (iPad landscape / view-only web) ---------- */
+@media (min-width:860px){
+  .app{ padding-top:calc(18px + env(safe-area-inset-top)); padding-right:max(28px, env(safe-area-inset-right)); padding-left:max(28px, env(safe-area-inset-left)); }
+  .home-layout{ grid-template-columns:minmax(0, 380px) minmax(0,1fr); gap:30px; align-items:start; }
+  .hero-tap{ flex-direction:column; align-items:stretch; gap:14px; }
+  .teacher-img{ width:100%; max-width:340px; margin:0 auto; border-radius:42px; }
+  .hero-tap .bubble{ text-align:center; padding:14px 18px 16px; }
+  .hero-tap .bubble::before{
+    left:50%; top:-13px; bottom:auto; width:22px; height:22px;
+    transform:translateX(-50%) rotate(-45deg);
+    border:0; border-top:3px solid var(--paper-line); border-right:3px solid var(--paper-line);
+    border-radius:0;
+  }
+  .b-ko{ margin-top:10px; }
+  .star-count b{ font-size:30px; }
+  .section-title{ margin:2px 2px 12px; font-size:26px; }
+  .topic-grid{ gap:16px; }
+  .topic-card{ min-height:214px; padding:18px 14px 14px; border-radius:32px; }
+  .topic-art{ width:98px; height:98px; }
+  .topic-name{ font-size:25px; }
+  .topic-en{ font-size:13.5px; }
+  .topic-stars .ts{ width:23px; height:23px; }
+
+  .lesson-spread{ grid-template-columns:minmax(0, 1fr) minmax(0, 1.04fr); gap:30px; align-items:start; }
+  .teacher-mini{ width:128px; height:128px; border-radius:30px; }
+  .lesson-topic{ font-size:22px; margin-top:12px; }
+  .listen-btn{ min-height:64px; }
+  .hint-btn{ min-height:64px; font-size:15px; padding:10px 18px; }
+  .choices{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; margin-top:0; }
+  .choice{ min-height:104px; padding:14px 16px; border-radius:28px; }
+  .choice.span-all{ grid-column:1 / -1; }
+  .c-art{ width:52px; height:52px; }
+  .choice.swatch .c-art{ width:60px; height:60px; }
+  .c-en{ font-size:25px; }
+  .c-ko{ font-size:14px; }
+  .praise{ margin-top:16px; padding:12px 18px; }
+  .praise-en{ font-size:24px; }
+  .praise-ko{ font-size:15px; }
+  .next-btn{ min-height:66px; font-size:29px; }
+  .toast{ font-size:20px; }
+}
+@media (min-width:860px) and (max-width:1000px){
+  .topic-card{ min-height:196px; }
+  .topic-art{ width:84px; height:84px; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes poppick{ 0%{ transform:scale(.94); opacity:0; } 100%{ transform:scale(1); opacity:1; } }
+@keyframes slotpop{ 0%{ transform:scale(.3); } 60%{ transform:scale(1.3); } 100%{ transform:scale(1); } }
+@keyframes starpop{
+  0%{ transform:translate(-50%,-50%) scale(.2) rotate(-18deg); opacity:0; }
+  25%{ transform:translate(-50%,-62%) scale(1.3) rotate(8deg); opacity:1; }
+  100%{ transform:translate(-50%,-215%) scale(.85) rotate(-6deg); opacity:0; }
+}
+@keyframes toastin{ from{ opacity:0; transform:translate(-50%, 14px); } to{ opacity:1; transform:translate(-50%, 0); } }
+@keyframes nod{ 0%,100%{ transform:rotate(-3deg); } 50%{ transform:rotate(3deg) scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce){
+  .teacher-img.talking, .teacher-mini.talking{ animation:none; }
+  .slot.just, .pop-star, .praise, .next-btn, .toast{ animation:none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Home ===== -->
+  <section id="home" class="screen">
+    <header class="page-head">
+      <h1 class="page-title">유주·유현 영어 놀이터</h1>
+    </header>
+
+    <div class="home-layout">
+      <div class="home-left">
+        <button id="welcomeBtn" class="hero-tap" type="button" aria-label="선생님 인사 듣기">
+          <img id="teacherHome" class="teacher-img" src="teacher.png" alt="노란 병아리 영어 선생님">
+          <span class="bubble">
+            <span class="b-en">Hi, Yuju &amp; Yuhyun!</span>
+            <span class="b-en b-line2">Let's play English!</span>
+            <span class="b-ko">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5 h3.6 L12 5.6 v12.8 L7.6 14.5 H4 z" fill="currentColor"/><path d="M15.2 8.6 a4.6 4.6 0 0 1 0 6.8 M17.8 6.2 a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              눌러서 인사 들어 보기
+            </span>
+          </span>
+        </button>
+
+        <div class="star-strip">
+          <div class="star-strip-top">
+            <span class="star-label">모은 별</span>
+            <span class="star-count"><b id="totalStars">0</b> / 12</span>
+          </div>
+          <div class="star-slots" id="starSlots"></div>
+        </div>
+      </div>
+
+      <div class="home-right">
+        <h2 class="section-title">오늘은 어떤 놀이 할까?</h2>
+        <div class="topic-grid" id="topicGrid"></div>
+        <p class="home-note">카드를 누르면 선생님이 영어로 말해 줘요!<br>별을 12개 모아 보아요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Lesson ===== -->
+  <section id="lesson" class="screen" hidden>
+    <div class="lesson-spread">
+      <div class="lesson-left">
+        <div class="lesson-top">
+          <button id="backBtn" class="chip-btn" type="button">← 처음으로</button>
+          <div class="dots" id="progressDots" aria-hidden="true"></div>
+          <button id="restBtn" class="chip-btn" type="button">쉬고 싶어요</button>
+        </div>
+
+        <span class="lesson-topic" id="lessonTopic">인사 &amp; 놀기</span>
+
+        <div class="teacher-row">
+          <img id="teacherMini" class="teacher-mini" src="teacher.png" alt="">
+          <div class="q-bubble bubble">
+            <p class="q-en" id="qEn"></p>
+            <p class="q-ko" id="qKo" hidden></p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="listenBtn" class="listen-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5 h3.6 L12 5.6 v12.8 L7.6 14.5 H4 z" fill="currentColor"/><path d="M15.2 8.6 a4.6 4.6 0 0 1 0 6.8 M17.8 6.2 a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            다시 듣기
+          </button>
+          <button id="hintBtn" class="hint-btn" type="button" aria-pressed="false">한글 뜻 보기</button>
+        </div>
+      </div>
+
+      <div class="lesson-right">
+        <div class="choices" id="choices"></div>
+
+        <div class="praise" id="praise" hidden>
+          <span class="praise-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2 l2.9 6.26 6.9 .55 -5.3 4.54 1.67 6.75 L12 16.5 l-6.17 3.6 1.67 -6.75 L2.2 8.81 l6.9 -.55 Z" fill="#FFC531" stroke="#D18C00" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </span>
+          <span><b class="praise-en" id="praiseEn">Great job!</b><span class="praise-ko" id="praiseKo">참 잘했어요!</span></span>
+        </div>
+
+        <div class="lesson-foot">
+          <button id="nextBtn" class="next-btn" type="button" hidden>다음 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+
+<audio id="player" preload="auto"></audio>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- tiny storage helper (never writes on load) ---------- */
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} }
+  };
+  var KEYS = {
+    topic: function(i){ return "eng_topic_" + (i + 1); },
+    hint: "eng_hint_on"
+  };
+  var MAX_STARS = 3;
+  var TOTAL_STARS = 12;
+
+  function clampInt(n, lo, hi){ n = parseInt(n, 10); if (isNaN(n)) n = lo; return Math.max(lo, Math.min(hi, n)); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  /* ---------- inline art ---------- */
+  var STAR_D = "M12 2 l2.9 6.26 6.9 .55 -5.3 4.54 1.67 6.75 L12 16.5 l-6.17 3.6 1.67 -6.75 L2.2 8.81 l6.9 -.55 Z";
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + STAR_D + '"/></svg>';
+
+  function scoop(color, edge, extra){
+    return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M15 27 L33 27 L24 46 Z" fill="#EDB55E" stroke="#C88E38" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M19 32 L29 32 M21 37.5 L27 37.5" stroke="#C88E38" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="19" r="15" fill="' + color + '" stroke="' + edge + '" stroke-width="2.4"/>' +
+      '<path d="M15 16 q4 -6 9 -4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>' +
+      extra + '</svg>';
+  }
+  function swatch(c, edge){
+    return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="4" width="40" height="40" rx="13" fill="' + c + '" stroke="' + edge + '" stroke-width="2.6"/>' +
+      '<path d="M12 16 q3 -6 10 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".7"/>' +
+      '</svg>';
+  }
+
+  var ART = {
+    dog: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="27" cy="54" rx="15" ry="25" fill="#B9743B" transform="rotate(-20 27 54)"/>' +
+      '<ellipse cx="93" cy="54" rx="15" ry="25" fill="#B9743B" transform="rotate(20 93 54)"/>' +
+      '<circle cx="60" cy="64" r="38" fill="#F6D3A2"/>' +
+      '<path d="M34 42 q8 -12 22 -12" fill="none" stroke="#E8BE88" stroke-width="4" stroke-linecap="round" opacity=".7"/>' +
+      '<ellipse cx="60" cy="80" rx="21" ry="16" fill="#FFF3DD"/>' +
+      '<circle cx="46" cy="58" r="5.2" fill="#3B2C17"/><circle cx="74" cy="58" r="5.2" fill="#3B2C17"/>' +
+      '<circle cx="47.6" cy="56.2" r="1.9" fill="#fff"/><circle cx="75.6" cy="56.2" r="1.9" fill="#fff"/>' +
+      '<ellipse cx="60" cy="73" rx="8" ry="5.8" fill="#3B2C17"/>' +
+      '<path d="M60 79 v5 M60 84 q-7 9 -14 1 M60 84 q7 9 14 1" fill="none" stroke="#3B2C17" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M55 88 q5 13 10 0 z" fill="#FF8FA8"/>' +
+      '<circle cx="33" cy="76" r="5.6" fill="#FFB3C4" opacity=".85"/><circle cx="87" cy="76" r="5.6" fill="#FFB3C4" opacity=".85"/>' +
+      '</svg>',
+
+    cat: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<path d="M24 52 L32 16 L56 36 Z" fill="#F4DFBF" stroke="#D7B98C" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M96 52 L88 16 L64 36 Z" fill="#F4DFBF" stroke="#D7B98C" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M31 44 L35 27 L46 37 Z" fill="#FFB3C4"/><path d="M89 44 L85 27 L74 37 Z" fill="#FFB3C4"/>' +
+      '<circle cx="60" cy="68" r="38" fill="#F8E7CB" stroke="#D7B98C" stroke-width="3"/>' +
+      '<circle cx="45" cy="62" r="5" fill="#3B2C17"/><circle cx="75" cy="62" r="5" fill="#3B2C17"/>' +
+      '<circle cx="46.6" cy="60.2" r="1.8" fill="#fff"/><circle cx="76.6" cy="60.2" r="1.8" fill="#fff"/>' +
+      '<path d="M60 77 l-6 -6 h12 z" fill="#F08CA6"/>' +
+      '<path d="M60 77 q-1 7 -9 6 M60 77 q1 7 9 6" fill="none" stroke="#3B2C17" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path d="M24 65 h14 M24 75 h14 M82 65 h14 M82 75 h14" stroke="#C9A97A" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="36" cy="86" r="5.4" fill="#FFB3C4" opacity=".8"/><circle cx="84" cy="86" r="5.4" fill="#FFB3C4" opacity=".8"/>' +
+      '</svg>',
+
+    icecream: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<path d="M43 66 L77 66 L60 114 Z" fill="#EDB55E" stroke="#C88E38" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M51 78 L69 78 M54.5 90 L65.5 90 M57 101 L63 101" stroke="#C88E38" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="45" cy="58" r="17" fill="#FF9FBE" stroke="#E77DA1" stroke-width="3"/>' +
+      '<circle cx="75" cy="58" r="17" fill="#8C5A33" stroke="#6B4121" stroke-width="3"/>' +
+      '<circle cx="60" cy="40" r="18" fill="#FFF1CC" stroke="#E3CD96" stroke-width="3"/>' +
+      '<circle cx="60" cy="20" r="5.5" fill="#E5484D"/>' +
+      '</svg>',
+
+    colors: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<circle cx="42" cy="42" r="20" fill="#2B2B2B" stroke="#111" stroke-width="2.5"/>' +
+      '<path d="M32 35 q4 -6 11 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".5"/>' +
+      '<circle cx="80" cy="42" r="20" fill="#FFD23F" stroke="#E0A800" stroke-width="2.5"/>' +
+      '<path d="M70 35 q4 -6 11 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>' +
+      '<circle cx="42" cy="82" r="20" fill="#FF8FB5" stroke="#E0608A" stroke-width="2.5"/>' +
+      '<path d="M32 75 q4 -6 11 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>' +
+      '<circle cx="80" cy="82" r="20" fill="#5AA9E6" stroke="#2E7DBA" stroke-width="2.5"/>' +
+      '<path d="M70 75 q4 -6 11 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>' +
+      '</svg>',
+
+    scoopStraw: scoop("#FF9FBE", "#E77DA1", '<circle cx="33" cy="8" r="4" fill="#E5484D"/>'),
+    scoopChoc: scoop("#8C5A33", "#6B4121", '<circle cx="33" cy="8" r="4" fill="#5B3818"/>'),
+    scoopVan: scoop("#FFF1CC", "#E3CD96", '<circle cx="24" cy="5" r="3.4" fill="#E5484D"/>'),
+
+    swBlack: swatch("#2B2B2B", "#111"),
+    swYellow: swatch("#FFD23F", "#DDA400"),
+    swPink: swatch("#FF8FB5", "#DE5F89"),
+    swBlue: swatch("#5AA9E6", "#2E7DBA"),
+
+    yes: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 25 L19.5 36 L39 11" fill="none" stroke="#3AA55D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    no: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 12 L36 36 M36 12 L12 36" fill="none" stroke="#DC5C78" stroke-width="8" stroke-linecap="round"/></svg>',
+
+    haha: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="20" fill="#FFE27A" stroke="#E5A100" stroke-width="2.4"/>' +
+      '<path d="M12 20 q5 -7 10 0 M26 20 q5 -7 10 0" fill="none" stroke="#4A3616" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M14 28 Q24 42 34 28 Z" fill="#4A3616"/>' +
+      '<path d="M20 35 Q24 40 28 35 Z" fill="#FF8FA8"/>' +
+      '</svg>',
+
+    ball: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 4 A20 20 0 0 0 4 24 L24 24 Z" fill="#7CC4EC"/>' +
+      '<path d="M24 4 A20 20 0 0 1 44 24 L24 24 Z" fill="#FF8FB5"/>' +
+      '<path d="M44 24 A20 20 0 0 1 24 44 L24 24 Z" fill="#8ED47F"/>' +
+      '<path d="M24 44 A20 20 0 0 1 4 24 L24 24 Z" fill="#FFD23F"/>' +
+      '<circle cx="24" cy="24" r="19" fill="none" stroke="#4A3616" stroke-width="3"/>' +
+      '<circle cx="24" cy="24" r="4" fill="#fff" stroke="#4A3616" stroke-width="2.4"/>' +
+      '</svg>',
+
+    cup: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M29 14 L34 3" stroke="#E0607A" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M15 12 L33 12 L30 43 L18 43 Z" fill="#CDE9FF" stroke="#4A7FA5" stroke-width="2.8" stroke-linejoin="round"/>' +
+      '<path d="M16 20 L32 20" stroke="#8FBFE0" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="31" r="4.6" fill="#FFE27A" stroke="#E5A100" stroke-width="2"/>' +
+      '<path d="M24 26.4 v9.2 M19.4 31 h9.2" stroke="#E5A100" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</svg>',
+
+    heart: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 42 C8 31 5 20 11 13 C16 7 22 10 24 16 C26 10 32 7 37 13 C43 20 40 31 24 42 Z" fill="#FF8FB5" stroke="#E0608A" stroke-width="2.8" stroke-linejoin="round"/>' +
+      '<path d="M14 17 q2 -4 6 -4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>' +
+      '</svg>',
+
+    yay: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 4 l6.2 12.6 13.8 2 -10 9.8 2.4 13.8 L24 35.7 11.6 42.2 14 28.4 4 18.6 l13.8 -2 Z" fill="#FFC531" stroke="#E0A100" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<circle cx="7" cy="7" r="2.8" fill="#FF8FB5"/><circle cx="42" cy="9" r="2.4" fill="#7CC4EC"/><circle cx="41" cy="41" r="2.8" fill="#8ED47F"/>' +
+      '</svg>',
+
+    sunhappy: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g stroke="#F2A900" stroke-width="3.4" stroke-linecap="round">' +
+      '<path d="M24 2 v5 M24 41 v5 M2 24 h5 M41 24 h5 M8 8 l4 4 M36 36 l4 4 M40 8 l-4 4 M12 36 l-4 4"/></g>' +
+      '<circle cx="24" cy="24" r="14" fill="#FFD23F" stroke="#E5A100" stroke-width="2.5"/>' +
+      '<circle cx="19" cy="21" r="2.4" fill="#4A3616"/><circle cx="29" cy="21" r="2.4" fill="#4A3616"/>' +
+      '<path d="M17 27 q7 8 14 0" fill="none" stroke="#4A3616" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="13" cy="27" r="2.6" fill="#FF9FBE" opacity=".85"/><circle cx="35" cy="27" r="2.6" fill="#FF9FBE" opacity=".85"/>' +
+      '</svg>',
+
+    sleepy: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="21" cy="27" r="16" fill="#CFE4F8" stroke="#7FA6C9" stroke-width="2.6"/>' +
+      '<path d="M12 25 q4 4.5 8 0 M22 25 q4 4.5 8 0" fill="none" stroke="#3B5A78" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="21" cy="34" rx="3.4" ry="4.2" fill="#3B5A78"/>' +
+      '<path d="M33 5 h7 l-7 9 h7" fill="none" stroke="#5C86AE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M43 20 h4 l-4 5 h4" fill="none" stroke="#5C86AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>',
+
+    hungry: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M14 20 q2.5 -4 0 -8 M24 18 q2.5 -4 0 -8 M34 20 q2.5 -4 0 -8" fill="none" stroke="#B9C6D2" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path d="M8 27 h32 c0 9 -7 15 -16 15 s-16 -6 -16 -15 z" fill="#FFD9A0" stroke="#C88E38" stroke-width="2.8" stroke-linejoin="round"/>' +
+      '<rect x="6" y="23" width="36" height="5.6" rx="2.8" fill="#FFE9C2" stroke="#C88E38" stroke-width="2.6"/>' +
+      '</svg>',
+
+    wave: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g transform="rotate(12 24 30)">' +
+      '<rect x="15" y="11" width="5.4" height="17" rx="2.7" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+      '<rect x="20.8" y="7" width="5.4" height="21" rx="2.7" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+      '<rect x="26.6" y="9" width="5.4" height="19" rx="2.7" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+      '<rect x="32.4" y="14" width="5.4" height="14" rx="2.7" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+      '<path d="M14 28 h19 a5.5 5.5 0 0 1 5.5 5.5 v4.5 a10 10 0 0 1 -10 10 h-5 a10 10 0 0 1 -10 -10 z" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M14 30 q-6 1 -5 7 q1 4 6 4 z" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '</g>' +
+      '<path d="M41 7 q4.5 4 1 9" fill="none" stroke="#7CC4EC" stroke-width="2.8" stroke-linecap="round"/>' +
+      '</svg>',
+
+    moon: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M30 6 A18 18 0 1 0 42 30 A14 14 0 0 1 30 6 Z" fill="#FFE27A" stroke="#E0A100" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M36 8 l1.7 4 4 1.7 -4 1.7 -1.7 4 -1.7 -4 -4 -1.7 4 -1.7 z" fill="#FFC531" stroke="#E0A100" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<circle cx="41" cy="25" r="2.2" fill="#FFC531"/><circle cx="28" cy="42" r="1.8" fill="#FFC531"/>' +
+      '</svg>'
+  };
+
+  /* ---------- content : 4 topics x 3 turns ---------- */
+  var topics = [
+    {
+      name: "인사 & 놀기", en: "Hello & Play", cls: "t1", art: "dog",
+      qs: [
+        { en: "Hi, Yuju! Do you like dogs?", ko: "안녕, 유주야! 강아지 좋아해?", audio: "audio/q1_1.mp3", choices: [
+          { en: "Yes, I do!", ko: "응, 좋아해!", audio: "audio/a_yes_i_do.mp3", art: "yes" },
+          { en: "No, I don't.", ko: "아니, 안 좋아해.", audio: "audio/a_no_i_dont.mp3", art: "no" }
+        ]},
+        { en: "Do you like cats?", ko: "고양이도 좋아해?", audio: "audio/q1_2.mp3", choices: [
+          { en: "Yes!", ko: "응!", audio: "audio/a_yes.mp3", art: "yes" },
+          { en: "No, they're funny!", ko: "아니, 고양이는 재밌어!", audio: "audio/a_no_funny.mp3", art: "haha" }
+        ]},
+        { en: "Do you want to play?", ko: "같이 놀고 싶어?", audio: "audio/q1_3.mp3", choices: [
+          { en: "Let's play!", ko: "같이 놀자!", audio: "audio/a_lets_play.mp3", art: "ball" },
+          { en: "I want to take a break.", ko: "나 좀 쉬고 싶어.", audio: "audio/a_take_break.mp3", art: "cup" }
+        ]}
+      ]
+    },
+    {
+      name: "아이스크림 가게", en: "Ice Cream Shop", cls: "t2", art: "icecream",
+      qs: [
+        { en: "What flavor do you like?", ko: "무슨 맛을 좋아해?", audio: "audio/q2_1.mp3", choices: [
+          { en: "Strawberry!", ko: "딸기!", audio: "audio/a_strawberry.mp3", art: "scoopStraw" },
+          { en: "Chocolate!", ko: "초코!", audio: "audio/a_chocolate.mp3", art: "scoopChoc" },
+          { en: "Vanilla!", ko: "바닐라!", audio: "audio/a_vanilla.mp3", art: "scoopVan" }
+        ]},
+        { en: "Yummy! Here is your ice cream!", ko: "맛있겠다! 여기 아이스크림 받아!", audio: "audio/q2_2.mp3", choices: [
+          { en: "Thank you!", ko: "고마워!", audio: "audio/a_thank_you.mp3", art: "heart" },
+          { en: "I love ice cream!", ko: "아이스크림 정말 좋아!", audio: "audio/a_love_icecream.mp3", art: "icecream" }
+        ]},
+        { en: "Do you want more?", ko: "더 먹을래?", audio: "audio/q2_3.mp3", choices: [
+          { en: "Yes, please!", ko: "응, 더 주세요!", audio: "audio/a_yes_please.mp3", art: "yes" },
+          { en: "No, thank you.", ko: "아니요, 괜찮아요.", audio: "audio/a_no_thank_you.mp3", art: "no" }
+        ]}
+      ]
+    },
+    {
+      name: "좋아하는 색깔", en: "Colors", cls: "t3", art: "colors",
+      qs: [
+        { en: "What color do you like?", ko: "무슨 색깔을 좋아해?", audio: "audio/q3_1.mp3", choices: [
+          { en: "I like black!", ko: "난 검은색이 좋아!", audio: "audio/a_black.mp3", art: "swBlack", swatch: true },
+          { en: "I like yellow!", ko: "난 노란색이 좋아!", audio: "audio/a_yellow.mp3", art: "swYellow", swatch: true },
+          { en: "I like pink!", ko: "난 분홍색이 좋아!", audio: "audio/a_pink.mp3", art: "swPink", swatch: true },
+          { en: "I like blue!", ko: "난 파란색이 좋아!", audio: "audio/a_blue.mp3", art: "swBlue", swatch: true }
+        ]},
+        { en: "What color is the sky?", ko: "하늘은 무슨 색일까?", audio: "audio/q3_2.mp3", choices: [
+          { en: "It's blue!", ko: "파란색이야!", audio: "audio/a_its_blue.mp3", art: "swBlue", swatch: true },
+          { en: "It's yellow!", ko: "노란색이야!", audio: "audio/a_its_yellow.mp3", art: "swYellow", swatch: true }
+        ]},
+        { en: "Great job! High five!", ko: "참 잘했어! 하이파이브!", audio: "audio/q3_3.mp3", choices: [
+          { en: "Yay!", ko: "와아!", audio: "audio/a_yay.mp3", art: "yay" },
+          { en: "Thank you!", ko: "고마워!", audio: "audio/a_thank_you.mp3", art: "heart" }
+        ]}
+      ]
+    },
+    {
+      name: "기분 & 동물 친구", en: "Feelings & Animals", cls: "t4", art: "cat",
+      qs: [
+        { en: "How are you today?", ko: "오늘 기분은 어때?", audio: "audio/q4_1.mp3", choices: [
+          { en: "I'm happy!", ko: "나 기뻐!", audio: "audio/a_happy.mp3", art: "sunhappy" },
+          { en: "I'm sleepy.", ko: "나 졸려.", audio: "audio/a_sleepy.mp3", art: "sleepy" },
+          { en: "I'm hungry!", ko: "나 배고파!", audio: "audio/a_hungry.mp3", art: "hungry" }
+        ]},
+        { en: "Who says meow?", ko: "야옹 하고 우는 건 누구게?", audio: "audio/q4_2.mp3", choices: [
+          { en: "A cat!", ko: "고양이!", audio: "audio/a_cat.mp3", art: "cat" },
+          { en: "A dog!", ko: "강아지!", audio: "audio/a_dog.mp3", art: "dog" }
+        ]},
+        { en: "Bye-bye! Good job today!", ko: "안녕! 오늘 정말 잘했어!", audio: "audio/q4_3.mp3", choices: [
+          { en: "Bye-bye!", ko: "안녕!", audio: "audio/a_byebye.mp3", art: "wave" },
+          { en: "Good night!", ko: "잘 자!", audio: "audio/a_goodnight.mp3", art: "moon" }
+        ]}
+      ]
+    }
+  ];
+
+  var PRAISE = [
+    { en: "Great job!", ko: "참 잘했어요!" },
+    { en: "Awesome!", ko: "정말 멋져요!" },
+    { en: "You did it!", ko: "해냈어요!" }
+  ];
+
+  /* ---------- state ---------- */
+  var stars = [0, 0, 0, 0];
+  for (var si = 0; si < 4; si++) {
+    stars[si] = clampInt(store.get(KEYS.topic(si)), 0, MAX_STARS);
+  }
+  var hintOn = store.get(KEYS.hint) === "1";
+  var lesson = { t: 0, q: 0, picked: -1 };
+  var startTotal = 0;
+
+  /* ---------- dom ---------- */
+  var homeEl = document.getElementById("home");
+  var lessonEl = document.getElementById("lesson");
+  var welcomeBtn = document.getElementById("welcomeBtn");
+  var teacherHome = document.getElementById("teacherHome");
+  var teacherMini = document.getElementById("teacherMini");
+  var totalStarsEl = document.getElementById("totalStars");
+  var starSlotsEl = document.getElementById("starSlots");
+  var topicGridEl = document.getElementById("topicGrid");
+  var backBtn = document.getElementById("backBtn");
+  var restBtn = document.getElementById("restBtn");
+  var dotsEl = document.getElementById("progressDots");
+  var lessonTopicEl = document.getElementById("lessonTopic");
+  var qEnEl = document.getElementById("qEn");
+  var qKoEl = document.getElementById("qKo");
+  var listenBtn = document.getElementById("listenBtn");
+  var hintBtn = document.getElementById("hintBtn");
+  var choicesEl = document.getElementById("choices");
+  var praiseEl = document.getElementById("praise");
+  var praiseEnEl = document.getElementById("praiseEn");
+  var praiseKoEl = document.getElementById("praiseKo");
+  var nextBtn = document.getElementById("nextBtn");
+  var toastEl = document.getElementById("toast");
+  var player = document.getElementById("player");
+
+  /* ---------- audio ---------- */
+  function setTalking(on){
+    if (teacherHome) teacherHome.classList.toggle("talking", !!on);
+    if (teacherMini) teacherMini.classList.toggle("talking", !!on);
+  }
+  function playAudio(src){
+    try {
+      var p;
+      if (player.getAttribute("data-src") === src) {
+        try { player.currentTime = 0; } catch(e){}
+        p = player.play();
+      } else {
+        player.pause();
+        player.setAttribute("data-src", src);
+        player.src = src;
+        p = player.play();
+      }
+      if (p && typeof p.catch === "function") { p.catch(function(){}); }
+    } catch(e){}
+  }
+  function stopAudio(){
+    try { player.pause(); } catch(e){}
+    setTalking(false);
+  }
+  if (player && player.addEventListener) {
+    player.addEventListener("playing", function(){ setTalking(true); });
+    player.addEventListener("ended", function(){ setTalking(false); });
+    player.addEventListener("pause", function(){ setTalking(false); });
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    toastEl.style.animation = "none";
+    void toastEl.offsetWidth;
+    toastEl.style.animation = "";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.hidden = true; }, 3400);
+  }
+
+  /* ---------- screens ---------- */
+  function showScreen(name){
+    homeEl.hidden = name !== "home";
+    lessonEl.hidden = name !== "lesson";
+    try { window.scrollTo(0, 0); } catch(e){}
+  }
+
+  function sumStars(){
+    var n = 0;
+    for (var i = 0; i < stars.length; i++) n += stars[i];
+    return n;
+  }
+
+  /* ---------- home ---------- */
+  function renderHome(popFrom){
+    var total = sumStars();
+    totalStarsEl.textContent = String(total);
+
+    var slotsHtml = "";
+    for (var s = 0; s < TOTAL_STARS; s++) {
+      var on = s < total;
+      var just = (typeof popFrom === "number") && on && s >= popFrom;
+      slotsHtml += '<span class="slot' + (on ? " on" : "") + (just ? " just" : "") + '"' +
+        (just ? ' style="animation-delay:' + Math.min(s - popFrom, 6) * 70 + 'ms"' : "") + '>' + STAR_SVG + '</span>';
+    }
+    starSlotsEl.innerHTML = slotsHtml;
+
+    var gridHtml = "";
+    for (var ti = 0; ti < topics.length; ti++) {
+      var T = topics[ti];
+      var stHtml = "";
+      for (var k = 0; k < MAX_STARS; k++) {
+        stHtml += '<span class="ts' + (k < stars[ti] ? " on" : "") + '">' + STAR_SVG + '</span>';
+      }
+      gridHtml += '<button class="topic-card ' + T.cls + '" type="button" data-t="' + ti + '">' +
+        '<span class="topic-art">' + ART[T.art] + '</span>' +
+        '<span class="topic-name">' + esc(T.name) + '</span>' +
+        '<span class="topic-en">' + esc(T.en) + '</span>' +
+        '<span class="topic-stars" aria-label="별 ' + stars[ti] + '개">' + stHtml + '</span>' +
+        '</button>';
+    }
+    topicGridEl.innerHTML = gridHtml;
+    var cards = topicGridEl.querySelectorAll(".topic-card");
+    for (var ci = 0; ci < cards.length; ci++) {
+      (function(card){
+        card.addEventListener("click", function(){ openTopic(parseInt(card.getAttribute("data-t"), 10)); });
+      })(cards[ci]);
+    }
+  }
+
+  /* ---------- lesson ---------- */
+  function openTopic(t){
+    startTotal = sumStars();
+    lesson = { t: t, q: 0, picked: -1 };
+    showScreen("lesson");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var T = topics[lesson.t];
+    var Q = T.qs[lesson.q];
+
+    lessonTopicEl.textContent = T.name;
+    qEnEl.textContent = Q.en;
+    qKoEl.textContent = Q.ko;
+    qKoEl.hidden = !hintOn;
+
+    hintBtn.setAttribute("aria-pressed", hintOn ? "true" : "false");
+    hintBtn.textContent = hintOn ? "한글 뜻 숨기기" : "한글 뜻 보기";
+
+    var dotsHtml = "";
+    for (var d = 0; d < 3; d++) {
+      dotsHtml += '<span class="dot' + (d < lesson.q ? " on" : "") + '">' + STAR_SVG + '</span>';
+    }
+    dotsEl.innerHTML = dotsHtml;
+
+    var odd = Q.choices.length % 2 === 1;
+    var html = "";
+    for (var ci = 0; ci < Q.choices.length; ci++) {
+      var C = Q.choices[ci];
+      var spanAll = odd && ci === Q.choices.length - 1;
+      html += '<button class="choice' + (C.swatch ? " swatch" : "") + (spanAll ? " span-all" : "") + '" type="button" data-ci="' + ci + '">' +
+        '<span class="c-art">' + ART[C.art] + '</span>' +
+        '<span class="c-text">' +
+          '<span class="c-en" lang="en">' + esc(C.en) + '</span>' +
+          '<span class="c-ko"' + (hintOn ? "" : " hidden") + '>' + esc(C.ko) + '</span>' +
+        '</span>' +
+        '</button>';
+    }
+    choicesEl.innerHTML = html;
+    var cbtns = choicesEl.querySelectorAll(".choice");
+    for (var b = 0; b < cbtns.length; b++) {
+      (function(btn){
+        btn.addEventListener("click", function(){ pickChoice(parseInt(btn.getAttribute("data-ci"), 10)); });
+      })(cbtns[b]);
+    }
+
+    praiseEl.hidden = true;
+    nextBtn.hidden = true;
+    nextBtn.textContent = lesson.q === 2 ? "놀이터로! ★" : "다음 →";
+
+    playAudio(Q.audio);
+  }
+
+  function pickChoice(ci){
+    var T = topics[lesson.t];
+    var Q = T.qs[lesson.q];
+    var C = Q.choices[ci];
+    if (!C) return;
+
+    var first = lesson.picked !== ci;
+    lesson.picked = ci;
+
+    var cards = choicesEl.querySelectorAll(".choice");
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.toggle("picked", i === ci);
+    }
+
+    var dots = dotsEl.querySelectorAll(".dot");
+    if (dots[lesson.q]) dots[lesson.q].classList.add("on");
+
+    // save the star for this turn (only on a tap)
+    var n = lesson.q + 1;
+    if (n > stars[lesson.t]) {
+      stars[lesson.t] = n;
+      store.set(KEYS.topic(lesson.t), String(n));
+    }
+
+    var p = PRAISE[lesson.q] || PRAISE[0];
+    praiseEnEl.textContent = p.en;
+    praiseKoEl.textContent = p.ko;
+    praiseEl.hidden = false;
+    praiseEl.style.animation = "none";
+    void praiseEl.offsetWidth;
+    praiseEl.style.animation = "";
+
+    nextBtn.hidden = false;
+    if (lesson.q === 2) nextBtn.textContent = "놀이터로! ★";
+    else nextBtn.textContent = "다음 →";
+
+    if (first) burstStar(cards[ci]);
+    playAudio(C.audio);
+  }
+
+  function burstStar(card){
+    if (!card) return;
+    var s = document.createElement("span");
+    s.className = "pop-star";
+    s.setAttribute("aria-hidden", "true");
+    s.textContent = "★";
+    card.appendChild(s);
+    setTimeout(function(){
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }, 1000);
+  }
+
+  function nextQuestion(){
+    if (lesson.q < 2) {
+      lesson.q = lesson.q + 1;
+      lesson.picked = -1;
+      renderQuestion();
+    } else {
+      var T = topics[lesson.t];
+      var earned = stars[lesson.t];
+      goHome(T.name + " 완성! ★ " + earned + "개");
+    }
+  }
+
+  function goHome(msg){
+    stopAudio();
+    showScreen("home");
+    renderHome(startTotal);
+    if (msg) showToast(msg);
+  }
+
+  /* ---------- events ---------- */
+  welcomeBtn.addEventListener("click", function(){
+    playAudio("audio/welcome.mp3");
+  });
+
+  listenBtn.addEventListener("click", function(){
+    var Q = topics[lesson.t].qs[lesson.q];
+    playAudio(Q.audio);
+  });
+
+  hintBtn.addEventListener("click", function(){
+    hintOn = !hintOn;
+    store.set(KEYS.hint, hintOn ? "1" : "0");
+    hintBtn.setAttribute("aria-pressed", hintOn ? "true" : "false");
+    hintBtn.textContent = hintOn ? "한글 뜻 숨기기" : "한글 뜻 보기";
+    qKoEl.hidden = !hintOn;
+    var kos = choicesEl.querySelectorAll(".c-ko");
+    for (var i = 0; i < kos.length; i++) kos[i].hidden = !hintOn;
+  });
+
+  nextBtn.addEventListener("click", nextQuestion);
+  backBtn.addEventListener("click", function(){ goHome(""); });
+  restBtn.addEventListener("click", function(){ goHome("좋아, 잠깐 쉬자! 또 놀러 와요 ♡"); });
+
+  /* ---------- start ---------- */
+  renderHome(null);
+})();
+</script>
+</body>
+</html>
