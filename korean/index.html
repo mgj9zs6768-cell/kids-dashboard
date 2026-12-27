@@ -100,10 +100,16 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
   word-break:keep-all;
 }
 .page-title .accent{ color:#B4531C; }
+.page-date{
+  display:inline-block; margin:7px 0 0; padding:4px 13px;
+  font-size:13px; font-weight:800; letter-spacing:.01em; line-height:1.3;
+  color:var(--ink-soft); background:#FFF1C6; border-radius:999px;
+}
 .page-sub{
   margin:8px 0 0; font-size:clamp(13px, 3.5vw, 15px); font-weight:700; color:var(--ink-soft);
   line-height:1.4; word-break:keep-all;
 }
+.page-date + .page-sub{ margin-top:6px; }
 
 /* ---------- Star sticker sheet ---------- */
 .sticker-board{
@@ -395,6 +401,7 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
       </div>
       <div class="hero-text">
         <h1 class="page-title">맞춤법·띄어쓰기<br><span class="accent">퀴즈</span> 놀이터</h1>
+        <p class="page-date" id="dateLabel">12월 28일 월요일</p>
         <p class="page-sub">연필이랑 같이 바른 말을 배워 보자!</p>
       </div>
     </header>
@@ -498,94 +505,95 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
   'use strict';
 
   /* ---------- topics: 8 topics x 3 questions = 24 stars ---------- */
+  /* 2026-12-28 (Mon) — 제2회. 8 new topics x 3 questions, none repeated from 12/27. */
   var TOPICS = [
-    { id:1, kind:'spell', name:'되? 돼? 안? 않?', qs:[
-      { b:'밥을 먹고 나가면 ', a:'.', ok:'돼', no:'되',
-        hint:"'해'를 넣어 읽어 봐. 나가면 (해)?",
-        exp:"'해'로 바꿔 말이 되면 '돼', '하'로 바꿔 말이 되면 '되'예요!" },
-      { b:'비가 와서 소풍을 ', a:' 갔어.', ok:'안', no:'않',
-        hint:"'아니'를 넣어 읽어 봐. 소풍을 (아니) 갔어.",
-        exp:"'안'은 '아니'를 줄인 말이에요!" },
-      { b:'이 장난감은 고장 나면 ', a:'.', ok:'안 돼', no:'안 되',
-        hint:"'안 해'를 넣어 읽어 봐. 고장 나면 (안 해)?",
-        exp:"'안 해'로 바뀌니까 '안 돼'예요!" }
+    { id:1, kind:'spell', name:'낫다 · 낳다 · 나았다', qs:[
+      { b:'감기가 다 ', a:'.', ok:'나았어', no:'낳았어',
+        hint:"병이 다 고쳐진 거예요.",
+        exp:"병이 고쳐질 때는 '낫다'를 써서 '나았어'예요!" },
+      { b:'우리 엄마가 동생을 ', a:'.', ok:'낳았어', no:'나았어',
+        hint:"아기가 세상에 태어난 거예요.",
+        exp:"아기가 태어날 때는 '낳다'를 써서 '낳았어'예요!" },
+      { b:'약을 먹으면 감기가 빨리 ', a:'.', ok:'나아요', no:'낳아요',
+        hint:"병이 고쳐지는 말이에요.",
+        exp:"병이 고쳐지는 건 '나아요', 아기를 태어나게 하는 건 '낳아요'예요!" }
     ]},
-    { id:2, kind:'spell', name:'며칠 · 어떡해 · 웬일', qs:[
-      { b:'오늘이 ', a:'이야?', ok:'며칠', no:'몇일',
-        hint:"날짜나 날수를 셀 때는 언제나 이렇게 적어요.",
-        exp:"날짜나 날수는 언제나 '며칠'로 적어요!" },
-      { b:'지각했어! ', a:'', ok:'어떡해', no:'어떻게',
-        hint:"'어떻게 해'를 빨리 말하면?",
-        exp:"'어떻게 해'를 줄인 말이 '어떡해'예요!" },
-      { b:'', a:'일로 일찍 일어났어?', ok:'웬', no:'왠',
-        hint:"'무슨 일'로 바꿔 읽어 봐. 무슨 일로 일찍 일어났어?",
-        exp:"'무슨', '어찌 된' 뜻일 때는 '웬'이에요!" }
+    { id:2, kind:'spell', name:'붙이다 · 부치다', qs:[
+      { b:'봉투에 우표를 ', a:'.', ok:'붙여', no:'부쳐',
+        hint:"우표를 종이에 떨어지지 않게 다는 거예요.",
+        exp:"떨어지지 않게 다는 거라 '붙이다'예요!" },
+      { b:'할머니께 편지를 ', a:'.', ok:'부쳤어', no:'붙였어',
+        hint:"편지를 보낸 거예요.",
+        exp:"편지를 보낼 때는 '부치다'를 써서 '부쳤어'예요!" },
+      { b:'공책에 스티커를 ', a:'.', ok:'붙였어', no:'부쳤어',
+        hint:"스티커를 종이에 떨어지지 않게 단 거예요.",
+        exp:"'붙이다'는 떨어지지 않게 다는 것, '부치다'는 편지를 보내는 거예요!" }
     ]},
-    { id:3, kind:'spell', name:'헷갈리는 받침', qs:[
-      { b:'세수하고 ', a:' 손 씻자.', ok:'깨끗이', no:'깨끗히',
-        hint:"'ㅅ' 받침 뒤에는 '-이'가 와요.",
-        exp:"'ㅅ' 받침 뒤에는 보통 '-이'가 와요!" },
-      { b:'아이스크림이 ', a:' 다 녹았어!', ok:'금세', no:'금새',
-        hint:"'금시에'가 줄어든 말이에요.",
-        exp:"'금시에'가 줄어든 말이라 '금세'예요!" },
-      { b:'선생님께 예쁘게 인사', a:'.', ok:'할게', no:'할께',
-        hint:"소리를 길게 늘이지 않아요. 'ㄹ게'는 예사소리로 적어요.",
-        exp:"예사소리 'ㄹ게'가 맞아요! '할께'는 틀려요." }
+    { id:3, kind:'spell', name:'설레다 · 일부러 · 오랜만에', qs:[
+      { b:'내일 소풍이라서 마음이 ', a:'.', ok:'설레요', no:'설레이요',
+        hint:"가슴이 두근두근 기대될 때 쓰는 말이에요.",
+        exp:"'설레다'는 '설레요'로 써요. '설레이요'는 틀려요!" },
+      { b:'내가 ', a:' 간식을 남겨 뒀어.', ok:'일부러', no:'일부로',
+        hint:"괜히 그런 게 아니라 '일부러'! 소리 내어 읽어 봐.",
+        exp:"바른 말은 '일부러'예요. '일부로'는 틀려요!" },
+      { b:'', a:' 할머니 댁에 갔어.', ok:'오랜만에', no:'오랫만에',
+        hint:"'오래간만'이 줄어든 말이에요.",
+        exp:"'오래간만'이 줄어든 말이라 '오랜만에'예요!" }
     ]},
-    { id:4, kind:'spell', name:'뜻이 달라요!', qs:[
-      { b:'손가락으로 하늘을 ', a:'.', ok:'가리켰다', no:'가르쳤다',
-        hint:"손가락으로 쭉 짚는 건 '가리키다'!",
-        exp:"방향을 짚을 때는 '가리키다', 가르칠 때는 '가르치다'예요!" },
-      { b:'퀴즈 정답을 다 ', a:'!', ok:'맞혔다', no:'맞췄다',
-        hint:"정답을 알아내는 건 '맞히다'!",
-        exp:"정답을 알아낼 때는 '맞히다', 짝을 지을 때는 '맞추다'예요!" },
-      { b:'내일 눈이 온', a:'!', ok:'대', no:'데',
-        hint:"남한테 들은 이야기를 옮길 때 쓰는 말이에요.",
-        exp:"남에게 들은 말을 전할 때는 '-대'예요!" }
+    { id:4, kind:'spell', name:'뜻이 달라요 2', qs:[
+      { b:'내 가방과 네 가방은 ', a:'.', ok:'달라요', no:'틀려요',
+        hint:"서로 같지 않은 거예요.",
+        exp:"서로 같지 않을 때는 '다르다', 답이 맞지 않을 때는 '틀리다'예요!" },
+      { b:'어제 우산을 버스에 ', a:'.', ok:'잃어버렸어', no:'잊어버렸어',
+        hint:"물건이 어디 갔는지 몰라 없어진 거예요.",
+        exp:"물건을 없어지게 했을 때는 '잃어버리다', 기억이 안 날 때는 '잊어버리다'예요!" },
+      { b:'아침에 머리를 ', a:'.', ok:'빗었어', no:'빚었어',
+        hint:"머리카락을 가지런하게 정리한 거예요.",
+        exp:"머리를 정리할 때는 '빗다', 흙으로 그릇을 만들 때는 '빚다'예요!" }
     ]},
-    { id:5, kind:'space', name:'붙여요? 띄어요?', qs:[
-      { b:'나는 ', a:' 좋아해.', ok:'사과를', no:'사과 를',
-        hint:"'를'은 앞말에 붙여요.",
-        exp:"'를' 같은 조사는 앞말에 붙여 써요!" },
-      { b:'어서 우리 ', a:' 가자.', ok:'집에', no:'집 에',
-        hint:"'에'는 앞말에 붙여요.",
-        exp:"'에' 같은 조사는 앞말에 붙여 써요!" },
-      { b:'연필 ', a:' 샀어.', ok:'한 자루', no:'한자루',
-        hint:"숫자 '한'과 세는 말 '자루'는 사이를 비워요.",
-        exp:"숫자 말 '한'과 세는 말 '자루'는 띄어 써요!" }
+    { id:5, kind:'space', name:'것 · 줄 · 만큼', qs:[
+      { b:'배가 고파서 ', a:'을 찾았어.', ok:'먹을 것', no:'먹을것',
+        hint:"'것'은 앞말과 사이를 비워요.",
+        exp:"'것'은 앞말과 띄어 써서 '먹을 것'이에요!" },
+      { b:'나도 ', a:' 알아.', ok:'수영할 줄', no:'수영할줄',
+        hint:"'줄'은 앞말과 사이를 비워요.",
+        exp:"어떤 방법을 아는 건 '수영할 줄'처럼 '줄'을 띄어 써요!" },
+      { b:'그릇에 ', a:'만 담아.', ok:'먹을 만큼', no:'먹을만큼',
+        hint:"'만큼'은 '정도'라는 뜻이에요. 앞말과 사이를 비워요.",
+        exp:"'만큼'은 앞말과 띄어 써서 '먹을 만큼'이에요!" }
     ]},
-    { id:6, kind:'space', name:'나이 · 개수 세기', qs:[
-      { b:'나는 ', a:'이야.', ok:'일곱 살', no:'일곱살',
-        hint:"숫자와 '살'은 사이를 비워요.",
-        exp:"숫자와 '살'은 띄어 써요!" },
-      { b:'강아지 ', a:'가 있어.', ok:'두 마리', no:'두마리',
-        hint:"숫자와 '마리'는 사이를 비워요.",
-        exp:"숫자와 '마리'는 띄어 써요!" },
-      { b:'귤 ', a:' 주세요.', ok:'세 개', no:'세개',
-        hint:"숫자와 '개'는 사이를 비워요.",
-        exp:"숫자와 '개'는 띄어 써요!" }
+    { id:6, kind:'space', name:'더 · 제일 · 아주', qs:[
+      { b:'동생보다 내가 ', a:'.', ok:'더 커', no:'더커',
+        hint:"'더'는 뒷말과 사이를 비워요.",
+        exp:"'더'는 뒷말과 띄어 써서 '더 커'예요!" },
+      { b:'우리 반에서 ', a:' 친구야.', ok:'제일 빠른', no:'제일빠른',
+        hint:"'제일'은 뒷말과 사이를 비워요.",
+        exp:"'제일'은 뒷말과 띄어 써서 '제일 빠른'이에요!" },
+      { b:'오늘 날씨가 ', a:'.', ok:'아주 좋아', no:'아주좋아',
+        hint:"'아주'는 뒷말과 사이를 비워요.",
+        exp:"'아주'는 뒷말과 띄어 써서 '아주 좋아'예요!" }
     ]},
-    { id:7, kind:'space', name:'안 · 못 · 잘', qs:[
-      { b:'동생이 아직 ', a:'.', ok:'못 걸어', no:'못걸어',
-        hint:"'못'은 뒤 말과 사이를 비워요.",
-        exp:"'못'은 뒷말과 띄어 써요!" },
-      { b:'오늘은 텔레비전 ', a:'.', ok:'안 봐', no:'안봐',
-        hint:"'안'은 뒤 말과 사이를 비워요.",
-        exp:"'안'은 뒷말과 띄어 써요!" },
-      { b:'동생은 밥을 ', a:'.', ok:'잘 먹어', no:'잘먹어',
-        hint:"'잘'은 뒤 말과 사이를 비워요.",
-        exp:"'잘'은 뒷말과 띄어 써요!" }
+    { id:7, kind:'space', name:'권 · 병 · 송이', qs:[
+      { b:'동화책을 ', a:' 빌렸어.', ok:'두 권', no:'두권',
+        hint:"숫자 '두'와 세는 말 '권'은 사이를 비워요.",
+        exp:"숫자와 세는 말 '권'은 띄어 써서 '두 권'이에요!" },
+      { b:'물을 ', a:' 마셨어.', ok:'한 병', no:'한병',
+        hint:"숫자 '한'과 세는 말 '병'은 사이를 비워요.",
+        exp:"숫자와 세는 말 '병'은 띄어 써서 '한 병'이에요!" },
+      { b:'장미꽃 ', a:' 샀어.', ok:'다섯 송이', no:'다섯송이',
+        hint:"숫자 '다섯'과 세는 말 '송이'는 사이를 비워요.",
+        exp:"숫자와 세는 말 '송이'는 띄어 써서 '다섯 송이'예요!" }
     ]},
-    { id:8, kind:'space', name:'할 수 있어 · 갈 거야', qs:[
-      { b:'나도 ', a:'!', ok:'할 수 있어', no:'할수있어',
-        hint:"'수'는 앞말과 뒷말 모두 사이를 비워요.",
-        exp:"'수'는 앞말과 뒷말 모두 띄어 써요!" },
-      { b:'밥 ', a:' 장난치지 마.', ok:'먹을 때', no:'먹을때',
-        hint:"'때'는 앞말과 사이를 비워요.",
-        exp:"'때'는 앞말과 띄어 써요!" },
-      { b:'이제 집에 ', a:'.', ok:'갈 거야', no:'갈거야',
-        hint:"'거'는 '것'이 줄어든 말이에요. 앞말과 비워요.",
-        exp:"'거'는 앞말과 띄어 써요!" }
+    { id:8, kind:'space', name:'까지 · 처럼 · 보다', qs:[
+      { b:'집에서 ', a:' 가까워.', ok:'학교까지', no:'학교 까지',
+        hint:"'까지'는 앞말에 붙여요.",
+        exp:"'까지' 같은 조사는 앞말에 붙여 써서 '학교까지'예요!" },
+      { b:'구름이 ', a:' 보여.', ok:'솜사탕처럼', no:'솜사탕 처럼',
+        hint:"'처럼'은 앞말에 붙여요.",
+        exp:"'처럼' 같은 조사는 앞말에 붙여 써서 '솜사탕처럼'이에요!" },
+      { b:'나는 ', a:' 키가 커.', ok:'동생보다', no:'동생 보다',
+        hint:"'보다'는 앞말에 붙여요.",
+        exp:"'보다' 같은 조사는 앞말에 붙여 써서 '동생보다'예요!" }
     ]}
   ];
 
@@ -595,6 +603,16 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
     get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
     set: function(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} },
     remove: function(k){ try { window.localStorage.removeItem(k); } catch(e){} }
+  };
+
+  /* 2026-12-28 (Mon): stars now live under date-scoped keys (kor_topic_1_1228 ... kor_topic_8_1228)
+     so every day starts with 24 fresh stars. Older kor_topic_1..8 values are left untouched,
+     and kor_hint_on / kor_sound_on stay the shared toggles. */
+  var DAY_TAG = '1228';
+  var KEYS = {
+    topic: function(i){ return 'kor_topic_' + (i + 1) + '_' + DAY_TAG; },
+    hint: 'kor_hint_on',
+    sound: 'kor_sound_on'
   };
 
   var state = {
@@ -697,11 +715,11 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
   function loadState(){
     var i, v;
     for (i = 0; i < 8; i++) {
-      v = parseInt(STORE.get('kor_topic_' + (i + 1)), 10);
+      v = parseInt(STORE.get(KEYS.topic(i)), 10);
       state.progress[i] = isNaN(v) ? 0 : Math.max(0, Math.min(3, v));
     }
-    state.hintOn = (STORE.get('kor_hint_on') === '1');
-    state.soundOn = (STORE.get('kor_sound_on') !== '0');
+    state.hintOn = (STORE.get(KEYS.hint) === '1');
+    state.soundOn = (STORE.get(KEYS.sound) !== '0');
   }
 
   /* ---------- screens ---------- */
@@ -857,7 +875,7 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
       var want = state.q + 1;
       if (want > state.progress[state.t]) {
         state.progress[state.t] = want;
-        STORE.set('kor_topic_' + (state.t + 1), String(want));
+        STORE.set(KEYS.topic(state.t), String(want));
         earned = true;
       }
 
@@ -955,7 +973,7 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
 
   elHintBtn.addEventListener('click', function(){
     state.hintOn = !state.hintOn;
-    STORE.set('kor_hint_on', state.hintOn ? '1' : '0');
+    STORE.set(KEYS.hint, state.hintOn ? '1' : '0');
     updateHintUI();
     elHintBox.hidden = !state.hintOn;
     sfxTap();
@@ -963,7 +981,7 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
 
   elSoundBtn.addEventListener('click', function(){
     state.soundOn = !state.soundOn;
-    STORE.set('kor_sound_on', state.soundOn ? '1' : '0');
+    STORE.set(KEYS.sound, state.soundOn ? '1' : '0');
     elSoundLabel.textContent = state.soundOn ? '소리 켜짐' : '소리 꺼짐';
     elSoundBtn.setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
     elSoundWave.style.display = state.soundOn ? '' : 'none';
@@ -979,7 +997,7 @@ button:focus-visible{ outline:3px solid #2C7BE5; outline-offset:3px; }
     elResetBtn.hidden = false;
   });
   elResetYes.addEventListener('click', function(){
-    for (var i = 1; i <= 8; i++) STORE.remove('kor_topic_' + i);
+    for (var i = 0; i < 8; i++) STORE.remove(KEYS.topic(i));
     state.progress = [0,0,0,0,0,0,0,0];
     elResetConfirm.hidden = true;
     elResetBtn.hidden = false;
