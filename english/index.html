@@ -375,7 +375,7 @@ button{
   <section id="home" class="screen">
     <header class="page-head">
       <h1 class="page-title">유주·유현 영어 놀이터</h1>
-      <p class="page-date" id="dateLabel">12월 27일 일요일</p>
+      <p class="page-date" id="dateLabel">12월 28일 월요일</p>
     </header>
 
     <div class="home-layout">
@@ -476,8 +476,12 @@ button{
     get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
     set: function(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} }
   };
+  /* 2026-12-28 (Mon): stars now live under date-scoped keys (eng_topic_1_1228 ... eng_topic_8_1228)
+     so every day starts with 24 fresh stars. Older eng_topic_1..8 values are left untouched,
+     and eng_hint_on stays the shared hint toggle. */
+  var DAY_TAG = "1228";
   var KEYS = {
-    topic: function(i){ return "eng_topic_" + (i + 1); },
+    topic: function(i){ return "eng_topic_" + (i + 1) + "_" + DAY_TAG; },
     hint: "eng_hint_on"
   };
   var MAX_STARS = 3;
@@ -505,6 +509,13 @@ button{
       '<rect x="5" y="5" width="38" height="38" rx="12" fill="' + fill + '" stroke="' + edge + '" stroke-width="2.8"/>' +
       '<path d="M12 16 q3 -6 10 -6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".6"/>' +
       '<text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="26" fill="#fff">' + n + '</text>' +
+      '</svg>';
+  }
+  function dayTile(t, fill, edge){
+    return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="6" width="40" height="36" rx="10" fill="' + fill + '" stroke="' + edge + '" stroke-width="2.8"/>' +
+      '<rect x="4" y="6" width="40" height="11" rx="10" fill="' + edge + '" opacity=".32"/>' +
+      '<text x="24" y="28" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="14" fill="#fff">' + t + '</text>' +
       '</svg>';
   }
 
@@ -962,149 +973,495 @@ button{
       '<circle cx="23.5" cy="21" r="1.9" fill="#3B2C17"/><circle cx="32.5" cy="21" r="1.9" fill="#3B2C17"/>' +
       '<path d="M23 27 q5 4.4 10 0" fill="none" stroke="#3B2C17" stroke-width="2.4" stroke-linecap="round"/>' +
       '<circle cx="19" cy="26" r="2.2" fill="#FFB3C4" opacity=".85"/><circle cx="37" cy="26" r="2.2" fill="#FFB3C4" opacity=".85"/>' +
-      '</svg>'
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 1 · Pack My Bag ---------- */
+    packBag: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<path d="M45 36 v-10 a11 11 0 0 1 22 0 v10" fill="none" stroke="#9A6431" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="76" cy="28" r="14" fill="#D9A066" stroke="#9A6431" stroke-width="3"/>' +
+      '<circle cx="64" cy="17" r="6" fill="#C98A4B" stroke="#9A6431" stroke-width="2.6"/><circle cx="88" cy="17" r="6" fill="#C98A4B" stroke="#9A6431" stroke-width="2.6"/>' +
+      '<circle cx="71" cy="26" r="2.2" fill="#3B2C17"/><circle cx="81" cy="26" r="2.2" fill="#3B2C17"/>' +
+      '<ellipse cx="76" cy="32" rx="4.4" ry="3.4" fill="#F6E0C2" stroke="#C9A47A" stroke-width="1.6"/>' +
+      '<circle cx="76" cy="31" r="1.8" fill="#3B2C17"/>' +
+      '<rect x="12" y="34" width="96" height="70" rx="18" fill="#FF9F6B" stroke="#D4703C" stroke-width="3"/>' +
+      '<path d="M18 44 q22 -10 50 -6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>' +
+      '<path d="M38 38 v62 M82 38 v62" stroke="#D4703C" stroke-width="4" opacity=".65"/>' +
+      '<rect x="50" y="62" width="20" height="20" rx="6" fill="#FFD9A8" stroke="#D4703C" stroke-width="2.6"/>' +
+      '<path d="M55 68 h10" stroke="#D4703C" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="94" r="2.8" fill="#FFE27A" stroke="#D4703C" stroke-width="1.8"/>' +
+      '<path d="M98 86 l1.5 3.4 3.4 1.5 -3.4 1.5 -1.5 3.4 -1.5 -3.4 -3.4 -1.5 3.4 -1.5 z" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '</svg>',
+
+    toothbrush: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g transform="rotate(-18 24 24)">' +
+        '<rect x="4" y="22" width="28" height="7" rx="3.5" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="2.4"/>' +
+        '<rect x="26" y="14" width="17" height="16" rx="5" fill="#fff" stroke="#4E9BC8" stroke-width="2.4"/>' +
+        '<path d="M31 18 v8 M36 18 v8 M41 18 v8" stroke="#7CC4EC" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</g>' +
+      '<path d="M10 6 l1.5 3.2 3.2 1.5 -3.2 1.5 -1.5 3.2 -1.5 -3.2 -3.2 -1.5 3.2 -1.5 z" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '</svg>',
+
+    pajamas: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M17 12 L24 8 L31 12 L42 19 L38 28 L33 25 V42 H15 V25 L10 28 L6 19 Z" fill="#B79CF0" stroke="#8A6BD0" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M24 9 V42" stroke="#8A6BD0" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M18 14 L24 20 L30 14" fill="none" stroke="#8A6BD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="19" cy="30" r="2" fill="#FFF6DC"/><circle cx="29" cy="30" r="2" fill="#FFF6DC"/><circle cx="19" cy="37" r="2" fill="#FFF6DC"/><circle cx="29" cy="37" r="2" fill="#FFF6DC"/>' +
+      '</svg>',
+
+    shoes: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M20 28 q0 -7 5 -7 h3 q3 0 5 4 l4 6 q2 4 -2 6 H24 q-4 0 -4 -5 z" fill="#5FA8E0" stroke="#2E7DBA" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M22 34 h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>' +
+      '<path d="M5 34 q0 -7 5 -7 h3 q3 0 5 4 l4 6 q2 4 -2 6 H9 q-4 0 -4 -5 z" fill="#E5484D" stroke="#B83236" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M7 40 h15" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>' +
+      '</svg>',
+
+    hourglass: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="11" y="4" width="26" height="6" rx="3" fill="#C88E38" stroke="#9A6431" stroke-width="1.8"/>' +
+      '<rect x="11" y="38" width="26" height="6" rx="3" fill="#C88E38" stroke="#9A6431" stroke-width="1.8"/>' +
+      '<path d="M14 10 h20 q0 10 -10 14 q-10 -4 -10 -14 z" fill="#FFF6DC" stroke="#C88E38" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M14 38 h20 q0 -10 -10 -14 q-10 4 -10 14 z" fill="#FFF6DC" stroke="#C88E38" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M18 13 h12 q0 5 -6 8 q-6 -3 -6 -8 z" fill="#FFD23F"/>' +
+      '<path d="M17 36 h14 q-2 -5 -7 -8 q-5 3 -7 8 z" fill="#FFD23F"/>' +
+      '<path d="M24 24 v3" stroke="#FFD23F" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>',
+
+    bag: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M17 15 v-4 a7 7 0 0 1 14 0 v4" fill="none" stroke="#9A6431" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="6" y="14" width="36" height="29" rx="8" fill="#FF9F6B" stroke="#D4703C" stroke-width="2.8"/>' +
+      '<path d="M15 16 v25 M33 16 v25" stroke="#D4703C" stroke-width="2.4" opacity=".65"/>' +
+      '<rect x="19" y="24" width="10" height="10" rx="3" fill="#FFD9A8" stroke="#D4703C" stroke-width="2"/>' +
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 2 · Fruit Shop ---------- */
+    fruitShop: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<path d="M86 30 q14 -2 22 10 q-12 8 -24 4 q-4 -10 2 -14 z" fill="#FFD84D" stroke="#D9A400" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M88 36 q10 0 16 6" fill="none" stroke="#E8B400" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>' +
+      '<circle cx="38" cy="52" r="18" fill="#E5484D" stroke="#B83236" stroke-width="3"/>' +
+      '<path d="M38 34 q0 -7 3 -10" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M41 29 q8 -7 14 -1 q-7 7 -14 1 z" fill="#8ED47F" stroke="#5FA650" stroke-width="2.4"/>' +
+      '<path d="M27 46 q3 -7 8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M62 62 a22 22 0 0 1 44 0 z" fill="#5FBF6A" stroke="#2F7A3A" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M68 62 a16 16 0 0 1 32 0 z" fill="#FF7A7A" stroke="#D95353" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="76" cy="56" r="2" fill="#3B2C17"/><circle cx="89" cy="55" r="2" fill="#3B2C17"/><circle cx="82.5" cy="60" r="2" fill="#3B2C17"/>' +
+      '<path d="M12 60 h96 l-10 42 q-1 6 -8 6 h-60 q-7 0 -8 -6 z" fill="#E8B46B" stroke="#B9823C" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M22 74 h76 M26 88 h68" stroke="#B9823C" stroke-width="3" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M24 64 h72" stroke="#F6D3A2" stroke-width="3" stroke-linecap="round" opacity=".8"/>' +
+      '</svg>',
+
+    banana: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M11 9 q4 -4 8 -1 q14 8 17 24 q1 6 -4 7 q-15 2 -23 -14 q-3 -9 2 -16 z" fill="#FFD84D" stroke="#D9A400" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M15 12 q11 7 16 21" fill="none" stroke="#E8B400" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>' +
+      '<path d="M12 9 l-4 -3" stroke="#8A5A2B" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M36 36 l3 3" stroke="#8A5A2B" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>',
+
+    strawberry: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 16 C15 16 8 22 8 30 C8 38 17 43 24 43 C31 43 40 38 40 30 C40 22 33 16 24 16 Z" fill="#E5484D" stroke="#B83236" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M24 17 q-6 -3 -9 -6 q4 -1 7 2 q1 -4 2 -5 q1 1 2 5 q3 -3 7 -2 q-3 3 -9 6 z" fill="#5FA650" stroke="#3E7A35" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="17" cy="27" r="1.6" fill="#FFE27A"/><circle cx="24" cy="25" r="1.6" fill="#FFE27A"/><circle cx="31" cy="27" r="1.6" fill="#FFE27A"/><circle cx="20" cy="35" r="1.6" fill="#FFE27A"/><circle cx="28" cy="35" r="1.6" fill="#FFE27A"/>' +
+      '<path d="M14 24 q2 -4 5 -5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>' +
+      '</svg>',
+
+    melonBig: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="27" r="19" fill="#5FBF6A" stroke="#2F7A3A" stroke-width="2.8"/>' +
+      '<path d="M24 8 q-8 10 -8 19 t8 19 M24 8 q8 10 8 19 t-8 19" fill="none" stroke="#2F7A3A" stroke-width="2.4" opacity=".7"/>' +
+      '<path d="M24 8 q0 -4 3 -5" fill="none" stroke="#2F7A3A" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M12 17 q4 -5 8 -6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>' +
+      '</svg>',
+
+    melonSmall: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="28" r="10.5" fill="#5FBF6A" stroke="#2F7A3A" stroke-width="2.4"/>' +
+      '<path d="M24 17.5 q-4 5 -4 10.5 t4 10.5 M24 17.5 q4 5 4 10.5 t-4 10.5" fill="none" stroke="#2F7A3A" stroke-width="1.8" opacity=".7"/>' +
+      '<path d="M24 17.5 q0 -3 2 -4" fill="none" stroke="#2F7A3A" stroke-width="2.2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 3 · Zoo Fun ---------- */
+    zooLion: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<g fill="#F2A93B" stroke="#D4861E" stroke-width="3">' +
+        '<circle cx="94" cy="62" r="17"/><circle cx="84" cy="86" r="17"/><circle cx="60" cy="96" r="17"/><circle cx="36" cy="86" r="17"/>' +
+        '<circle cx="26" cy="62" r="17"/><circle cx="36" cy="38" r="17"/><circle cx="60" cy="28" r="17"/><circle cx="84" cy="38" r="17"/>' +
+      '</g>' +
+      '<circle cx="60" cy="62" r="40" fill="#F2A93B" stroke="#D4861E" stroke-width="3"/>' +
+      '<circle cx="40" cy="42" r="9" fill="#FFD9A0" stroke="#D4861E" stroke-width="3"/><circle cx="80" cy="42" r="9" fill="#FFD9A0" stroke="#D4861E" stroke-width="3"/>' +
+      '<circle cx="60" cy="64" r="30" fill="#FFD9A0" stroke="#D4861E" stroke-width="3"/>' +
+      '<circle cx="49" cy="60" r="3.4" fill="#3B2C17"/><circle cx="71" cy="60" r="3.4" fill="#3B2C17"/>' +
+      '<circle cx="50.4" cy="58.6" r="1.1" fill="#fff"/><circle cx="72.4" cy="58.6" r="1.1" fill="#fff"/>' +
+      '<path d="M60 68 l6 5 h-12 z" fill="#8A5A2B" stroke="#6B4121" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="M60 73 v5 M60 78 q-6 6 -12 1 M60 78 q6 6 12 1" fill="none" stroke="#3B2C17" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<circle cx="42" cy="72" r="4" fill="#FFB3C4" opacity=".85"/><circle cx="78" cy="72" r="4" fill="#FFB3C4" opacity=".85"/>' +
+      '<path d="M48 70 l-10 -3 M48 74 l-10 1 M72 70 l10 -3 M72 74 l10 1" stroke="#8A5A2B" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>' +
+      '</svg>',
+
+    lion: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g fill="#F2A93B" stroke="#D4861E" stroke-width="2.2">' +
+        '<circle cx="38" cy="24" r="7"/><circle cx="34" cy="35" r="7"/><circle cx="24" cy="39" r="7"/><circle cx="14" cy="35" r="7"/>' +
+        '<circle cx="10" cy="24" r="7"/><circle cx="14" cy="13" r="7"/><circle cx="24" cy="9" r="7"/><circle cx="34" cy="13" r="7"/>' +
+      '</g>' +
+      '<circle cx="24" cy="24" r="16" fill="#F2A93B" stroke="#D4861E" stroke-width="2.2"/>' +
+      '<circle cx="24" cy="25" r="12" fill="#FFD9A0" stroke="#D4861E" stroke-width="2.2"/>' +
+      '<circle cx="19.5" cy="23" r="1.8" fill="#3B2C17"/><circle cx="28.5" cy="23" r="1.8" fill="#3B2C17"/>' +
+      '<path d="M24 27 l3 2.4 h-6 z" fill="#8A5A2B"/>' +
+      '<path d="M24 29.4 v2.4 M24 31.8 q-3 3 -6 .6 M24 31.8 q3 3 6 .6" fill="none" stroke="#3B2C17" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</svg>',
+
+    monkey: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="8" cy="22" r="7" fill="#A0714E" stroke="#7A5433" stroke-width="2.4"/><circle cx="40" cy="22" r="7" fill="#A0714E" stroke="#7A5433" stroke-width="2.4"/>' +
+      '<circle cx="8" cy="22" r="3.4" fill="#E8C39E"/><circle cx="40" cy="22" r="3.4" fill="#E8C39E"/>' +
+      '<circle cx="24" cy="24" r="16" fill="#A0714E" stroke="#7A5433" stroke-width="2.4"/>' +
+      '<ellipse cx="24" cy="29" rx="11" ry="9" fill="#F6D3A2" stroke="#C9A47A" stroke-width="1.8"/>' +
+      '<circle cx="19" cy="21" r="2.2" fill="#3B2C17"/><circle cx="29" cy="21" r="2.2" fill="#3B2C17"/>' +
+      '<path d="M21 27 h6 M24 27 v2" stroke="#3B2C17" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M19 31 q5 4.6 10 0" fill="none" stroke="#3B2C17" stroke-width="2.2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    elephant: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="12" cy="22" rx="9" ry="11" fill="#B7C7D6" stroke="#7F95A8" stroke-width="2.6"/>' +
+      '<ellipse cx="36" cy="22" rx="9" ry="11" fill="#B7C7D6" stroke="#7F95A8" stroke-width="2.6"/>' +
+      '<circle cx="24" cy="24" r="14" fill="#C9D8E6" stroke="#7F95A8" stroke-width="2.6"/>' +
+      '<path d="M24 32 q0 8 6 10 q4 1.4 4 -2.6" fill="none" stroke="#7F95A8" stroke-width="5.4" stroke-linecap="round"/>' +
+      '<path d="M24 32 q0 8 6 10 q4 1.4 4 -2.6" fill="none" stroke="#C9D8E6" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="18.5" cy="22" r="2.2" fill="#3B2C17"/><circle cx="29.5" cy="22" r="2.2" fill="#3B2C17"/>' +
+      '<path d="M21 28 q3 2.4 6 0" fill="none" stroke="#3B2C17" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="13" cy="30" r="2.4" fill="#FFB3C4" opacity=".8"/><circle cx="35" cy="30" r="2.4" fill="#FFB3C4" opacity=".8"/>' +
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 4 · At the Mart ---------- */
+    martCart: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<circle cx="48" cy="34" r="11" fill="#E5484D" stroke="#B83236" stroke-width="3"/>' +
+      '<path d="M48 23 q0 -5 2 -7" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M68 20 l10 -8 l8 10 l-10 8 z" fill="#fff" stroke="#9FC3DE" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="80" y="26" width="16" height="22" rx="3" fill="#fff" stroke="#9FC3DE" stroke-width="3"/>' +
+      '<path d="M80 34 h16" stroke="#7CC4EC" stroke-width="3"/>' +
+      '<path d="M14 24 h12 l10 46 h48" fill="none" stroke="#4E9BC8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M34 40 h62 l-9 30 h-44 z" fill="#CDE9FF" stroke="#4E9BC8" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M46 48 v14 M58 48 v14 M70 48 v14 M82 48 v14" stroke="#9FC3DE" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="46" cy="94" r="8" fill="#3B2C17"/><circle cx="46" cy="94" r="3.2" fill="#E9D9B8"/>' +
+      '<circle cx="86" cy="94" r="8" fill="#3B2C17"/><circle cx="86" cy="94" r="3.2" fill="#E9D9B8"/>' +
+      '</svg>',
+
+    milk: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M13 16 L24 6 L35 16 V42 H13 Z" fill="#fff" stroke="#9FC3DE" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M13 16 H35" stroke="#9FC3DE" stroke-width="2.4"/>' +
+      '<path d="M24 6 V16" stroke="#9FC3DE" stroke-width="2.4"/>' +
+      '<rect x="18" y="22" width="12" height="12" rx="3" fill="#CDE9FF" stroke="#4E9BC8" stroke-width="2"/>' +
+      '<path d="M21 28 q3 3 6 0" fill="none" stroke="#4E9BC8" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    eggs: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="5" y="28" width="38" height="13" rx="5" fill="#D9C2A0" stroke="#A8885E" stroke-width="2.4"/>' +
+      '<ellipse cx="15" cy="25" rx="6.6" ry="8.4" fill="#FFF6E4" stroke="#C9A47A" stroke-width="2.4"/>' +
+      '<ellipse cx="24" cy="20" rx="6.6" ry="8.4" fill="#FFF6E4" stroke="#C9A47A" stroke-width="2.4"/>' +
+      '<ellipse cx="33" cy="25" rx="6.6" ry="8.4" fill="#FFF6E4" stroke="#C9A47A" stroke-width="2.4"/>' +
+      '<path d="M12 22 q1.6 -4 4 -5 M30 22 q1.6 -4 4 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
+      '</svg>',
+
+    bread: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M6 24 q0 -12 18 -12 q18 0 18 12 v12 q0 6 -6 6 H12 q-6 0 -6 -6 z" fill="#F2C078" stroke="#C88E38" stroke-width="2.8" stroke-linejoin="round"/>' +
+      '<path d="M14 20 l6 -4 M20 22 l6 -4 M26 24 l6 -4" stroke="#C88E38" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>' +
+      '<path d="M10 32 h28" stroke="#D9A566" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>' +
+      '</svg>',
+
+    iceCream: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M15 26 L24 46 L33 26 Z" fill="#F2C078" stroke="#C88E38" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M19 30 l10 12 M29 30 l-10 12" stroke="#C88E38" stroke-width="1.8" opacity=".7"/>' +
+      '<circle cx="24" cy="19" r="12" fill="#FFB3D1" stroke="#E0608A" stroke-width="2.6"/>' +
+      '<path d="M14 16 q3 -7 9 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>' +
+      '<circle cx="24" cy="7" r="3.2" fill="#E5484D" stroke="#B83236" stroke-width="1.6"/>' +
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 5 · Kindergarten ---------- */
+    kindergarten: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<circle cx="100" cy="22" r="11" fill="#FFD23F" stroke="#E5A100" stroke-width="3"/>' +
+      '<g stroke="#F2A900" stroke-width="3" stroke-linecap="round"><path d="M100 5 v3 M114 20 h-3 M89 8 l2 2.4"/></g>' +
+      '<path d="M60 8 v16" stroke="#9A6431" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M60 8 l16 5 l-16 5 z" fill="#E5484D" stroke="#B83236" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M8 54 L60 22 L112 54 z" fill="#FF8F8F" stroke="#D46A6A" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="16" y="52" width="88" height="54" rx="8" fill="#FFE9C2" stroke="#C88E38" stroke-width="3"/>' +
+      '<rect x="48" y="70" width="24" height="36" rx="6" fill="#8ED47F" stroke="#5FA650" stroke-width="2.8"/>' +
+      '<circle cx="66" cy="89" r="2.4" fill="#3E7A35"/>' +
+      '<rect x="24" y="64" width="18" height="16" rx="4" fill="#CDE9FF" stroke="#4E9BC8" stroke-width="2.6"/>' +
+      '<rect x="78" y="64" width="18" height="16" rx="4" fill="#CDE9FF" stroke="#4E9BC8" stroke-width="2.6"/>' +
+      '<path d="M33 64 v16 M24 72 h18 M87 64 v16 M78 72 h18" stroke="#4E9BC8" stroke-width="2" opacity=".7"/>' +
+      '<path d="M12 106 h96" stroke="#BDDFA8" stroke-width="4" stroke-linecap="round"/>' +
+      '</svg>',
+
+    blocks: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="6" y="26" width="17" height="17" rx="4" fill="#FF9F6B" stroke="#D4703C" stroke-width="2.4"/>' +
+      '<rect x="25" y="26" width="17" height="17" rx="4" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="2.4"/>' +
+      '<rect x="15.5" y="7" width="17" height="17" rx="4" fill="#FFD23F" stroke="#D9A400" stroke-width="2.4"/>' +
+      '<text x="24" y="16" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="13" fill="#fff">A</text>' +
+      '<text x="14.5" y="35" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="13" fill="#fff">B</text>' +
+      '<text x="33.5" y="35" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="13" fill="#fff">C</text>' +
+      '</svg>',
+
+    crayon: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g transform="rotate(-35 24 24)">' +
+        '<rect x="17" y="10" width="14" height="30" rx="3" fill="#FF9F6B" stroke="#D4703C" stroke-width="2.4"/>' +
+        '<path d="M17 10 L24 2 L31 10 Z" fill="#FFD9A8" stroke="#D4703C" stroke-width="2.4" stroke-linejoin="round"/>' +
+        '<path d="M17 19 h14 M17 33 h14" stroke="#D4703C" stroke-width="2.2"/>' +
+      '</g>' +
+      '<path d="M37 30 q5 3 3 7" fill="none" stroke="#FF9FBE" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 6 · Birthday Party ---------- */
+    birthday: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<path d="M22 26 l0 18 M98 24 l0 18" stroke="#C9A47A" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<ellipse cx="22" cy="20" rx="12" ry="14" fill="#FF8FB5" stroke="#E0608A" stroke-width="3"/>' +
+      '<ellipse cx="98" cy="16" rx="11" ry="13" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="3"/>' +
+      '<path d="M17 14 q3 -5 7 -6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>' +
+      '<rect x="24" y="66" width="72" height="36" rx="10" fill="#FFE0AE" stroke="#C88E38" stroke-width="3"/>' +
+      '<path d="M96 66 V72 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -12 0 V66 Z" fill="#FF9FBE" stroke="#E77DA1" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M32 88 h56 M32 94 h56" stroke="#E3B274" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>' +
+      '<rect x="40" y="42" width="8" height="24" rx="3" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="2.4"/>' +
+      '<rect x="56" y="42" width="8" height="24" rx="3" fill="#FFD23F" stroke="#D9A400" stroke-width="2.4"/>' +
+      '<rect x="72" y="42" width="8" height="24" rx="3" fill="#FF8FB5" stroke="#E0608A" stroke-width="2.4"/>' +
+      '<ellipse cx="44" cy="35" rx="4.4" ry="7" fill="#FFC531" stroke="#E0A100" stroke-width="2"/>' +
+      '<ellipse cx="60" cy="35" rx="4.4" ry="7" fill="#FFC531" stroke="#E0A100" stroke-width="2"/>' +
+      '<ellipse cx="76" cy="35" rx="4.4" ry="7" fill="#FFC531" stroke="#E0A100" stroke-width="2"/>' +
+      '<circle cx="14" cy="58" r="4" fill="#FFD23F"/><circle cx="108" cy="52" r="3.4" fill="#FF8FB5"/><circle cx="104" cy="70" r="3" fill="#8ED47F"/>' +
+      '</svg>',
+
+    cakeSix: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="30" width="40" height="14" rx="5" fill="#FFE0AE" stroke="#C88E38" stroke-width="2.6"/>' +
+      '<path d="M44 30 v3 q-4 6 -8 0 q-4 6 -8 0 q-4 6 -8 0 q-4 6 -8 0 q-4 6 -8 0 v-3 z" fill="#FF9FBE" stroke="#E77DA1" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M10 37 h28" stroke="#E3B274" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
+      '<rect x="7.60" y="19" width="3.00" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="9.10" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="14.16" y="19" width="3.00" height="12" rx="1.3" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="1.2"/>' +
+      '<ellipse cx="15.66" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="20.72" y="19" width="3.00" height="12" rx="1.3" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="1.2"/>' +
+      '<ellipse cx="22.22" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="27.28" y="19" width="3.00" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="28.78" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="33.84" y="19" width="3.00" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="35.34" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="40.40" y="19" width="3.00" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="41.90" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '</svg>',
+
+    cakeSeven: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="30" width="40" height="14" rx="5" fill="#FFE0AE" stroke="#C88E38" stroke-width="2.6"/>' +
+      '<path d="M44 30 v3 q-4 6 -8 0 q-4 6 -8 0 q-4 6 -8 0 q-4 6 -8 0 q-4 6 -8 0 v-3 z" fill="#FF9FBE" stroke="#E77DA1" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M10 37 h28" stroke="#E3B274" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
+      '<rect x="7.60" y="19" width="2.60" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="8.90" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="13.07" y="19" width="2.60" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="14.37" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="18.53" y="19" width="2.60" height="12" rx="1.3" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="1.2"/>' +
+      '<ellipse cx="19.83" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="24.00" y="19" width="2.60" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="25.30" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="29.47" y="19" width="2.60" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="30.77" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="34.93" y="19" width="2.60" height="12" rx="1.3" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="1.2"/>' +
+      '<ellipse cx="36.23" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<rect x="40.40" y="19" width="2.60" height="12" rx="1.3" fill="#FF8FB5" stroke="#E0608A" stroke-width="1.2"/>' +
+      '<ellipse cx="41.70" cy="15.4" rx="1.9" ry="3" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 7 · My Body ---------- */
+    washHands: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<path d="M14 18 h34 q9 0 9 9 v7 h-13 v-5 h-30 q-4 0 -4 -5.5 t4 -5.5 z" fill="#B9C6D2" stroke="#7F95A8" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="42" y="18" width="13" height="25" rx="6.5" fill="#B9C6D2" stroke="#7F95A8" stroke-width="3"/>' +
+      '<path d="M48 46 q-2 8 0 14 M48 62 q-6 6 -3 10 M57 46 q3 8 1 13" fill="none" stroke="#7CC4EC" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="34" cy="54" r="4.4" fill="#fff" stroke="#9FC3DE" stroke-width="2.4"/><circle cx="68" cy="52" r="3.6" fill="#fff" stroke="#9FC3DE" stroke-width="2.2"/><circle cx="84" cy="44" r="3" fill="#fff" stroke="#9FC3DE" stroke-width="2"/>' +
+      '<g transform="rotate(-8 34 86)">' +
+        '<rect x="22" y="70" width="6.6" height="16" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<rect x="30" y="66" width="6.6" height="20" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<rect x="38" y="68" width="6.6" height="18" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<rect x="46" y="72" width="6.6" height="14" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<path d="M18 84 h38 v10 q0 13 -13 13 h-12 q-13 0 -13 -13 z" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '</g>' +
+      '<g transform="rotate(8 86 86)">' +
+        '<rect x="66" y="70" width="6.6" height="16" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<rect x="74" y="66" width="6.6" height="20" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<rect x="82" y="68" width="6.6" height="18" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<rect x="90" y="72" width="6.6" height="14" rx="3.3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4"/>' +
+        '<path d="M62 84 h38 v10 q0 13 -13 13 h-12 q-13 0 -13 -13 z" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '</g>' +
+      '<path d="M96 80 l2 4.6 4.6 2 -4.6 2 -2 4.6 -2 -4.6 -4.6 -2 4.6 -2 z" fill="#FFC531" stroke="#E0A100" stroke-width="1.2"/>' +
+      '</svg>',
+
+    bubbles: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="18" cy="20" r="10" fill="#fff" stroke="#9FC3DE" stroke-width="2.6"/>' +
+      '<circle cx="33" cy="30" r="8" fill="#fff" stroke="#9FC3DE" stroke-width="2.4"/>' +
+      '<circle cx="16" cy="36" r="6" fill="#fff" stroke="#9FC3DE" stroke-width="2.2"/>' +
+      '<path d="M13 17 q2 -4 6 -5" fill="none" stroke="#CDE9FF" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M30 27 q1.6 -3 5 -4" fill="none" stroke="#CDE9FF" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M39 8 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4 z" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '</svg>',
+
+    no: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 12 L36 36 M36 12 L12 36" fill="none" stroke="#E5484D" stroke-width="8" stroke-linecap="round"/></svg>',
+
+    cleanHand: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g transform="rotate(-8 24 26)">' +
+        '<rect x="13" y="10" width="6" height="17" rx="3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+        '<rect x="20" y="6" width="6" height="21" rx="3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+        '<rect x="27" y="7" width="6" height="20" rx="3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+        '<rect x="34" y="12" width="6" height="15" rx="3" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+        '<path d="M9 27 q0 -2 2 -2 h30 q2 0 2 2 v6 q0 8 -8 8 h-18 q-8 0 -8 -8 z" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.4" stroke-linejoin="round"/>' +
+        '<ellipse cx="8" cy="31" rx="4.2" ry="6.2" fill="#FFD9A8" stroke="#C88E38" stroke-width="2.2"/>' +
+      '</g>' +
+      '<path d="M39 5 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6 z" fill="#FFC531" stroke="#E0A100" stroke-width="1.1"/>' +
+      '<path d="M8 8 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 z" fill="#FFC531" stroke="#E0A100" stroke-width="0.9"/>' +
+      '</svg>',
+
+    /* ---------- Day 3 (12/28) — Topic 8 · Today & Tomorrow ---------- */
+    calendar: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="32" y="10" width="8" height="22" rx="4" fill="#7F95A8"/><rect x="80" y="10" width="8" height="22" rx="4" fill="#7F95A8"/>' +
+      '<rect x="16" y="24" width="88" height="82" rx="14" fill="#FFE9C2" stroke="#C88E38" stroke-width="3.4"/>' +
+      '<path d="M16 46 h88" stroke="#C88E38" stroke-width="3.4"/>' +
+      '<circle cx="86" cy="35" r="5" fill="#FFD23F" stroke="#E5A100" stroke-width="2"/>' +
+      '<text x="60" y="78" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="36" fill="#3E2F15">MON</text>' +
+      '<path d="M32 94 h20 M62 94 h22" stroke="#E3B274" stroke-width="3.4" stroke-linecap="round"/>' +
+      '</svg>',
+
+    mon: dayTile('MON', '#7CC4EC', '#4E9BC8'),
+    sun: dayTile('SUN', '#FF9FBE', '#E0608A'),
+    tue: dayTile('TUE', '#8ED47F', '#5FA650'),
   };
 
-  /* ---------- content : 8 topics x 3 turns ---------- */
+  /* ---------- content : 8 topics x 3 turns (2026-12-28, Day 3) ---------- */
   var topics = [
     {
-      name: "출발! 여행 놀이", en: "Let's Go!", cls: "t1", art: "carTrip",
+      name: "짐 싸기", en: "Pack My Bag", cls: "t1", art: "packBag",
       qs: [
-        { en: "How do we go?", ko: "어떻게 갈까?", audio: "audio/q1_1.mp3", choices: [
-          { en: "By car!", ko: "자동차 타고!", audio: "audio/a_by_car.mp3", art: "car" },
-          { en: "By train!", ko: "기차 타고!", audio: "audio/a_by_train.mp3", art: "train" }
+        { en: "What do we pack?", ko: "뭐 챙길까?", audio: "audio/q1_1.mp3", choices: [
+          { en: "A teddy bear!", ko: "곰인형!", audio: "audio/a_teddy_bear.mp3", art: "teddy" },
+          { en: "My toothbrush!", ko: "내 칫솔!", audio: "audio/a_my_toothbrush.mp3", art: "toothbrush" },
+          { en: "My pajamas!", ko: "내 잠옷!", audio: "audio/a_my_pajamas.mp3", art: "pajamas" }
         ]},
-        { en: "Are you ready?", ko: "준비 됐어?", audio: "audio/q1_2.mp3", choices: [
-          { en: "Yes, let's go!", ko: "응, 가자!", audio: "audio/a_yes_lets_go.mp3", art: "letsGo" },
+        { en: "Is your bag ready?", ko: "가방 준비됐어?", audio: "audio/q1_2.mp3", choices: [
+          { en: "Not yet!", ko: "아직!", audio: "audio/a_not_yet.mp3", art: "hourglass" },
+          { en: "I'm ready!", ko: "준비됐어!", audio: "audio/a_im_ready.mp3", art: "ready" },
           { en: "Wait a minute!", ko: "잠깐만!", audio: "audio/a_wait_minute.mp3", art: "waitMinute" }
         ]},
-        { en: "Look out the window!", ko: "창밖을 봐!", audio: "audio/q1_3.mp3", choices: [
-          { en: "I see the sea!", ko: "바다가 보여!", audio: "audio/a_i_see_sea.mp3", art: "sea" },
-          { en: "I see snow!", ko: "눈이 보여!", audio: "audio/a_i_see_snow.mp3", art: "snowy" }
+        { en: "Where are your shoes?", ko: "신발 어디 있어?", audio: "audio/q1_3.mp3", choices: [
+          { en: "Here they are!", ko: "여기 있어!", audio: "audio/a_here_they_are.mp3", art: "shoes" },
+          { en: "In my bag!", ko: "내 가방 안에!", audio: "audio/a_in_my_bag.mp3", art: "bag" }
         ]}
       ]
     },
     {
-      name: "장난감 가게", en: "Toy Shop", cls: "t2", art: "teddyBig",
+      name: "과일 가게", en: "Fruit Shop", cls: "t2", art: "fruitShop",
       qs: [
-        { en: "What toy do you like?", ko: "무슨 장난감을 좋아해?", audio: "audio/q2_1.mp3", choices: [
-          { en: "A robot, please!", ko: "로봇 주세요!", audio: "audio/a_robot_please.mp3", art: "robot" },
-          { en: "A teddy bear!", ko: "곰인형!", audio: "audio/a_teddy_bear.mp3", art: "teddy" },
-          { en: "A car, please!", ko: "자동차 주세요!", audio: "audio/a_car_please.mp3", art: "car" }
+        { en: "What fruit do you want?", ko: "무슨 과일 원해?", audio: "audio/q2_1.mp3", choices: [
+          { en: "Apple, please!", ko: "사과 주세요!", audio: "audio/a_apple_please.mp3", art: "apple" },
+          { en: "Bananas, please!", ko: "바나나 주세요!", audio: "audio/a_bananas_please.mp3", art: "banana" },
+          { en: "Strawberries, please!", ko: "딸기 주세요!", audio: "audio/a_strawberries_please.mp3", art: "strawberry" }
         ]},
-        { en: "Is it big or small?", ko: "커? 아니면 작아?", audio: "audio/q2_2.mp3", choices: [
-          { en: "It's big!", ko: "커!", audio: "audio/a_its_big.mp3", art: "balloonBig" },
-          { en: "It's small!", ko: "작아!", audio: "audio/a_its_small.mp3", art: "balloonSmall" }
+        { en: "Is it sweet?", ko: "달콤해?", audio: "audio/q2_2.mp3", choices: [
+          { en: "Yes, it's yummy!", ko: "응, 맛있어!", audio: "audio/a_yes_its_yummy.mp3", art: "yummy" },
+          { en: "So good!", ko: "진짜 맛있어!", audio: "audio/a_so_good.mp3", art: "soGood" }
         ]},
-        { en: "Say thank you!", ko: "고맙다고 말해 봐!", audio: "audio/q2_3.mp3", choices: [
+        { en: "Look at the watermelon!", ko: "수박 좀 봐!", audio: "audio/q2_3.mp3", choices: [
+          { en: "It's big!", ko: "커!", audio: "audio/a_its_big.mp3", art: "melonBig" },
+          { en: "It's small!", ko: "작아!", audio: "audio/a_its_small.mp3", art: "melonSmall" }
+        ]}
+      ]
+    },
+    {
+      name: "동물원 구경", en: "Zoo Fun", cls: "t3", art: "zooLion",
+      qs: [
+        { en: "What do you see?", ko: "뭐가 보여?", audio: "audio/q3_1.mp3", choices: [
+          { en: "I see a lion!", ko: "사자가 보여!", audio: "audio/a_i_see_lion.mp3", art: "lion" },
+          { en: "I see a monkey!", ko: "원숭이가 보여!", audio: "audio/a_i_see_monkey.mp3", art: "monkey" },
+          { en: "I see an elephant!", ko: "코끼리가 보여!", audio: "audio/a_i_see_elephant.mp3", art: "elephant" }
+        ]},
+        { en: "Look at the elephant!", ko: "코끼리 좀 봐!", audio: "audio/q3_2.mp3", choices: [
+          { en: "It's big!", ko: "커!", audio: "audio/a_its_big.mp3", art: "elephant" },
+          { en: "It's cute!", ko: "귀엽다!", audio: "audio/a_its_cute.mp3", art: "heart" }
+        ]},
+        { en: "Do you like the zoo?", ko: "동물원 좋아?", audio: "audio/q3_3.mp3", choices: [
+          { en: "Yes, it's fun!", ko: "응, 재밌어!", audio: "audio/a_its_fun.mp3", art: "sunhappy" },
+          { en: "The monkeys are funny!", ko: "원숭이들 웃기다!", audio: "audio/a_monkeys_funny.mp3", art: "monkey" }
+        ]}
+      ]
+    },
+    {
+      name: "마트 장보기", en: "At the Mart", cls: "t4", art: "martCart",
+      qs: [
+        { en: "What do we need?", ko: "뭐가 필요해?", audio: "audio/q4_1.mp3", choices: [
+          { en: "Milk, please!", ko: "우유 주세요!", audio: "audio/a_milk_please.mp3", art: "milk" },
+          { en: "Eggs, please!", ko: "계란 주세요!", audio: "audio/a_eggs_please.mp3", art: "eggs" },
+          { en: "Bread, please!", ko: "빵 주세요!", audio: "audio/a_bread_please.mp3", art: "bread" }
+        ]},
+        { en: "Do you want ice cream?", ko: "아이스크림 먹을래?", audio: "audio/q4_2.mp3", choices: [
+          { en: "Yes, please!", ko: "응, 좋아!", audio: "audio/a_yes_please.mp3", art: "iceCream" },
+          { en: "No, I'm full.", ko: "아니, 배불러.", audio: "audio/a_no_im_full.mp3", art: "full" }
+        ]},
+        { en: "What do you say?", ko: "뭐라고 말할까?", audio: "audio/q4_3.mp3", choices: [
           { en: "Thank you!", ko: "고마워!", audio: "audio/a_thank_you.mp3", art: "heart" },
           { en: "You're welcome!", ko: "천만에요!", audio: "audio/a_youre_welcome.mp3", art: "wave" }
         ]}
       ]
     },
     {
-      name: "씻고 잘 시간", en: "Bedtime", cls: "t3", art: "bedtime",
+      name: "유치원 놀이", en: "Kindergarten", cls: "t5", art: "kindergarten",
       qs: [
-        { en: "Time to brush teeth!", ko: "이 닦을 시간이야!", audio: "audio/q3_1.mp3", choices: [
-          { en: "Okay, I'll brush!", ko: "알았어, 닦을게!", audio: "audio/a_okay_ill_brush.mp3", art: "brushTeeth" },
-          { en: "All clean!", ko: "반짝반짝 깨끗해!", audio: "audio/a_all_clean.mp3", art: "cleanTooth" }
+        { en: "Let's play together!", ko: "같이 놀자!", audio: "audio/q5_1.mp3", choices: [
+          { en: "Yes, let's play!", ko: "응, 놀자!", audio: "audio/a_yes_lets_play.mp3", art: "letsGo" },
+          { en: "Wait a minute!", ko: "잠깐만!", audio: "audio/a_wait_minute.mp3", art: "waitMinute" }
         ]},
-        { en: "Are you sleepy?", ko: "졸려?", audio: "audio/q3_2.mp3", choices: [
-          { en: "Yes, a little.", ko: "응, 조금.", audio: "audio/a_yes_a_little.mp3", art: "sleepy" },
-          { en: "Not yet!", ko: "아직 안 졸려!", audio: "audio/a_not_yet.mp3", art: "awake" }
+        { en: "What do you like?", ko: "뭐가 좋아?", audio: "audio/q5_2.mp3", choices: [
+          { en: "I like blocks!", ko: "블록 좋아!", audio: "audio/a_i_like_blocks.mp3", art: "blocks" },
+          { en: "I like drawing!", ko: "그림 그리기 좋아!", audio: "audio/a_i_like_drawing.mp3", art: "crayon" },
+          { en: "I like snack time!", ko: "간식 시간 좋아!", audio: "audio/a_i_like_snack_time.mp3", art: "yummy" }
         ]},
-        { en: "Good night, sweetie!", ko: "잘 자, 우리 아가!", audio: "audio/q3_3.mp3", choices: [
-          { en: "Good night!", ko: "잘 자!", audio: "audio/a_goodnight.mp3", art: "moon" },
-          { en: "Sweet dreams!", ko: "좋은 꿈 꿔!", audio: "audio/a_sweet_dreams.mp3", art: "dream" }
+        { en: "Do you like kindergarten?", ko: "유치원 좋아?", audio: "audio/q5_3.mp3", choices: [
+          { en: "Yes, it's fun!", ko: "응, 재밌어!", audio: "audio/a_its_fun.mp3", art: "sunhappy" },
+          { en: "I love my teacher!", ko: "선생님 좋아!", audio: "audio/a_i_love_my_teacher.mp3", art: "heart" }
         ]}
       ]
     },
     {
-      name: "겨울 눈놀이", en: "Snow Day", cls: "t4", art: "snowDay",
+      name: "생일 파티", en: "Birthday Party", cls: "t6", art: "birthday",
       qs: [
-        { en: "Look! It's snowing!", ko: "봐! 눈이 와!", audio: "audio/q4_1.mp3", choices: [
-          { en: "Let's make a snowman!", ko: "눈사람 만들자!", audio: "audio/a_make_snowman.mp3", art: "snowy" },
-          { en: "So cold!", ko: "너무 추워!", audio: "audio/a_so_cold.mp3", art: "cold" }
+        { en: "Happy birthday!", ko: "생일 축하해!", audio: "audio/q6_1.mp3", choices: [
+          { en: "Thank you!", ko: "고마워!", audio: "audio/a_thank_you.mp3", art: "heart" },
+          { en: "Big hug!", ko: "꼬옥 안아!", audio: "audio/a_big_hug.mp3", art: "hug" }
         ]},
-        { en: "Where are your gloves?", ko: "장갑 어디 있어?", audio: "audio/q4_2.mp3", choices: [
-          { en: "Here they are!", ko: "여기 있어요!", audio: "audio/a_here_they_are.mp3", art: "gloves" },
-          { en: "On my hands!", ko: "내 손에 꼈지!", audio: "audio/a_on_my_hands.mp3", art: "handGlove" }
+        { en: "How many candles?", ko: "초가 몇 개야?", audio: "audio/q6_2.mp3", choices: [
+          { en: "Six candles!", ko: "초 여섯 개!", audio: "audio/a_six_candles.mp3", art: "cakeSix" },
+          { en: "Seven candles!", ko: "초 일곱 개!", audio: "audio/a_seven_candles.mp3", art: "cakeSeven" }
         ]},
-        { en: "Do you like snow?", ko: "눈 좋아해?", audio: "audio/q4_3.mp3", choices: [
-          { en: "Yes, I love snow!", ko: "응, 눈 정말 좋아!", audio: "audio/a_i_love_snow.mp3", art: "snowLove" },
-          { en: "Yes, it's fun!", ko: "응, 재밌어!", audio: "audio/a_its_fun.mp3", art: "snowBall" }
-        ]}
-      ]
-    },
-    {
-      name: "피자 & 간식 주문", en: "Pizza & Snacks", cls: "t5", art: "pizza",
-      qs: [
-        { en: "Are you hungry?", ko: "배고파?", audio: "audio/q5_1.mp3", choices: [
-          { en: "Yes, I'm hungry!", ko: "응, 배고파!", audio: "audio/a_yes_im_hungry.mp3", art: "hungry" },
+        { en: "Do you want some cake?", ko: "케이크 먹을래?", audio: "audio/q6_3.mp3", choices: [
+          { en: "Cake, please!", ko: "케이크 주세요!", audio: "audio/a_cake_please.mp3", art: "cake" },
           { en: "No, I'm full.", ko: "아니, 배불러.", audio: "audio/a_no_im_full.mp3", art: "full" }
-        ]},
-        { en: "What do you want to eat?", ko: "뭐 먹고 싶어?", audio: "audio/q5_2.mp3", choices: [
-          { en: "Pizza, please!", ko: "피자 주세요!", audio: "audio/a_pizza_please.mp3", art: "slice" },
-          { en: "Apple, please!", ko: "사과 주세요!", audio: "audio/a_apple_please.mp3", art: "apple" },
-          { en: "Cake, please!", ko: "케이크 주세요!", audio: "audio/a_cake_please.mp3", art: "cake" }
-        ]},
-        { en: "Is it yummy?", ko: "맛있어?", audio: "audio/q5_3.mp3", choices: [
-          { en: "Yes, it's yummy!", ko: "응, 맛있어!", audio: "audio/a_yes_its_yummy.mp3", art: "yummy" },
-          { en: "So good!", ko: "진짜 맛있어!", audio: "audio/a_so_good.mp3", art: "soGood" }
         ]}
       ]
     },
     {
-      name: "오늘 날씨 & 옷", en: "Weather", cls: "t6", art: "weather",
+      name: "몸·건강 놀이", en: "My Body", cls: "t7", art: "washHands",
       qs: [
-        { en: "How's the weather today?", ko: "오늘 날씨 어때?", audio: "audio/q6_1.mp3", choices: [
-          { en: "It's cold!", ko: "추워!", audio: "audio/a_its_cold.mp3", art: "cold" },
-          { en: "It's sunny!", ko: "해가 쨍쨍해!", audio: "audio/a_its_sunny.mp3", art: "sunhappy" },
-          { en: "It's snowy!", ko: "눈이 와!", audio: "audio/a_its_snowy.mp3", art: "snowy" }
+        { en: "Time to wash hands!", ko: "손 씻을 시간!", audio: "audio/q7_1.mp3", choices: [
+          { en: "Okay, I'll wash!", ko: "알았어, 씻을게!", audio: "audio/a_okay_ill_wash.mp3", art: "bubbles" },
+          { en: "Wait a minute!", ko: "잠깐만!", audio: "audio/a_wait_minute.mp3", art: "waitMinute" }
         ]},
-        { en: "Put on your coat!", ko: "코트 입어!", audio: "audio/q6_2.mp3", choices: [
-          { en: "Okay, Mom!", ko: "알았어, 엄마!", audio: "audio/a_okay_mom.mp3", art: "mom" },
-          { en: "I'm ready!", ko: "준비 됐어!", audio: "audio/a_im_ready.mp3", art: "ready" }
+        { en: "Can you touch your toes?", ko: "발가락 만질 수 있어?", audio: "audio/q7_2.mp3", choices: [
+          { en: "Yes, I can!", ko: "응, 할 수 있어!", audio: "audio/a_yes_i_can.mp3", art: "yes" },
+          { en: "No, I can't.", ko: "아니, 못 하겠어.", audio: "audio/a_no_i_cant.mp3", art: "no" }
         ]},
-        { en: "Do you want to go outside?", ko: "밖에 나가고 싶어?", audio: "audio/q6_3.mp3", choices: [
-          { en: "Yes, let's go!", ko: "응, 가자!", audio: "audio/a_yes_lets_go.mp3", art: "letsGo" },
-          { en: "Let's stay home!", ko: "집에 있자!", audio: "audio/a_lets_stay_home.mp3", art: "home" }
+        { en: "Are your hands clean?", ko: "손 깨끗해?", audio: "audio/q7_3.mp3", choices: [
+          { en: "All clean!", ko: "반짝반짝 깨끗해!", audio: "audio/a_all_clean.mp3", art: "cleanHand" },
+          { en: "Not yet!", ko: "아직!", audio: "audio/a_not_yet.mp3", art: "bubbles" }
         ]}
       ]
     },
     {
-      name: "숫자 세기", en: "Numbers", cls: "t7", art: "numbers",
+      name: "오늘과 내일", en: "Today & Tomorrow", cls: "t8", art: "calendar",
       qs: [
-        { en: "How many apples?", ko: "사과가 몇 개일까?", pic: "applesPic", audio: "audio/q7_1.mp3", choices: [
-          { en: "Three apples!", ko: "사과 세 개!", audio: "audio/a_three_apples.mp3", art: "apples3" },
-          { en: "Two apples!", ko: "사과 두 개!", audio: "audio/a_two_apples.mp3", art: "apples2" }
+        { en: "What day is it today?", ko: "오늘은 무슨 요일?", audio: "audio/q8_1.mp3", choices: [
+          { en: "It's Monday!", ko: "월요일이야!", audio: "audio/a_its_monday.mp3", art: "mon" },
+          { en: "It's Sunday!", ko: "일요일이야!", audio: "audio/a_its_sunday.mp3", art: "sun" }
         ]},
-        { en: "How old are you?", ko: "몇 살이야?", audio: "audio/q7_2.mp3", choices: [
-          { en: "I'm six!", ko: "난 여섯 살!", audio: "audio/a_im_six.mp3", art: "numSix" },
-          { en: "I'm seven!", ko: "난 일곱 살!", audio: "audio/a_im_seven.mp3", art: "numSeven" },
-          { en: "I'm four!", ko: "난 네 살!", audio: "audio/a_im_four.mp3", art: "numFour" }
+        { en: "What day is tomorrow?", ko: "내일은 무슨 요일?", audio: "audio/q8_2.mp3", choices: [
+          { en: "It's Tuesday!", ko: "화요일이야!", audio: "audio/a_its_tuesday.mp3", art: "tue" },
+          { en: "It's Monday!", ko: "월요일이야!", audio: "audio/a_its_monday.mp3", art: "mon" }
         ]},
-        { en: "Can you count to three?", ko: "셋까지 셀 수 있어?", audio: "audio/q7_3.mp3", choices: [
-          { en: "One, two, three!", ko: "하나, 둘, 셋!", audio: "audio/a_one_two_three.mp3", art: "oneTwoThree" },
-          { en: "Yes, I can!", ko: "응, 할 수 있어!", audio: "audio/a_yes_i_can.mp3", art: "yes" }
-        ]}
-      ]
-    },
-    {
-      name: "우리 가족 & 집", en: "My Family", cls: "t8", art: "family",
-      qs: [
-        { en: "Who do you love?", ko: "누구를 사랑해?", audio: "audio/q8_1.mp3", choices: [
-          { en: "I love Mom!", ko: "엄마가 좋아!", audio: "audio/a_i_love_mom.mp3", art: "mom" },
-          { en: "I love Dad!", ko: "아빠가 좋아!", audio: "audio/a_i_love_dad.mp3", art: "dad" },
-          { en: "I love my family!", ko: "우리 가족이 좋아!", audio: "audio/a_i_love_my_family.mp3", art: "family" }
-        ]},
-        { en: "Where are you?", ko: "어디 있어?", audio: "audio/q8_2.mp3", choices: [
-          { en: "I'm at home!", ko: "집에 있어!", audio: "audio/a_im_at_home.mp3", art: "home" },
-          { en: "In my room!", ko: "내 방에 있어!", audio: "audio/a_in_my_room.mp3", art: "room" }
-        ]},
-        { en: "Time for a big hug!", ko: "꼬옥 안아 줄 시간!", audio: "audio/q8_3.mp3", choices: [
-          { en: "Big hug!", ko: "꼬옥 안아!", audio: "audio/a_big_hug.mp3", art: "hug" },
-          { en: "I love you!", ko: "사랑해!", audio: "audio/a_i_love_you.mp3", art: "heart" }
+        { en: "When do we go to Busan?", ko: "부산엔 언제 가?", audio: "audio/q8_3.mp3", choices: [
+          { en: "Tomorrow!", ko: "내일!", audio: "audio/a_tomorrow.mp3", art: "tue" },
+          { en: "Today!", ko: "오늘!", audio: "audio/a_today.mp3", art: "mon" }
         ]}
       ]
     }
