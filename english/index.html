@@ -29,8 +29,8 @@
    circles behind icons). */
 
 :root{
-  --font-en: "Jua", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --font-ko: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-en: "Jua", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-ko: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --ink: #3E2F15;
   --ink-soft: #6B5634;
   --ink-faint: #8C774E;
@@ -375,7 +375,7 @@ button{
   <section id="home" class="screen">
     <header class="page-head">
       <h1 class="page-title">유주·유현 영어 놀이터</h1>
-      <p class="page-date" id="dateLabel">12월 30일 수요일</p>
+      <p class="page-date" id="dateLabel">12월 31일 목요일</p>
     </header>
 
     <div class="home-layout">
@@ -479,7 +479,7 @@ button{
   /* 2026-12-30 (Wed, Day 5): date-scoped star keys (eng_topic_1_1230 ... eng_topic_8_1230)
      so every day starts with 24 fresh stars. Older eng_topic_1..8 and eng_topic_*_1228/_1229 values are left untouched,
      and eng_hint_on stays the shared hint toggle. */
-  var DAY_TAG = "1230";
+  var DAY_TAG = "1231";
   var KEYS = {
     topic: function(i){ return "eng_topic_" + (i + 1) + "_" + DAY_TAG; },
     hint: "eng_hint_on"
@@ -1964,143 +1964,159 @@ button{
       '<path d="M17 33 q7 -7 14 0" fill="none" stroke="#3B5A78" stroke-width="2.4" stroke-linecap="round"/>' +
       '<path d="M31 26 q2 4 0 6 q-2 -2 0 -6 z" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="1.2"/>' +
       '</svg>',
+    bakeryBag: '<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">' +
+      '<path d="M18 32h44l-4 36H22z" fill="#F2C88B" stroke="#7A5226" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M22 32l6-8 6 8 6-8 6 8 6-8 6 8" fill="none" stroke="#7A5226" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M24 30c4-14 28-14 32 0z" fill="#D98A3A" stroke="#7A5226" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M32 23c2-3 5-3 7 0M42 23c2-3 5-3 7 0" fill="none" stroke="#8C4E18" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<rect x="28" y="44" width="24" height="14" rx="5" fill="#FFF8E8" stroke="#C99652" stroke-width="2"/>' +
+      '<circle cx="40" cy="51" r="3" fill="#E39B45"/></svg>',
+    dino: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M10 34c0-10 8-14 14-14h4l4-10c2-4 10-4 10 2 0 4-3 6-6 6h-2l-2 10c4 0 6 4 6 8v4h-6v-6h-6v6h-6v-6H10z" fill="#8CD17D" stroke="#3E6E35" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<circle cx="35" cy="13" r="1.8" fill="#2A3F24"/>' +
+      '<path d="M13 24l2-4 2 2 2-4 2 3" fill="none" stroke="#3E6E35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    mountain: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M4 38L18 14l14 24z" fill="#87B58C" stroke="#3D5E41" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M18 38l12-18 14 18z" fill="#9BC89F" stroke="#3D5E41" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M13.5 21.5L18 14l4.5 7.5-2.5-1.5-2 2-2-2z" fill="#FFFFFF"/>' +
+      '<path d="M26 26l4-6 4 6-2-1-2 1.5-2-1.5z" fill="#FFFFFF"/></svg>',
   };
 
-  /* ---------- content : 8 topics x 3 turns (2026-12-30, Day 5) ---------- */
+  /* ---------- content : 8 topics x 3 turns (2026-12-31, Day 6) ---------- */
   var topics = [
     {
-      name: "아침 해운대 산책", en: "Morning Beach Walk", cls: "t1", art: "morningBeach",
+      name: "체크아웃 아침", en: "Morning Check-Out", cls: "t1", art: "hotelTall",
       qs: [
-        { en: "Shall we take a walk?", ko: "우리 산책할까?", audio: "audio/q1_1.mp3", choices: [
+        { en: "Time to check out!", ko: "이제 체크아웃할 시간이야!", audio: "audio/q1_1.mp3", choices: [
           { en: "Okay, let's go!", ko: "응, 가자!", audio: "audio/a_okay_lets_go.mp3", art: "letsGo" },
-          { en: "No, let's wait!", ko: "아니, 조금 있다가!", audio: "audio/a_no_lets_wait.mp3", art: "waitMinute" }
+          { en: "Wait a minute!", ko: "잠깐만요!", audio: "audio/a_wait_a_minute.mp3", art: "waitMinute" }
         ]},
-        { en: "What can you see?", ko: "뭐가 보여?", audio: "audio/q1_2.mp3", choices: [
-          { en: "Seagulls!", ko: "갈매기!", audio: "audio/a_seagulls.mp3", art: "seagull" },
-          { en: "The sea!", ko: "바다!", audio: "audio/a_the_sea.mp3", art: "bigWave" }
+        { en: "Did you pack everything?", ko: "짐 다 챙겼어?", audio: "audio/q1_2.mp3", choices: [
+          { en: "Yes, all done!", ko: "응, 다 했어!", audio: "audio/a_yes_all_done.mp3", art: "bag" },
+          { en: "Not yet!", ko: "아직이야!", audio: "audio/a_not_yet.mp3", art: "hourglass" }
         ]},
-        { en: "Do you like the beach?", ko: "바다 좋아?", audio: "audio/q1_3.mp3", choices: [
-          { en: "Yes, I love it!", ko: "응, 정말 좋아!", audio: "audio/a_yes_i_love_it.mp3", art: "heart" },
-          { en: "No, it's cold!", ko: "아니, 추워!", audio: "audio/a_no_its_cold.mp3", art: "cold" }
+        { en: "Say bye-bye to Busan!", ko: "부산에 인사해!", audio: "audio/q1_3.mp3", choices: [
+          { en: "Bye-bye, Busan!", ko: "안녕, 부산!", audio: "audio/a_bye_bye_busan.mp3", art: "bigWave" },
+          { en: "See you again!", ko: "또 만나!", audio: "audio/a_see_you_again.mp3", art: "heart" }
         ]}
       ]
     },
     {
-      name: "맛있는 고기 점심", en: "Yummy BBQ Lunch", cls: "t2", art: "bbqLunch",
+      name: "빵집 아침 간식", en: "Bakery Morning", cls: "t2", art: "bakeryBag",
       qs: [
-        { en: "What shall we eat for lunch?", ko: "점심 뭐 먹을까?", audio: "audio/q2_1.mp3", choices: [
-          { en: "Meat, please!", ko: "고기 주세요!", audio: "audio/a_meat_please.mp3", art: "meat" },
-          { en: "Fish, please!", ko: "생선 주세요!", audio: "audio/a_fish_please.mp3", art: "fishGrill" }
+        { en: "What bread do you want?", ko: "무슨 빵 먹을래?", audio: "audio/q2_1.mp3", choices: [
+          { en: "Croissant, please!", ko: "크루아상 주세요!", audio: "audio/a_croissant_please.mp3", art: "bread" },
+          { en: "Milk, please!", ko: "우유 주세요!", audio: "audio/a_milk_please.mp3", art: "milk" }
         ]},
-        { en: "Is the meat yummy?", ko: "고기 맛있어?", audio: "audio/q2_2.mp3", choices: [
-          { en: "It's delicious!", ko: "맛있어!", audio: "audio/a_its_delicious.mp3", art: "yummy" },
-          { en: "So good!", ko: "진짜 맛있어!", audio: "audio/a_so_good.mp3", art: "soGood" }
-        ]},
-        { en: "Are you full?", ko: "배불러?", audio: "audio/q2_3.mp3", choices: [
-          { en: "Yes, I'm full!", ko: "응, 배불러!", audio: "audio/a_yes_im_full.mp3", art: "full" },
-          { en: "More, please!", ko: "더 주세요!", audio: "audio/a_more_please.mp3", art: "morePlate" }
-        ]}
-      ]
-    },
-    {
-      name: "젤라또 디저트", en: "Gelato Time", cls: "t3", art: "gelatoCone",
-      qs: [
-        { en: "Which flavor do you want?", ko: "무슨 맛 먹을래?", audio: "audio/q3_1.mp3", choices: [
-          { en: "Chocolate, please!", ko: "초코 주세요!", audio: "audio/a_chocolate_please.mp3", art: "chocolate" },
-          { en: "Strawberry, please!", ko: "딸기 주세요!", audio: "audio/a_strawberry_please.mp3", art: "strawberry" }
-        ]},
-        { en: "Is it cold?", ko: "차가워?", audio: "audio/q3_2.mp3", choices: [
-          { en: "Yes, so cold!", ko: "응, 엄청 차가워!", audio: "audio/a_yes_so_cold.mp3", art: "cold" },
+        { en: "How does the bread taste?", ko: "빵 어때?", audio: "audio/q2_2.mp3", choices: [
+          { en: "So soft!", ko: "엄청 부드러워!", audio: "audio/a_so_soft.mp3", art: "bread" },
           { en: "So sweet!", ko: "달콤해!", audio: "audio/a_so_sweet.mp3", art: "sweet" }
         ]},
-        { en: "How is your gelato?", ko: "젤라또 어때?", audio: "audio/q3_3.mp3", choices: [
-          { en: "So yummy!", ko: "엄청 맛있어!", audio: "audio/a_so_yummy.mp3", art: "yummy" },
-          { en: "So soft!", ko: "엄청 부드러워!", audio: "audio/a_so_soft.mp3", art: "iceCream" }
+        { en: "Are you ready to go?", ko: "갈 준비 됐어?", audio: "audio/q2_3.mp3", choices: [
+          { en: "Yes, I'm ready!", ko: "응, 준비됐어!", audio: "audio/a_yes_im_ready.mp3", art: "ready" },
+          { en: "One more bite!", ko: "한 입만 더!", audio: "audio/a_one_more_bite.mp3", art: "morePlate" }
         ]}
       ]
     },
     {
-      name: "스파·물놀이", en: "Spa & Pool Time", cls: "t4", art: "spaPool",
+      name: "과학관 탐험!", en: "Science Fun!", cls: "t3", art: "scienceMuseum",
       qs: [
-        { en: "Do you want to swim?", ko: "수영할래?", audio: "audio/q4_1.mp3", choices: [
-          { en: "Yes, let's swim!", ko: "응, 수영하자!", audio: "audio/a_yes_lets_swim.mp3", art: "swimKid" },
-          { en: "A little scared!", ko: "조금 무서워!", audio: "audio/a_a_little_scared.mp3", art: "scared" }
+        { en: "What do you want to see?", ko: "뭐 보고 싶어?", audio: "audio/q3_1.mp3", choices: [
+          { en: "Robots!", ko: "로봇!", audio: "audio/a_robots.mp3", art: "robot" },
+          { en: "Dinosaurs!", ko: "공룡!", audio: "audio/a_dinosaurs.mp3", art: "dino" }
         ]},
-        { en: "How is the water?", ko: "물 어때?", audio: "audio/q4_2.mp3", choices: [
-          { en: "So warm!", ko: "따뜻해!", audio: "audio/a_so_warm.mp3", art: "warmSteam" },
-          { en: "So cool!", ko: "시원해!", audio: "audio/a_so_cool.mp3", art: "coolSplash" }
+        { en: "Can you push the button?", ko: "버튼 눌러 볼래?", audio: "audio/q3_2.mp3", choices: [
+          { en: "Yes, I can!", ko: "응, 할 수 있어!", audio: "audio/a_yes_i_can.mp3", art: "yes" },
+          { en: "Look, it lights up!", ko: "봐, 불이 켜져!", audio: "audio/a_look_it_lights_up.mp3", art: "sparkle" }
         ]},
-        { en: "Time to get out?", ko: "이제 나올 시간이야?", audio: "audio/q4_3.mp3", choices: [
-          { en: "No, one more time!", ko: "아니, 한 번 더!", audio: "audio/a_no_one_more_time.mp3", art: "oneMore" },
-          { en: "Okay, all done!", ko: "응, 다 했어!", audio: "audio/a_okay_all_done.mp3", art: "yes" }
+        { en: "Is science fun?", ko: "과학 재밌어?", audio: "audio/q3_3.mp3", choices: [
+          { en: "Yes, so fun!", ko: "응, 엄청 재밌어!", audio: "audio/a_yes_so_fun.mp3", art: "excited" },
+          { en: "So cool!", ko: "멋져!", audio: "audio/a_so_cool.mp3", art: "scienceMini" }
         ]}
       ]
     },
     {
-      name: "수건 양머리", en: "Sheep Towel Hat", cls: "t5", art: "towelSheep",
+      name: "연화리 생선구이", en: "Fish Grill Lunch", cls: "t4", art: "restaurant",
       qs: [
-        { en: "Look at your towel!", ko: "네 수건 좀 봐!", audio: "audio/q5_1.mp3", choices: [
-          { en: "Like a sheep!", ko: "양 같아!", audio: "audio/a_like_a_sheep.mp3", art: "sheepMini" },
-          { en: "So funny!", ko: "너무 웃겨!", audio: "audio/a_so_funny.mp3", art: "excited" }
+        { en: "Do you like grilled fish?", ko: "생선구이 좋아?", audio: "audio/q4_1.mp3", choices: [
+          { en: "Fish, please!", ko: "생선 주세요!", audio: "audio/a_fish_please.mp3", art: "fishGrill" },
+          { en: "More rice, please!", ko: "밥 더 주세요!", audio: "audio/a_more_rice_please.mp3", art: "morePlate" }
         ]},
-        { en: "Do you want a sheep hat?", ko: "양 모자 해 볼래?", audio: "audio/q5_2.mp3", choices: [
-          { en: "Yes, please!", ko: "응, 해 볼래!", audio: "audio/a_yes_please.mp3", art: "yes" },
-          { en: "No, thank you!", ko: "아니, 괜찮아!", audio: "audio/a_no_thank_you.mp3", art: "no" }
-        ]},
-        { en: "Is it hot in here?", ko: "여기 뜨거워?", audio: "audio/q5_3.mp3", choices: [
-          { en: "So hot!", ko: "엄청 뜨거워!", audio: "audio/a_so_hot.mp3", art: "hotFace" },
+        { en: "Is it hot?", ko: "뜨거워?", audio: "audio/q4_2.mp3", choices: [
+          { en: "Yes, blow on it!", ko: "응, 호 불어줘!", audio: "audio/a_yes_blow_on_it.mp3", art: "warmSteam" },
           { en: "Just right!", ko: "딱 좋아!", audio: "audio/a_just_right.mp3", art: "justRight" }
+        ]},
+        { en: "Did you eat well?", ko: "잘 먹었어?", audio: "audio/q4_3.mp3", choices: [
+          { en: "Yes, I'm full!", ko: "응, 배불러!", audio: "audio/a_yes_im_full.mp3", art: "full" },
+          { en: "It's delicious!", ko: "맛있어!", audio: "audio/a_its_delicious.mp3", art: "yummy" }
         ]}
       ]
     },
     {
-      name: "사진 찍기", en: "Say Cheese!", cls: "t6", art: "photoTime",
+      name: "대전으로 출발!", en: "Drive to Daejeon", cls: "t5", art: "carTrip",
       qs: [
-        { en: "Let's take a photo!", ko: "사진 찍자!", audio: "audio/q6_1.mp3", choices: [
-          { en: "Say cheese!", ko: "치즈!", audio: "audio/a_say_cheese.mp3", art: "cameraMini" },
-          { en: "One, two, three!", ko: "하나, 둘, 셋!", audio: "audio/a_one_two_three.mp3", art: "numThree" }
+        { en: "Put on your seatbelt!", ko: "안전벨트 매자!", audio: "audio/q5_1.mp3", choices: [
+          { en: "Click! All set!", ko: "딸깍! 다 맸어!", audio: "audio/a_click_all_set.mp3", art: "car" },
+          { en: "Help me, please!", ko: "도와주세요!", audio: "audio/a_help_me_please.mp3", art: "dad" }
         ]},
-        { en: "Are you looking at the camera?", ko: "카메라 보고 있어?", audio: "audio/q6_2.mp3", choices: [
-          { en: "Yes, big smile!", ko: "응, 활짝 웃어!", audio: "audio/a_yes_big_smile.mp3", art: "bigSmile" },
-          { en: "No, I'm shy!", ko: "아니, 부끄러워!", audio: "audio/a_no_im_shy.mp3", art: "shyFace" }
+        { en: "What do you see outside?", ko: "창밖에 뭐가 보여?", audio: "audio/q5_2.mp3", choices: [
+          { en: "Mountains!", ko: "산!", audio: "audio/a_mountains.mp3", art: "mountain" },
+          { en: "Big trucks!", ko: "큰 트럭!", audio: "audio/a_big_trucks.mp3", art: "longPath" }
         ]},
-        { en: "Look at the photo!", ko: "사진 좀 봐!", audio: "audio/q6_3.mp3", choices: [
-          { en: "It's so pretty!", ko: "너무 예뻐!", audio: "audio/a_its_so_pretty.mp3", art: "sparkle" },
-          { en: "It's cute!", ko: "귀여워!", audio: "audio/a_its_cute.mp3", art: "heart" }
+        { en: "Are you sleepy?", ko: "졸려?", audio: "audio/q5_3.mp3", choices: [
+          { en: "Yes, a little.", ko: "응, 조금.", audio: "audio/a_yes_a_little.mp3", art: "sleepy" },
+          { en: "No, I'm awake!", ko: "아니, 안 졸려!", audio: "audio/a_no_im_awake.mp3", art: "awake" }
         ]}
       ]
     },
     {
-      name: "기념품·선물", en: "Pick a Gift", cls: "t7", art: "giftShop",
+      name: "할머니 댁 도착!", en: "Grandma's House", cls: "t6", art: "home",
       qs: [
-        { en: "What do you want to buy?", ko: "뭐 사고 싶어?", audio: "audio/q7_1.mp3", choices: [
-          { en: "A whale toy!", ko: "고래 인형!", audio: "audio/a_a_whale_toy.mp3", art: "whale" },
-          { en: "Snacks, please!", ko: "간식 주세요!", audio: "audio/a_snacks_please.mp3", art: "hotdog" }
+        { en: "Who is at the door?", ko: "문 앞에 누구 계셔?", audio: "audio/q6_1.mp3", choices: [
+          { en: "Grandma!", ko: "할머니!", audio: "audio/a_grandma.mp3", art: "grandma" },
+          { en: "Grandpa!", ko: "할아버지!", audio: "audio/a_grandpa.mp3", art: "dad" }
         ]},
-        { en: "Who is this gift for?", ko: "이 선물 누구 거야?", audio: "audio/q7_2.mp3", choices: [
-          { en: "For Grandma!", ko: "할머니 거야!", audio: "audio/a_for_grandma.mp3", art: "grandma" },
-          { en: "For Mommy!", ko: "엄마 거야!", audio: "audio/a_for_mommy.mp3", art: "mom" }
+        { en: "Give Grandma a hug!", ko: "할머니 꼭 안아 드려!", audio: "audio/q6_2.mp3", choices: [
+          { en: "Big hug!", ko: "꼭 안아!", audio: "audio/a_big_hug.mp3", art: "hug" },
+          { en: "I missed you!", ko: "보고 싶었어요!", audio: "audio/a_i_missed_you.mp3", art: "heart" }
         ]},
-        { en: "Do you like the gift?", ko: "선물 마음에 들어?", audio: "audio/q7_3.mp3", choices: [
-          { en: "Yes, so happy!", ko: "응, 너무 행복해!", audio: "audio/a_yes_so_happy.mp3", art: "sunhappy" },
-          { en: "It's so pretty!", ko: "너무 예뻐!", audio: "audio/a_its_so_pretty.mp3", art: "sparkle" }
+        { en: "How is it inside?", ko: "집 안 어때?", audio: "audio/q6_3.mp3", choices: [
+          { en: "So warm!", ko: "따뜻해!", audio: "audio/a_so_warm.mp3", art: "warmSteam" },
+          { en: "So happy!", ko: "너무 행복해!", audio: "audio/a_so_happy.mp3", art: "sunhappy" }
         ]}
       ]
     },
     {
-      name: "내일 과학관·새해 인사", en: "Museum & New Year", cls: "t8", art: "scienceMuseum",
+      name: "2026 안녕!", en: "Bye-Bye 2026!", cls: "t7", art: "calendar",
       qs: [
-        { en: "Where do we go tomorrow?", ko: "내일 어디 가?", audio: "audio/q8_1.mp3", choices: [
-          { en: "The science museum!", ko: "과학관!", audio: "audio/a_the_science_museum.mp3", art: "scienceMini" },
-          { en: "Grandma's house!", ko: "할머니 집!", audio: "audio/a_grandmas_house.mp3", art: "home" }
+        { en: "Today is the last day!", ko: "오늘이 올해 마지막 날이야!", audio: "audio/q7_1.mp3", choices: [
+          { en: "Bye-bye, 2026!", ko: "안녕, 2026!", audio: "audio/a_bye_bye_2026.mp3", art: "wave" },
+          { en: "Thank you, 2026!", ko: "고마워, 2026!", audio: "audio/a_thank_you_2026.mp3", art: "heart" }
         ]},
-        { en: "What do you say for the new year?", ko: "새해에는 뭐라고 할까?", audio: "audio/q8_2.mp3", choices: [
-          { en: "Happy New Year!", ko: "새해 복 많이 받으세요!", audio: "audio/a_happy_new_year.mp3", art: "newYear" },
-          { en: "Happy birthday!", ko: "생일 축하해!", audio: "audio/a_happy_birthday.mp3", art: "cake" }
+        { en: "What was fun this year?", ko: "올해 뭐가 제일 재밌었어?", audio: "audio/q7_2.mp3", choices: [
+          { en: "The beach trip!", ko: "바다 여행!", audio: "audio/a_the_beach_trip.mp3", art: "beachDay" },
+          { en: "Playing together!", ko: "같이 논 거!", audio: "audio/a_playing_together.mp3", art: "blocks" }
         ]},
-        { en: "Are you excited for tomorrow?", ko: "내일이 기대돼?", audio: "audio/q8_3.mp3", choices: [
+        { en: "Ready for 2027?", ko: "2027년 준비됐어?", audio: "audio/q7_3.mp3", choices: [
           { en: "Yes, so excited!", ko: "응, 엄청 기대돼!", audio: "audio/a_yes_so_excited.mp3", art: "excited" },
-          { en: "A little sad!", ko: "조금 슬퍼!", audio: "audio/a_a_little_sad.mp3", art: "sadFace" }
+          { en: "Happy New Year!", ko: "새해 복 많이 받으세요!", audio: "audio/a_happy_new_year.mp3", art: "newYear" }
+        ]}
+      ]
+    },
+    {
+      name: "새해 소원 빌기", en: "New Year Wishes", cls: "t8", art: "cozyNight",
+      qs: [
+        { en: "Make a wish tonight!", ko: "오늘 밤 소원 빌어 봐!", audio: "audio/q8_1.mp3", choices: [
+          { en: "Be healthy!", ko: "건강하게!", audio: "audio/a_be_healthy.mp3", art: "cleanHand" },
+          { en: "Be happy!", ko: "행복하게!", audio: "audio/a_be_happy.mp3", art: "bigSmile" }
+        ]},
+        { en: "It's cold tomorrow!", ko: "내일은 아주 춥대!", audio: "audio/q8_2.mp3", choices: [
+          { en: "Wear a coat!", ko: "외투 입어!", audio: "audio/a_wear_a_coat.mp3", art: "coat" },
+          { en: "Wear gloves!", ko: "장갑 껴!", audio: "audio/a_wear_gloves.mp3", art: "gloves" }
+        ]},
+        { en: "Good night, everyone!", ko: "모두 잘 자!", audio: "audio/q8_3.mp3", choices: [
+          { en: "Good night!", ko: "잘 자!", audio: "audio/a_good_night.mp3", art: "moon" },
+          { en: "Sweet dreams!", ko: "좋은 꿈 꿔!", audio: "audio/a_sweet_dreams.mp3", art: "dream" }
         ]}
       ]
     }
