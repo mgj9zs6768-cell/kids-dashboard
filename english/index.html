@@ -375,7 +375,7 @@ button{
   <section id="home" class="screen">
     <header class="page-head">
       <h1 class="page-title">유주·유현 영어 놀이터</h1>
-      <p class="page-date" id="dateLabel">1월 1일 금요일</p>
+      <p class="page-date" id="dateLabel">1월 2일 토요일</p>
     </header>
 
     <div class="home-layout">
@@ -476,10 +476,10 @@ button{
     get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
     set: function(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} }
   };
-  /* 2027-01-01 (Fri, Day 7): date-scoped star keys (eng_topic_1_0101 ... eng_topic_8_0101)
-     so every day starts with 24 fresh stars. Older eng_topic_1..8 and eng_topic_*_1228/_1229/_1230/_1231 values are left untouched,
+  /* 2027-01-02 (Sat, Day 8): date-scoped star keys (eng_topic_1_0102 ... eng_topic_8_0102)
+     so every day starts with 24 fresh stars. Older eng_topic_1..8 and eng_topic_*_1228/_1229/_1230/_1231/_0101 values are left untouched,
      and eng_hint_on stays the shared hint toggle. */
-  var DAY_TAG = "0101";
+  var DAY_TAG = "0102";
   var KEYS = {
     topic: function(i){ return "eng_topic_" + (i + 1) + "_" + DAY_TAG; },
     hint: "eng_hint_on"
@@ -2261,143 +2261,412 @@ button{
       '<circle cx="11" cy="13" r="1.6" fill="#FFF3B0"/><circle cx="38" cy="10" r="1.4" fill="#FFF3B0"/><circle cx="40" cy="28" r="1.8" fill="#FFF3B0"/><circle cx="9" cy="32" r="1.4" fill="#FFF3B0"/><circle cx="30" cy="36" r="1.6" fill="#FFF3B0"/><circle cx="15" cy="39" r="1.2" fill="#FFF3B0"/>' +
       '<path d="M36 32 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1 z" fill="#FFE27A"/>' +
       '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 1 · Cozy Saturday ---------- */
+    satMorning: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#FFF3D6" stroke="#E6CA6C" stroke-width="3.4"/>' +
+      '<rect x="24" y="20" width="42" height="38" rx="9" fill="#DDF1FF" stroke="#7FB8DE" stroke-width="3"/>' +
+      '<circle cx="53" cy="37" r="8" fill="#FFE27A" stroke="#E0A100" stroke-width="2.4"/>' +
+      '<g stroke="#E5A100" stroke-width="2.2" stroke-linecap="round"><path d="M53 25 v-2.6 M41 31 l-2 -1.6 M65 31 l2 -1.6 M40 44 h-2.8 M66 44 h2.8"/></g>' +
+      '<path d="M45 20 v38 M24 39 h42" stroke="#7FB8DE" stroke-width="2.2"/>' +
+      '<circle cx="86" cy="68" r="18" fill="#FFFFFF" stroke="#4E9BC8" stroke-width="3.2"/>' +
+      '<path d="M86 68 V56 M86 68 L95 73" stroke="#0E3A57" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<circle cx="86" cy="68" r="2.4" fill="#E5484D"/>' +
+      '<path d="M70 55 a18 18 0 0 1 9 -6 l3 6 z M102 55 a18 18 0 0 0 -9 -6 l-3 6 z" fill="#FFD23F" stroke="#D9A400" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<rect x="14" y="86" width="62" height="16" rx="7" fill="#FF9FBE" stroke="#E0608A" stroke-width="2.8"/>' +
+      '<rect x="12" y="78" width="20" height="12" rx="5" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2.4"/>' +
+      '<path d="M34 78 q18 -6 40 0" fill="none" stroke="#E0608A" stroke-width="2.2" opacity=".6"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 2 · Pancake Brunch ---------- */
+    pancakeStack: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#FFF0E0" stroke="#F2C894" stroke-width="3.4"/>' +
+      '<ellipse cx="60" cy="94" rx="42" ry="10" fill="#FFFFFF" stroke="#E0C07A" stroke-width="3"/>' +
+      '<ellipse cx="60" cy="82" rx="36" ry="11" fill="#E7B36B" stroke="#B07C3E" stroke-width="3"/>' +
+      '<ellipse cx="60" cy="70" rx="32" ry="10" fill="#EDBE7C" stroke="#B07C3E" stroke-width="3"/>' +
+      '<ellipse cx="60" cy="59" rx="27" ry="9" fill="#F2C98D" stroke="#B07C3E" stroke-width="3"/>' +
+      '<path d="M40 58 q4 14 20 14 q16 0 20 -14 q-6 6 -20 6 q-14 0 -20 -6 z" fill="#E9A23B" stroke="#B06E1E" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<rect x="50" y="39" width="20" height="14" rx="4" fill="#FFE27A" stroke="#E0A100" stroke-width="2.6" transform="rotate(-8 60 46)"/>' +
+      '<circle cx="44" cy="70" r="4.4" fill="#E5484D" stroke="#B83236" stroke-width="1.8"/><circle cx="74" cy="66" r="4.4" fill="#E5484D" stroke="#B83236" stroke-width="1.8"/>' +
+      '<path d="M22 34 q5 6 0 12 M98 28 q5 6 0 12" fill="none" stroke="#B9C6D2" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M28 24 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 z" fill="#FFC531" stroke="#E0A100" stroke-width="1.2"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 3 · Helping at Home ---------- */
+    laundryHelp: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#E2F5FF" stroke="#A1D1DF" stroke-width="3.4"/>' +
+      '<rect x="30" y="38" width="26" height="22" rx="6" fill="#FF9FBE" stroke="#E0608A" stroke-width="2.8"/>' +
+      '<rect x="50" y="30" width="26" height="30" rx="6" fill="#BFE8F5" stroke="#4E9BC8" stroke-width="2.8"/>' +
+      '<rect x="70" y="40" width="24" height="20" rx="6" fill="#FFE27A" stroke="#E0A100" stroke-width="2.8"/>' +
+      '<path d="M30 60 H90 L83 96 Q82 102 75 102 H45 Q38 102 37 96 Z" fill="#E7B36B" stroke="#B07C3E" stroke-width="3.2" stroke-linejoin="round"/>' +
+      '<path d="M36 72 H84 M34 84 H86 M38 95 H82" stroke="#C99B58" stroke-width="2.4" opacity=".8"/>' +
+      '<path d="M42 62 v6 M52 62 v6 M60 62 v6 M68 62 v6 M78 62 v6" stroke="#B07C3E" stroke-width="2.4"/>' +
+      '<path d="M22 24 l2 4.6 4.6 2 -4.6 2 -2 4.6 -2 -4.6 -4.6 -2 4.6 -2 z" fill="#FFC531" stroke="#E0A100" stroke-width="1.2"/>' +
+      '<circle cx="96" cy="24" r="5" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2.2"/><circle cx="103" cy="35" r="3.2" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 4 · Block Play ---------- */
+    blockTower: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#EAE2FF" stroke="#C5B4EF" stroke-width="3.4"/>' +
+      '<rect x="24" y="76" width="72" height="24" rx="7" fill="#FF9F6B" stroke="#D4703C" stroke-width="3.2"/>' +
+      '<rect x="32" y="52" width="56" height="24" rx="7" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="3.2"/>' +
+      '<rect x="42" y="30" width="36" height="22" rx="7" fill="#FFD23F" stroke="#D9A400" stroke-width="3.2"/>' +
+      '<path d="M50 30 q10 -16 20 0 z" fill="#FF8FB5" stroke="#E0608A" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<text x="60" y="42" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="15" fill="#FFFFFF">A</text>' +
+      '<text x="60" y="65" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="15" fill="#FFFFFF">B</text>' +
+      '<text x="60" y="89" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="15" fill="#FFFFFF">C</text>' +
+      '<path d="M22 24 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 z" fill="#FFC531" stroke="#E0A100" stroke-width="1.2"/>' +
+      '<path d="M98 22 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4 z" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '<circle cx="98" cy="98" r="3.4" fill="#FF8FB5" opacity=".8"/><circle cx="20" cy="66" r="2.8" fill="#7CC4EC" opacity=".8"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 5 · Drawing Time ---------- */
+    drawingArt: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#E2F5D7" stroke="#BDDFA8" stroke-width="3.4"/>' +
+      '<g transform="rotate(-6 58 62)">' +
+        '<rect x="22" y="30" width="72" height="66" rx="6" fill="#FFFDF6" stroke="#E0C07A" stroke-width="3"/>' +
+        '<path d="M32 76 q14 -36 28 0" fill="none" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M40 76 q10 -25 20 0" fill="none" stroke="#FFC531" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M48 76 q6 -15 12 0" fill="none" stroke="#5FA8E0" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="72" cy="46" r="6" fill="#FFD23F" stroke="#E0A100" stroke-width="2.4"/>' +
+      '</g>' +
+      '<g transform="rotate(34 94 90)">' +
+        '<rect x="89" y="66" width="10" height="32" rx="4" fill="#E5484D" stroke="#B83236" stroke-width="2.4"/>' +
+        '<path d="M89 73 h10" stroke="#FFF6DC" stroke-width="2.4"/>' +
+        '<path d="M89.6 98 l4.4 9 l4.4 -9 z" fill="#FF9F6B" stroke="#B83236" stroke-width="2" stroke-linejoin="round"/>' +
+      '</g>' +
+      '<path d="M20 92 l1.6 3.8 3.8 1.6 -3.8 1.6 -1.6 3.8 -1.6 -3.8 -3.8 -1.6 3.8 -1.6 z" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 6 · Winter Park ---------- */
+    winterPark: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#DDF1FF" stroke="#7FB8DE" stroke-width="3.4"/>' +
+      '<circle cx="30" cy="28" r="10" fill="#FFE27A" stroke="#E0A100" stroke-width="2.8"/>' +
+      '<g stroke="#E5A100" stroke-width="2.4" stroke-linecap="round"><path d="M30 13 v-3 M15 28 h-3 M18 16 l-2 -2 M42 16 l2 -2"/></g>' +
+      '<rect x="60" y="66" width="8" height="24" rx="3" fill="#B07C3E" stroke="#8E5E1E" stroke-width="2.4"/>' +
+      '<path d="M64 44 L92 78 H36 Z" fill="#7FCC72" stroke="#5FA650" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M64 26 L86 56 H42 Z" fill="#8ED47F" stroke="#5FA650" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M64 26 L71.5 38 q-7.5 4 -15 0 Z" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="92" cy="66" r="6" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2.2"/>' +
+      '<rect x="24" y="76" width="6" height="14" rx="2.4" fill="#B07C3E" stroke="#8E5E1E" stroke-width="2"/>' +
+      '<path d="M27 56 L38 78 H16 Z" fill="#A8E6C1" stroke="#5FA650" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M27 56 L32 65 q-5 2.6 -10 0 Z" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M10 92 q14 -8 30 -3 q14 -6 30 0 q14 -5 30 1 V100 q0 8 -8 8 H18 q-8 0 -8 -8 z" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="3"/>' +
+      '<circle cx="100" cy="30" r="2.2" fill="#7CC4EC"/><circle cx="90" cy="42" r="1.8" fill="#7CC4EC"/><circle cx="102" cy="50" r="1.6" fill="#7CC4EC"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 7 · Bubble Bath ---------- */
+    bubbleBath: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#DDF1FF" stroke="#7CC4EC" stroke-width="3.4"/>' +
+      '<rect x="16" y="58" width="88" height="38" rx="18" fill="#FFFFFF" stroke="#4E9BC8" stroke-width="3.4"/>' +
+      '<path d="M24 74 q8 -5 16 0 t16 0 t16 0 t16 0 t12 0" fill="none" stroke="#7CC4EC" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M24 86 q8 -4 16 0 t16 0 t16 0 t16 0 t12 0" fill="none" stroke="#BFE8F5" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="34" cy="46" r="12" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2.8"/>' +
+      '<circle cx="54" cy="34" r="9" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2.6"/>' +
+      '<circle cx="70" cy="46" r="7" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2.4"/>' +
+      '<path d="M28 43 q3 -5 8 -6" fill="none" stroke="#CDE9FF" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="90" cy="50" r="8" fill="#FFE27A" stroke="#D9A400" stroke-width="2.6"/>' +
+      '<circle cx="95" cy="41" r="5.4" fill="#FFE27A" stroke="#D9A400" stroke-width="2.2"/>' +
+      '<path d="M99 41 l6 2 -6 2.4 z" fill="#FF9F6B" stroke="#D4703C" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<circle cx="94" cy="40" r="1.3" fill="#3B2C17"/>' +
+      '<rect x="26" y="96" width="10" height="8" rx="3" fill="#9FC3DE"/><rect x="84" y="96" width="10" height="8" rx="3" fill="#9FC3DE"/>' +
+      '<path d="M100 18 l1.6 3.8 3.8 1.6 -3.8 1.6 -1.6 3.8 -1.6 -3.8 -3.8 -1.6 3.8 -1.6 z" fill="#FFC531" stroke="#E0A100" stroke-width="1"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — Topic 8 · Story & Movie Night ---------- */
+    storyNight: '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="8" width="104" height="104" rx="26" fill="#2E4566" stroke="#4E6E96" stroke-width="3.4"/>' +
+      '<path d="M86 24 A12 12 0 1 0 100 40 A8.8 8.8 0 0 1 86 24 Z" fill="#FFE27A" stroke="#E0A100" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="30" cy="26" r="2.2" fill="#FFD23F"/><circle cx="46" cy="36" r="1.8" fill="#FFD23F"/><circle cx="24" cy="44" r="1.6" fill="#FFD23F"/><circle cx="58" cy="22" r="1.8" fill="#FFD23F"/>' +
+      '<path d="M112 20 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 z" fill="#FFE27A"/>' +
+      '<path d="M18 62 q22 -8 42 -2 q20 -6 42 2 v30 q-22 -6 -42 0 q-20 -6 -42 0 z" fill="#FFFDF6" stroke="#E0C07A" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M60 60 v32" stroke="#E0C07A" stroke-width="2.6"/>' +
+      '<path d="M26 70 q14 -4 26 -1 M26 78 q14 -4 26 -1 M68 69 q14 -3 26 1 M68 77 q14 -3 26 1" fill="none" stroke="#C9B48A" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M52 56 l3.6 1.8 3.6 -1.8 v6 l-3.6 1.8 -3.6 -1.8 z" fill="#E5484D" stroke="#B83236" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M18 100 q20 -5 42 0 q22 -5 42 0" fill="none" stroke="#4E6E96" stroke-width="2.4" opacity=".6"/>' +
+      '</svg>',
+
+    /* ---------- Day 8 (01/02) — choice tiles ---------- */
+    pancakeMini: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#FFF0E0" stroke="#E6CA6C" stroke-width="2.4"/>' +
+      '<ellipse cx="24" cy="37" rx="17" ry="4.4" fill="#FFFFFF" stroke="#E0C07A" stroke-width="2.2"/>' +
+      '<ellipse cx="24" cy="30" rx="14" ry="5" fill="#E7B36B" stroke="#B07C3E" stroke-width="2.2"/>' +
+      '<ellipse cx="24" cy="22" rx="12" ry="4.6" fill="#F2C98D" stroke="#B07C3E" stroke-width="2.2"/>' +
+      '<path d="M16 21 q2 7 8 7 q6 0 8 -7 q-4 3 -8 3 q-4 0 -8 -3 z" fill="#E9A23B" stroke="#B06E1E" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<rect x="20" y="12" width="8" height="6" rx="2" fill="#FFE27A" stroke="#E0A100" stroke-width="1.8" transform="rotate(-8 24 15)"/>' +
+      '</svg>',
+
+    toast: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#FFF0E0" stroke="#E6CA6C" stroke-width="2.4"/>' +
+      '<rect x="9" y="10" width="30" height="30" rx="8" fill="#E0A85C" stroke="#B07C3E" stroke-width="2.6"/>' +
+      '<rect x="14" y="15" width="20" height="20" rx="5" fill="#F8E2B8" stroke="#D9B06A" stroke-width="1.8"/>' +
+      '<rect x="20" y="21" width="8" height="7" rx="2" fill="#FFE27A" stroke="#E0A100" stroke-width="1.6"/>' +
+      '</svg>',
+
+    honey: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#FFF3D6" stroke="#E6CA6C" stroke-width="2.4"/>' +
+      '<rect x="13" y="17" width="22" height="24" rx="6" fill="#FFC531" stroke="#D18C00" stroke-width="2.4"/>' +
+      '<rect x="11" y="12" width="26" height="7" rx="3" fill="#E9A23B" stroke="#B06E1E" stroke-width="2"/>' +
+      '<path d="M30 12 L38 5" stroke="#B07C3E" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M30 18 q0 6 3 6 q3 0 3 -6" fill="#FFC531" stroke="#D18C00" stroke-width="1.8"/>' +
+      '<rect x="17" y="25" width="14" height="8" rx="2.4" fill="#FFF6DC" stroke="#D18C00" stroke-width="1.4"/>' +
+      '</svg>',
+
+    sock: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#E2F5FF" stroke="#A1D1DF" stroke-width="2.4"/>' +
+      '<path d="M18 8 H32 V26 Q32 30 28 33 L22 38 Q17 42 12 38 Q8 34 12 29 L18 24 Z" fill="#FF9FBE" stroke="#E0608A" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<rect x="17" y="7" width="16" height="6" rx="2" fill="#FFFFFF" stroke="#E0608A" stroke-width="1.8"/>' +
+      '<path d="M18 21 h14" stroke="#FFFFFF" stroke-width="2.4" opacity=".8"/>' +
+      '<path d="M8 34 l-2 2 M11 38 l-1 2" stroke="#7CC4EC" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    toyBox: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#E2F5FF" stroke="#A1D1DF" stroke-width="2.4"/>' +
+      '<rect x="14" y="11" width="9" height="9" rx="2.4" fill="#FF9F6B" stroke="#D4703C" stroke-width="2"/>' +
+      '<rect x="24" y="9" width="9" height="9" rx="2.4" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="2"/>' +
+      '<rect x="9" y="24" width="30" height="17" rx="4" fill="#E7B36B" stroke="#B07C3E" stroke-width="2.4"/>' +
+      '<rect x="7" y="19" width="34" height="8" rx="3" fill="#F2C98D" stroke="#B07C3E" stroke-width="2.4"/>' +
+      '<text x="24" y="33" text-anchor="middle" dominant-baseline="central" font-family="Jua, Pretendard, sans-serif" font-size="9" fill="#FFFFFF">TOYS</text>' +
+      '</svg>',
+
+    shelf: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#FFF3D6" stroke="#E6CA6C" stroke-width="2.4"/>' +
+      '<rect x="7" y="15" width="34" height="4.4" rx="2" fill="#C88E38" stroke="#9A6431" stroke-width="1.8"/>' +
+      '<rect x="7" y="30" width="34" height="4.4" rx="2" fill="#C88E38" stroke="#9A6431" stroke-width="1.8"/>' +
+      '<rect x="10" y="7" width="6" height="8" rx="1.6" fill="#FF9FBE" stroke="#E0608A" stroke-width="1.6"/>' +
+      '<rect x="17" y="8" width="6" height="7" rx="1.6" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="1.6"/>' +
+      '<rect x="24" y="7" width="6" height="8" rx="1.6" fill="#FFD23F" stroke="#D9A400" stroke-width="1.6"/>' +
+      '<circle cx="35" cy="11.5" r="4" fill="#8ED47F" stroke="#5FA650" stroke-width="1.6"/>' +
+      '<rect x="11" y="21" width="14" height="9" rx="2" fill="#FFD9A8" stroke="#C88E38" stroke-width="1.6"/>' +
+      '<circle cx="33" cy="26" r="4.4" fill="#FF9F6B" stroke="#D4703C" stroke-width="1.6"/>' +
+      '<rect x="10" y="35" width="28" height="3" rx="1.5" fill="#E7B36B"/>' +
+      '</svg>',
+
+    castle: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#EAE2FF" stroke="#C5B4EF" stroke-width="2.4"/>' +
+      '<rect x="9" y="24" width="30" height="16" rx="2" fill="#F2D49B" stroke="#B07C3E" stroke-width="2.2"/>' +
+      '<rect x="6" y="17" width="10" height="23" rx="2" fill="#F2D49B" stroke="#B07C3E" stroke-width="2.2"/>' +
+      '<rect x="32" y="17" width="10" height="23" rx="2" fill="#F2D49B" stroke="#B07C3E" stroke-width="2.2"/>' +
+      '<path d="M6 17 l5 -6 l5 6 z M32 17 l5 -6 l5 6 z" fill="#FF9FBE" stroke="#E0608A" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M20 40 V31 q0 -5 4 -5 q4 0 4 5 V40 z" fill="#B07C3E" stroke="#8E5E1E" stroke-width="1.8"/>' +
+      '<path d="M14 22 v-4 M19 22 v-4 M24 22 v-4 M29 22 v-4 M34 22 v-4" stroke="#B07C3E" stroke-width="2"/>' +
+      '<path d="M37 11 V5 l5 1.6 -5 1.8" fill="#FFD23F" stroke="#D9A400" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '</svg>',
+
+    rainbow: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#E2F5FF" stroke="#A1D1DF" stroke-width="2.4"/>' +
+      '<path d="M8 36 a16 16 0 0 1 32 0" fill="none" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M12 36 a12 12 0 0 1 24 0" fill="none" stroke="#FFC531" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M16 36 a8 8 0 0 1 16 0" fill="none" stroke="#5FA8E0" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="8.6" cy="37" r="3.8" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="1.8"/>' +
+      '<circle cx="39.4" cy="37" r="3.8" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="1.8"/>' +
+      '</svg>',
+
+    redCrayon: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#FFE6EC" stroke="#F2B3C4" stroke-width="2.4"/>' +
+      '<g transform="rotate(40 24 24)">' +
+        '<rect x="19" y="8" width="10" height="24" rx="3" fill="#E5484D" stroke="#B83236" stroke-width="2.2"/>' +
+        '<path d="M19 15 h10" stroke="#FFF6DC" stroke-width="2.4"/>' +
+        '<path d="M19 32 l5 9 l5 -9 z" fill="#FF9F6B" stroke="#B83236" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '</g>' +
+      '</svg>',
+
+    blueCrayon: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#E7F3FF" stroke="#A1C9E6" stroke-width="2.4"/>' +
+      '<g transform="rotate(40 24 24)">' +
+        '<rect x="19" y="8" width="10" height="24" rx="3" fill="#5FA8E0" stroke="#2E7DBA" stroke-width="2.2"/>' +
+        '<path d="M19 15 h10" stroke="#FFFFFF" stroke-width="2.4"/>' +
+        '<path d="M19 32 l5 9 l5 -9 z" fill="#BFE8F5" stroke="#2E7DBA" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '</g>' +
+      '</svg>',
+
+    tree: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#E2F5D7" stroke="#BDDFA8" stroke-width="2.4"/>' +
+      '<rect x="21" y="31" width="6" height="9" rx="2" fill="#B07C3E" stroke="#8E5E1E" stroke-width="1.8"/>' +
+      '<path d="M24 19 L41 35 H7 Z" fill="#7FCC72" stroke="#5FA650" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M24 7 L37 23 H11 Z" fill="#8ED47F" stroke="#5FA650" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M24 7 L30 14 q-6 3 -12 0 Z" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<circle cx="14" cy="30" r="3" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="1.6"/>' +
+      '</svg>',
+
+    bird: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#E2F5FF" stroke="#A1D1DF" stroke-width="2.4"/>' +
+      '<path d="M14 28 l-6 2 l6 2 z" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<circle cx="23" cy="28" r="11" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="2.4"/>' +
+      '<circle cx="28" cy="18" r="7.4" fill="#7CC4EC" stroke="#4E9BC8" stroke-width="2.4"/>' +
+      '<path d="M17 26 q6 -6 12 0 q-6 5 -12 0 z" fill="#BFE8F5" stroke="#4E9BC8" stroke-width="1.8"/>' +
+      '<circle cx="30.4" cy="16.6" r="1.5" fill="#0E3A57"/>' +
+      '<path d="M35 18 l6 2 -6 2.4 z" fill="#FF9F6B" stroke="#D4703C" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M21 39 v4 M27 39 v4" stroke="#FF9F6B" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    hairWash: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#DDF1FF" stroke="#7FB8DE" stroke-width="2.4"/>' +
+      '<circle cx="24" cy="27" r="12" fill="#FFE3C4" stroke="#C88E38" stroke-width="2.4"/>' +
+      '<path d="M12 26 q0 -14 12 -14 q12 0 12 14 q-5 -5 -12 -5 q-7 0 -12 5 z" fill="#5FA8E0" stroke="#2E7DBA" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="19" cy="28" r="1.6" fill="#3B2C17"/><circle cx="29" cy="28" r="1.6" fill="#3B2C17"/>' +
+      '<path d="M19 33 q5 5 10 0" fill="none" stroke="#7A3B1E" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="14" cy="13" r="4.4" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2"/>' +
+      '<circle cx="24" cy="9" r="5" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2"/>' +
+      '<circle cx="34" cy="13" r="4" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="2"/>' +
+      '<circle cx="22" cy="15" r="3" fill="#FFFFFF" stroke="#9FC3DE" stroke-width="1.8"/>' +
+      '<path d="M18 12 q2 -3 5 -3" fill="none" stroke="#CDE9FF" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</svg>',
+
+    book: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#FFF3D6" stroke="#E6CA6C" stroke-width="2.4"/>' +
+      '<path d="M6 14 q9 -4 18 0 q9 -4 18 0 v21 q-9 -4 -18 0 q-9 -4 -18 0 z" fill="#FFFFFF" stroke="#C88E38" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M24 15 v20" stroke="#C88E38" stroke-width="2"/>' +
+      '<path d="M10 19 q6 -2 10 -1 M10 24 q6 -2 10 -1 M28 18 q6 -1 10 1 M28 23 q6 -1 10 1" fill="none" stroke="#C9B48A" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M24 13 v-6 l4 2 v6" fill="#E5484D" stroke="#B83236" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '</svg>',
+
+    movie: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="3" y="3" width="42" height="42" rx="12" fill="#FFF0E0" stroke="#F2C894" stroke-width="2.4"/>' +
+      '<rect x="7" y="9" width="34" height="22" rx="5" fill="#3E4A5C" stroke="#232C36" stroke-width="2.4"/>' +
+      '<path d="M21 15 l9 5 -9 5 z" fill="#FFE27A" stroke="#E0A100" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<rect x="21" y="31" width="6" height="5" fill="#8A97A8"/>' +
+      '<rect x="13" y="36" width="22" height="4" rx="2" fill="#C88E38"/>' +
+      '<rect x="8" y="33" width="9" height="10" rx="1.8" fill="#FF9FBE" stroke="#E0608A" stroke-width="1.6"/>' +
+      '<circle cx="10.6" cy="32" r="2.4" fill="#FFF6DC" stroke="#D9B06A" stroke-width="1.2"/><circle cx="14.6" cy="32" r="2.4" fill="#FFF6DC" stroke="#D9B06A" stroke-width="1.2"/>' +
+      '</svg>',
   };
 
-  /* ---------- content : 8 topics x 3 turns (2027-01-01, Day 7) ---------- */
+  /* ---------- content : 8 topics x 3 turns (2027-01-02, Day 8) ---------- */
   var topics = [
     {
-      name: "강추위 아침", en: "Brr, It's Freezing!", cls: "t1", art: "winterMorning",
+      name: "토요일 아침", en: "Cozy Saturday", cls: "t1", art: "satMorning",
       qs: [
-        { en: "How is it outside?", ko: "밖에 어때?", audio: "audio/q1_1.mp3", choices: [
-          { en: "So cold!", ko: "엄청 추워!", audio: "audio/a_so_cold.mp3", art: "cold" },
-          { en: "So snowy!", ko: "눈이 와!", audio: "audio/a_so_snowy.mp3", art: "snowy" }
+        { en: "It's Saturday morning!", ko: "토요일 아침이야!", audio: "audio/q1_1.mp3", choices: [
+          { en: "Yay, Saturday!", ko: "신난다, 토요일!", audio: "audio/a_yay_saturday.mp3", art: "excited" },
+          { en: "Five more minutes!", ko: "5분만 더 잘래!", audio: "audio/a_five_more_minutes.mp3", art: "cozyBed" }
         ]},
-        { en: "What do you wear?", ko: "뭐 입을래?", audio: "audio/q1_2.mp3", choices: [
-          { en: "A warm coat!", ko: "따뜻한 외투!", audio: "audio/a_a_warm_coat.mp3", art: "coat" },
-          { en: "My warm gloves!", ko: "따뜻한 장갑!", audio: "audio/a_my_warm_gloves.mp3", art: "gloves" }
+        { en: "Did you sleep well?", ko: "잘 잤어?", audio: "audio/q1_2.mp3", choices: [
+          { en: "Yes, so well!", ko: "응, 푹 잤어!", audio: "audio/a_yes_so_well.mp3", art: "awake" },
+          { en: "No, I'm sleepy.", ko: "아니, 아직 졸려.", audio: "audio/a_no_im_sleepy.mp3", art: "sleepy" }
         ]},
-        { en: "Are you warm now?", ko: "이제 따뜻해?", audio: "audio/q1_3.mp3", choices: [
-          { en: "Yes, so warm!", ko: "응, 따뜻해!", audio: "audio/a_so_warm.mp3", art: "warmSteam" },
-          { en: "No, still cold!", ko: "아니, 아직 추워!", audio: "audio/a_no_still_cold.mp3", art: "shiverKid" }
+        { en: "What do we do first?", ko: "먼저 뭐 할까?", audio: "audio/q1_3.mp3", choices: [
+          { en: "Brush our teeth!", ko: "이 닦기!", audio: "audio/a_brush_our_teeth.mp3", art: "brushTeeth" },
+          { en: "Eat breakfast!", ko: "아침 먹기!", audio: "audio/a_eat_breakfast.mp3", art: "hungry" }
         ]}
       ]
     },
     {
-      name: "떡국 아침", en: "Tteokguk Time", cls: "t2", art: "tteokgukBowl",
+      name: "팬케이크", en: "Pancake Brunch", cls: "t2", art: "pancakeStack",
       qs: [
-        { en: "Do you want some tteokguk?", ko: "떡국 먹을래?", audio: "audio/q2_1.mp3", choices: [
-          { en: "Yes, please!", ko: "응, 먹을래!", audio: "audio/a_yes_please.mp3", art: "tteokgukSmall" },
-          { en: "No, thank you.", ko: "아니, 괜찮아.", audio: "audio/a_no_thank_you.mp3", art: "no" }
+        { en: "What shall we eat?", ko: "뭐 먹을까?", audio: "audio/q2_1.mp3", choices: [
+          { en: "Pancakes, please!", ko: "팬케이크 주세요!", audio: "audio/a_pancakes_please.mp3", art: "pancakeMini" },
+          { en: "Toast, please!", ko: "토스트 주세요!", audio: "audio/a_toast_please.mp3", art: "toast" }
         ]},
-        { en: "How is the soup?", ko: "국 어때?", audio: "audio/q2_2.mp3", choices: [
-          { en: "So yummy!", ko: "엄청 맛있어!", audio: "audio/a_so_yummy.mp3", art: "yummy" },
-          { en: "So good!", ko: "진짜 맛있어!", audio: "audio/a_so_good.mp3", art: "soGood" }
+        { en: "What do you want on top?", ko: "위에 뭐 올릴래?", audio: "audio/q2_2.mp3", choices: [
+          { en: "Honey, please!", ko: "꿀 주세요!", audio: "audio/a_honey_please.mp3", art: "honey" },
+          { en: "Strawberry jam!", ko: "딸기잼!", audio: "audio/a_strawberry_jam.mp3", art: "strawberry" }
         ]},
-        { en: "Did you eat it all?", ko: "다 먹었어?", audio: "audio/q2_3.mp3", choices: [
-          { en: "Yes, all done!", ko: "응, 다 먹었어!", audio: "audio/a_yes_all_done.mp3", art: "yes" },
-          { en: "One more bite!", ko: "한 입만 더!", audio: "audio/a_one_more_bite.mp3", art: "morePlate" }
+        { en: "How does it taste?", ko: "맛이 어때?", audio: "audio/q2_3.mp3", choices: [
+          { en: "So sweet!", ko: "달콤해!", audio: "audio/a_so_sweet.mp3", art: "sweet" },
+          { en: "So yummy!", ko: "엄청 맛있어!", audio: "audio/a_so_yummy.mp3", art: "yummy" }
         ]}
       ]
     },
     {
-      name: "새해 세배", en: "New Year Bow", cls: "t3", art: "sebae",
+      name: "집안일 돕기", en: "Helping at Home", cls: "t3", art: "laundryHelp",
       qs: [
-        { en: "Let's do sebae!", ko: "세배하자!", audio: "audio/q3_1.mp3", choices: [
-          { en: "Happy New Year!", ko: "새해 복 많이 받으세요!", audio: "audio/a_happy_new_year.mp3", art: "newYear" },
-          { en: "Okay, let's bow!", ko: "응, 절하자!", audio: "audio/a_okay_lets_bow.mp3", art: "sebaeSmall" }
-        ]},
-        { en: "Who do you bow to?", ko: "누구한테 세배해?", audio: "audio/q3_2.mp3", choices: [
-          { en: "Grandma!", ko: "할머니!", audio: "audio/a_grandma.mp3", art: "grandma" },
-          { en: "Grandpa!", ko: "할아버지!", audio: "audio/a_grandpa.mp3", art: "grandpa" }
-        ]},
-        { en: "What did you get?", ko: "뭐 받았어?", audio: "audio/q3_3.mp3", choices: [
-          { en: "New Year money!", ko: "세뱃돈!", audio: "audio/a_new_year_money.mp3", art: "moneyBag" },
-          { en: "A big hug!", ko: "꼭 안아 주기!", audio: "audio/a_big_hug.mp3", art: "hug" }
-        ]}
-      ]
-    },
-    {
-      name: "눈사람 만들기", en: "Build a Snowman", cls: "t4", art: "snowman",
-      qs: [
-        { en: "Let's build a snowman!", ko: "눈사람 만들자!", audio: "audio/q4_1.mp3", choices: [
-          { en: "Yes, let's make one!", ko: "응, 만들자!", audio: "audio/a_yes_lets_make_one.mp3", art: "snowBall" },
+        { en: "Can you help with laundry?", ko: "빨래 도와줄래?", audio: "audio/q3_1.mp3", choices: [
+          { en: "Yes, I'll help!", ko: "응, 도와줄게!", audio: "audio/a_yes_ill_help.mp3", art: "heart" },
           { en: "Wait a minute!", ko: "잠깐만!", audio: "audio/a_wait_a_minute.mp3", art: "waitMinute" }
         ]},
-        { en: "What does the snowman need?", ko: "눈사람한테 뭐가 필요해?", audio: "audio/q4_2.mp3", choices: [
-          { en: "A carrot nose!", ko: "당근 코!", audio: "audio/a_a_carrot_nose.mp3", art: "carrot" },
-          { en: "A warm scarf!", ko: "따뜻한 목도리!", audio: "audio/a_a_warm_scarf.mp3", art: "scarf" }
+        { en: "What goes in the basket?", ko: "바구니에 뭐 넣어?", audio: "audio/q3_2.mp3", choices: [
+          { en: "My dirty socks!", ko: "내 양말!", audio: "audio/a_my_dirty_socks.mp3", art: "sock" },
+          { en: "My pajamas!", ko: "내 잠옷!", audio: "audio/a_my_pajamas.mp3", art: "pajamas" }
         ]},
-        { en: "Do you like our snowman?", ko: "우리 눈사람 마음에 들어?", audio: "audio/q4_3.mp3", choices: [
-          { en: "Yes, so cute!", ko: "응, 너무 귀여워!", audio: "audio/a_yes_so_cute.mp3", art: "snowmanMini" },
-          { en: "Yes, so funny!", ko: "응, 너무 웃겨!", audio: "audio/a_yes_so_funny.mp3", art: "bigSmile" }
+        { en: "Where do the toys go?", ko: "장난감은 어디에 놔?", audio: "audio/q3_3.mp3", choices: [
+          { en: "In the toy box!", ko: "장난감 상자에!", audio: "audio/a_in_the_toy_box.mp3", art: "toyBox" },
+          { en: "On the shelf!", ko: "선반 위에!", audio: "audio/a_on_the_shelf.mp3", art: "shelf" }
         ]}
       ]
     },
     {
-      name: "할머니랑 놀이", en: "Play with Grandma", cls: "t5", art: "yutPlay",
+      name: "블록 놀이", en: "Block Play", cls: "t4", art: "blockTower",
       qs: [
-        { en: "Let's play with Grandma!", ko: "할머니랑 놀자!", audio: "audio/q5_1.mp3", choices: [
-          { en: "Okay, let's play!", ko: "응, 놀자!", audio: "audio/a_okay_lets_play.mp3", art: "blocks" },
-          { en: "Yes, so fun!", ko: "응, 정말 재밌어!", audio: "audio/a_yes_so_fun.mp3", art: "excited" }
+        { en: "What shall we build?", ko: "뭐 만들까?", audio: "audio/q4_1.mp3", choices: [
+          { en: "A tall tower!", ko: "높은 탑!", audio: "audio/a_a_tall_tower.mp3", art: "blocks" },
+          { en: "A big car!", ko: "커다란 자동차!", audio: "audio/a_a_big_car.mp3", art: "car" }
         ]},
-        { en: "What do you want to play?", ko: "뭐 하고 싶어?", audio: "audio/q5_2.mp3", choices: [
-          { en: "Yut game!", ko: "윷놀이!", audio: "audio/a_yut_game.mp3", art: "yut" },
-          { en: "Hide and seek!", ko: "술래잡기!", audio: "audio/a_hide_and_seek.mp3", art: "hideSeek" }
+        { en: "Look, it's falling!", ko: "앗, 무너진다!", audio: "audio/q4_2.mp3", choices: [
+          { en: "Oh no!", ko: "어머나!", audio: "audio/a_oh_no.mp3", art: "sadFace" },
+          { en: "Let's build again!", ko: "다시 쌓자!", audio: "audio/a_lets_build_again.mp3", art: "oneMore" }
         ]},
-        { en: "Look, you won!", ko: "봐, 네가 이겼어!", audio: "audio/q5_3.mp3", choices: [
-          { en: "I won!", ko: "내가 이겼다!", audio: "audio/a_i_won.mp3", art: "sparkle" },
-          { en: "One more game!", ko: "한 판 더!", audio: "audio/a_one_more_game.mp3", art: "oneMore" }
+        { en: "What did you make?", ko: "뭐 만들었어?", audio: "audio/q4_3.mp3", choices: [
+          { en: "A castle!", ko: "성!", audio: "audio/a_a_castle.mp3", art: "castle" },
+          { en: "A robot!", ko: "로봇!", audio: "audio/a_a_robot.mp3", art: "robot" }
         ]}
       ]
     },
     {
-      name: "새해 간식", en: "New Year Snacks", cls: "t6", art: "snackTable",
+      name: "그림 그리기", en: "Drawing Time", cls: "t5", art: "drawingArt",
       qs: [
-        { en: "Pick a snack!", ko: "간식 골라!", audio: "audio/q6_1.mp3", choices: [
-          { en: "Yakgwa, please!", ko: "약과 주세요!", audio: "audio/a_yakgwa_please.mp3", art: "yakgwa" },
-          { en: "Tangerines, please!", ko: "귤 주세요!", audio: "audio/a_tangerines_please.mp3", art: "tangerine" }
+        { en: "What do you want to draw?", ko: "뭐 그리고 싶어?", audio: "audio/q5_1.mp3", choices: [
+          { en: "A dinosaur!", ko: "공룡!", audio: "audio/a_a_dinosaur.mp3", art: "dino" },
+          { en: "A rainbow!", ko: "무지개!", audio: "audio/a_a_rainbow.mp3", art: "rainbow" }
         ]},
-        { en: "Is it yummy?", ko: "맛있어?", audio: "audio/q6_2.mp3", choices: [
-          { en: "So sweet!", ko: "달콤해!", audio: "audio/a_so_sweet.mp3", art: "sweet" },
-          { en: "It's delicious!", ko: "맛있어!", audio: "audio/a_its_delicious.mp3", art: "soGood" }
+        { en: "Which color do you want?", ko: "무슨 색 쓸래?", audio: "audio/q5_2.mp3", choices: [
+          { en: "Red, please!", ko: "빨간색!", audio: "audio/a_red_please.mp3", art: "redCrayon" },
+          { en: "Blue, please!", ko: "파란색!", audio: "audio/a_blue_please.mp3", art: "blueCrayon" }
         ]},
-        { en: "What do you drink?", ko: "뭐 마실래?", audio: "audio/q6_3.mp3", choices: [
-          { en: "Sweet rice drink!", ko: "식혜!", audio: "audio/a_sweet_rice_drink.mp3", art: "sikhye" },
-          { en: "Juice, please!", ko: "주스 주세요!", audio: "audio/a_juice_please.mp3", art: "juiceBox" }
+        { en: "Is your picture done?", ko: "그림 다 그렸어?", audio: "audio/q5_3.mp3", choices: [
+          { en: "Yes, all done!", ko: "응, 다 그렸어!", audio: "audio/a_yes_all_done.mp3", art: "sparkle" },
+          { en: "Not yet!", ko: "아직이야!", audio: "audio/a_not_yet.mp3", art: "hourglass" }
         ]}
       ]
     },
     {
-      name: "겨울 저녁", en: "Winter Evening", cls: "t7", art: "winterEvening",
+      name: "공원 놀이터", en: "Winter Park", cls: "t6", art: "winterPark",
       qs: [
-        { en: "Look at the sky!", ko: "하늘 좀 봐!", audio: "audio/q7_1.mp3", choices: [
-          { en: "So many stars!", ko: "별이 많다!", audio: "audio/a_so_many_stars.mp3", art: "stars" },
-          { en: "It's so dark!", ko: "엄청 깜깜해!", audio: "audio/a_its_so_dark.mp3", art: "moon" }
+        { en: "Shall we go to the park?", ko: "공원 갈까?", audio: "audio/q6_1.mp3", choices: [
+          { en: "Okay, let's go!", ko: "응, 가자!", audio: "audio/a_okay_lets_go.mp3", art: "letsGo" },
+          { en: "No, I'm cold.", ko: "아니, 추워.", audio: "audio/a_no_im_cold.mp3", art: "cold" }
         ]},
-        { en: "Is it snowing?", ko: "눈 오고 있어?", audio: "audio/q7_2.mp3", choices: [
-          { en: "Yes, it's snowing!", ko: "응, 눈 와!", audio: "audio/a_yes_its_snowing.mp3", art: "snowy" },
-          { en: "No, it's clear.", ko: "아니, 맑아.", audio: "audio/a_no_its_clear.mp3", art: "sparkle" }
+        { en: "What do you see at the park?", ko: "공원에서 뭐 보여?", audio: "audio/q6_2.mp3", choices: [
+          { en: "Tall trees!", ko: "키 큰 나무들!", audio: "audio/a_tall_trees.mp3", art: "tree" },
+          { en: "Little birds!", ko: "작은 새들!", audio: "audio/a_little_birds.mp3", art: "bird" }
         ]},
-        { en: "Are you cold?", ko: "추워?", audio: "audio/q7_3.mp3", choices: [
-          { en: "Yes, a little.", ko: "응, 조금.", audio: "audio/a_yes_a_little.mp3", art: "cold" },
+        { en: "Are your hands cold?", ko: "손이 차가워?", audio: "audio/q6_3.mp3", choices: [
+          { en: "Yes, so cold!", ko: "응, 엄청 차가워!", audio: "audio/a_yes_so_cold.mp3", art: "gloves" },
           { en: "No, I'm warm!", ko: "아니, 따뜻해!", audio: "audio/a_no_im_warm.mp3", art: "warmSteam" }
         ]}
       ]
     },
     {
-      name: "집으로 갈 준비", en: "Time to Go Home", cls: "t8", art: "byeGrandma",
+      name: "거품 목욕", en: "Bubble Bath", cls: "t7", art: "bubbleBath",
       qs: [
-        { en: "Time to go home!", ko: "이제 집에 가자!", audio: "audio/q8_1.mp3", choices: [
-          { en: "Already?", ko: "벌써?", audio: "audio/a_already.mp3", art: "sadFace" },
-          { en: "Okay, let's go!", ko: "응, 가자!", audio: "audio/a_okay_lets_go.mp3", art: "letsGo" }
+        { en: "Time for a warm bath!", ko: "목욕 시간이야!", audio: "audio/q7_1.mp3", choices: [
+          { en: "Yay, bubbles!", ko: "와, 거품이다!", audio: "audio/a_yay_bubbles.mp3", art: "bubbles" },
+          { en: "Okay, let's wash!", ko: "응, 씻자!", audio: "audio/a_okay_lets_wash.mp3", art: "cleanHand" }
         ]},
-        { en: "Say bye-bye to Grandma!", ko: "할머니께 인사해!", audio: "audio/q8_2.mp3", choices: [
-          { en: "Bye-bye, Grandma!", ko: "안녕, 할머니!", audio: "audio/a_bye_bye_grandma.mp3", art: "grandma" },
-          { en: "See you again!", ko: "또 만나!", audio: "audio/a_see_you_again.mp3", art: "heart" }
+        { en: "Is the water warm?", ko: "물 따뜻해?", audio: "audio/q7_2.mp3", choices: [
+          { en: "Yes, so warm!", ko: "응, 따뜻해!", audio: "audio/a_so_warm.mp3", art: "spaPool" },
+          { en: "Just right!", ko: "딱 좋아!", audio: "audio/a_just_right.mp3", art: "justRight" }
         ]},
-        { en: "Ready for the car?", ko: "차 탈 준비 됐어?", audio: "audio/q8_3.mp3", choices: [
-          { en: "Yes, I'm ready!", ko: "응, 준비됐어!", audio: "audio/a_yes_im_ready.mp3", art: "ready" },
-          { en: "Not yet!", ko: "아직이야!", audio: "audio/a_not_yet.mp3", art: "hourglass" }
+        { en: "What do you wash first?", ko: "뭐부터 씻을까?", audio: "audio/q7_3.mp3", choices: [
+          { en: "My hair!", ko: "머리!", audio: "audio/a_my_hair.mp3", art: "hairWash" },
+          { en: "My hands!", ko: "손!", audio: "audio/a_my_hands.mp3", art: "washHands" }
+        ]}
+      ]
+    },
+    {
+      name: "이야기 밤", en: "Story & Movie Night", cls: "t8", art: "storyNight",
+      qs: [
+        { en: "What shall we do tonight?", ko: "오늘 밤 뭐 할까?", audio: "audio/q8_1.mp3", choices: [
+          { en: "Read a book!", ko: "책 읽기!", audio: "audio/a_read_a_book.mp3", art: "book" },
+          { en: "Watch a movie!", ko: "영화 보기!", audio: "audio/a_watch_a_movie.mp3", art: "movie" }
+        ]},
+        { en: "Which story do you want?", ko: "어떤 이야기 들을래?", audio: "audio/q8_2.mp3", choices: [
+          { en: "The dinosaur book!", ko: "공룡 책!", audio: "audio/a_the_dinosaur_book.mp3", art: "dino" },
+          { en: "The bear book!", ko: "곰돌이 책!", audio: "audio/a_the_bear_book.mp3", art: "teddy" }
+        ]},
+        { en: "Are you sleepy now?", ko: "이제 졸려?", audio: "audio/q8_3.mp3", choices: [
+          { en: "Yes, so sleepy!", ko: "응, 엄청 졸려!", audio: "audio/a_yes_so_sleepy.mp3", art: "sleepy" },
+          { en: "One more story!", ko: "한 편만 더!", audio: "audio/a_one_more_story.mp3", art: "moon" }
         ]}
       ]
     }
